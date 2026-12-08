@@ -22,7 +22,7 @@ export default function HomePage({ t, lang, heroVisible = true, introDone = true
     <main id="top" tabIndex={-1}>
       <Hero hero={t.hero} heroVisible={heroVisible} typingActive={introDone} />
       <About about={t.about} lang={lang} />
-      <Education heading={t.education.heading} />
+      <Education heading={t.education.heading} lang={lang} />
       <UniversityCard university={t.university} courses={t.courses} lang={lang} />
       <Skills skills={t.skills} />
       <ServicesGrid work={t.work} lang={lang} />

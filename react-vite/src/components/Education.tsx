@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import type { Language } from '../types/portfolio'
 
 export interface EducationEntry {
   date: string
   school: string
+  schoolAm: string
   title: string
+  titleAm: string
   detail: string
+  detailAm: string
   current: boolean
 }
 
@@ -13,31 +17,42 @@ const EDUCATION_DATA: EducationEntry[] = [
   {
     date: '',
     school: 'St. Joseph Catholic School',
+    schoolAm: 'ቅዱስ ዮሴፍ ካቶሊክ ትምህርት ቤት',
     title: 'Primary and secondary education',
+    titleAm: 'የመጀመሪያና የሁለተኛ ደረጃ ትምህርት',
     detail: '',
+    detailAm: '',
     current: false,
   },
   {
     date: '',
     school: 'Rasmi Private School',
+    schoolAm: 'ራስሚ የግል ትምህርት ቤት',
     title: 'Studied English and Somali, building strong skills in speaking, reading, and writing in both languages.',
+    titleAm: 'እንግሊዝኛ እና ሶማሊኛ በመማር በሁለቱም ቋንቋዎች የመናገር፣ የማንበብ እና የመጻፍ ጠንካራ ክህሎት ገንብቻለሁ።',
     detail: '',
+    detailAm: '',
     current: false,
   },
   {
     date: '',
     school: 'Dire Dawa University',
+    schoolAm: 'ድሬዳዋ ዩኒቨርሲቲ',
     title: 'Pursuing a BSc in Information Technology',
+    titleAm: 'በኢንፎርሜሽን ቴክኖሎጂ የBSc ዲግሪ በመከታተል ላይ',
     detail: 'School of Computer',
+    detailAm: 'የኮምፒውተር ትምህርት ቤት',
     current: true,
   },
 ]
 
 interface EducationProps {
   heading?: string
+  lang?: Language
 }
 
-export default function Education({ heading = 'Academic Background' }: EducationProps) {
+export default function Education({ heading = 'Academic Background', lang = 'en' }: EducationProps) {
+  const isAm = lang === 'am'
   const [visible, setVisible] = useState<boolean>(() =>
     typeof window !== 'undefined' &&
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -89,29 +104,34 @@ export default function Education({ heading = 'Academic Background' }: Education
           <span>{heading}</span>
         </h2>
         <ol className="edu-list">
-          {EDUCATION_DATA.map((item, idx) => (
-            <li
-              key={`${item.school}-${item.title}`}
-              className={`edu-item${item.current ? ' is-current' : ''}`}
-              style={{ transitionDelay: `${idx * 90}ms` }}
-            >
-              <div className="edu-date-col">
-                {item.date && <span className="edu-date">{item.date}</span>}
-              </div>
-              <div className="edu-body">
-                {item.current ? (
-                  <div className="edu-body-head">
-                    <h3 className="edu-school">{item.school}</h3>
-                    <span className="edu-badge">Present</span>
-                  </div>
-                ) : (
-                  <h3 className="edu-school">{item.school}</h3>
-                )}
-                <p className="edu-title">{item.title}</p>
-                {item.detail && <p className="edu-detail">{item.detail}</p>}
-              </div>
-            </li>
-          ))}
+          {EDUCATION_DATA.map((item, idx) => {
+            const school = (isAm && item.schoolAm) || item.school
+            const title = (isAm && item.titleAm) || item.title
+            const detail = (isAm && item.detailAm) || item.detail
+            return (
+              <li
+                key={`${item.school}-${item.title}`}
+                className={`edu-item${item.current ? ' is-current' : ''}`}
+                style={{ transitionDelay: `${idx * 90}ms` }}
+              >
+                <div className="edu-date-col">
+                  {item.date && <span className="edu-date">{item.date}</span>}
+                </div>
+                <div className="edu-body">
+                  {item.current ? (
+                    <div className="edu-body-head">
+                      <h3 className="edu-school">{school}</h3>
+                      <span className="edu-badge">{isAm ? 'አሁን' : 'Present'}</span>
+                    </div>
+                  ) : (
+                    <h3 className="edu-school">{school}</h3>
+                  )}
+                  <p className="edu-title">{title}</p>
+                  {detail && <p className="edu-detail">{detail}</p>}
+                </div>
+              </li>
+            )
+          })}
         </ol>
       </div>
     </section>

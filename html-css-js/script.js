@@ -46,22 +46,31 @@
     {
       date:'',
       school:'St. Joseph Catholic School',
+      schoolAm:'ቅዱስ ዮሴፍ ካቶሊክ ትምህርት ቤት',
       title:'Primary and secondary education',
+      titleAm:'የመጀመሪያና የሁለተኛ ደረጃ ትምህርት',
       detail:'',
+      detailAm:'',
       current:false
     },
     {
       date:'',
       school:'Rasmi Private School',
+      schoolAm:'ራስሚ የግል ትምህርት ቤት',
       title:'Studied English and Somali, building strong skills in speaking, reading, and writing in both languages.',
+      titleAm:'እንግሊዝኛ እና ሶማሊኛ በመማር በሁለቱም ቋንቋዎች የመናገር፣ የማንበብ እና የመጻፍ ጠንካራ ክህሎት ገንብቻለሁ።',
       detail:'',
+      detailAm:'',
       current:false
     },
     {
       date:'',
       school:'Dire Dawa University',
+      schoolAm:'ድሬዳዋ ዩኒቨርሲቲ',
       title:'Pursuing a BSc in Information Technology',
+      titleAm:'በኢንፎርሜሽን ቴክኖሎጂ የBSc ዲግሪ በመከታተል ላይ',
       detail:'School of Computer',
+      detailAm:'የኮምፒውተር ትምህርት ቤት',
       current:true
     }
   ];
@@ -335,7 +344,7 @@
     INFO_CARDS_DATA.forEach(function(item,idx){
       var am=currentLang==='am';
       var li=document.createElement('li');
-      li.className='info-card';
+      li.className='info-card'+(item.icon==='language.png'?' is-language':'');
       li.tabIndex=0;
       li.style.setProperty('--i',String(idx));
 
@@ -393,7 +402,9 @@
 
   var eduSection=document.getElementById('education');
   var eduList=document.getElementById('edu-list');
+  var eduNodes=[];
   if(eduSection&&eduList&&EDUCATION_DATA.length){
+    var initEduAm=currentLang==='am';
     eduList.textContent='';
     EDUCATION_DATA.forEach(function(item,idx){
       var li=document.createElement('li');
@@ -413,14 +424,15 @@
       body.className='edu-body';
       var school=document.createElement('h3');
       school.className='edu-school';
-      school.textContent=item.school;
+      school.textContent=(initEduAm&&item.schoolAm)||item.school;
+      var badge=null;
       if(item.current){
         var bodyHead=document.createElement('div');
         bodyHead.className='edu-body-head';
         bodyHead.appendChild(school);
-        var badge=document.createElement('span');
+        badge=document.createElement('span');
         badge.className='edu-badge';
-        badge.textContent='Present';
+        badge.textContent=initEduAm?'አሁን':'Present';
         bodyHead.appendChild(badge);
         body.appendChild(bodyHead);
       }else{
@@ -429,19 +441,21 @@
 
       var title=document.createElement('p');
       title.className='edu-title';
-      title.textContent=item.title;
+      title.textContent=(initEduAm&&item.titleAm)||item.title;
       body.appendChild(title);
 
+      var detail=null;
       if(item.detail){
-        var detail=document.createElement('p');
+        detail=document.createElement('p');
         detail.className='edu-detail';
-        detail.textContent=item.detail;
+        detail.textContent=(initEduAm&&item.detailAm)||item.detail;
         body.appendChild(detail);
       }
 
       li.appendChild(dateCol);
       li.appendChild(body);
       eduList.appendChild(li);
+      eduNodes.push({base:item,schoolEl:school,titleEl:title,detailEl:detail,badgeEl:badge});
     });
 
     var eduMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1198,17 +1212,28 @@
     document.addEventListener('touchstart',function(e){
       if(menuOpen&&!siteHeader.contains(e.target)){setMenuOpen(false,false);}
     },{passive:true});
+    var desktopNavQuery=window.matchMedia('(min-width: 900px)');
+    var onDesktopNavChange=function(e){
+      if(e.matches&&menuOpen){setMenuOpen(false,false);}
+    };
+    if(desktopNavQuery.addEventListener){
+      desktopNavQuery.addEventListener('change',onDesktopNavChange);
+    }else if(desktopNavQuery.addListener){
+      desktopNavQuery.addListener(onDesktopNavChange);
+    }
   }
 
   var navLinks=primaryNav?Array.prototype.slice.call(primaryNav.querySelectorAll('a[data-section]')):[];
   var activeSection='top';
+  var NAV_SECTION_ALIAS={university:'education',work:'stack',process:'stack',testimonials:'projects'};
   function setActiveNav(id){
     if(!id||!navLinks.length){return;}
-    var hasLink=navLinks.some(function(link){return link.getAttribute('data-section')===id;});
+    var resolvedId=NAV_SECTION_ALIAS[id]||id;
+    var hasLink=navLinks.some(function(link){return link.getAttribute('data-section')===resolvedId;});
     if(!hasLink){return;}
-    activeSection=id;
+    activeSection=resolvedId;
     navLinks.forEach(function(link){
-      var isMatch=link.getAttribute('data-section')===id;
+      var isMatch=link.getAttribute('data-section')===resolvedId;
       link.classList.toggle('active',isMatch);
       if(isMatch){link.setAttribute('aria-current','true');}
       else{link.removeAttribute('aria-current');}
@@ -1443,6 +1468,15 @@
     }
     if(menuToggle&&d.nav){
       menuToggle.setAttribute('aria-label',menuOpen?d.nav.menuCloseAria:d.nav.menuOpenAria);
+    }
+    if(eduNodes.length){
+      var isEduAm=lang==='am';
+      eduNodes.forEach(function(node){
+        node.schoolEl.textContent=(isEduAm&&node.base.schoolAm)||node.base.school;
+        node.titleEl.textContent=(isEduAm&&node.base.titleAm)||node.base.title;
+        if(node.detailEl){node.detailEl.textContent=(isEduAm&&node.base.detailAm)||node.base.detail;}
+        if(node.badgeEl){node.badgeEl.textContent=isEduAm?'አሁን':'Present';}
+      });
     }
     if(infoCardNodes.length){
       infoCardNodes.forEach(function(node){

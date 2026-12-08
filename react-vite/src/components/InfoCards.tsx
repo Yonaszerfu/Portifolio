@@ -112,7 +112,7 @@ export default function InfoCards({ lang = 'en' }: InfoCardsProps) {
         return (
           <li
             key={`${item.icon}-${idx}`}
-            className="info-card"
+            className={`info-card${item.icon === 'language.png' ? ' is-language' : ''}`}
             tabIndex={0}
             style={itemStyle}
           >

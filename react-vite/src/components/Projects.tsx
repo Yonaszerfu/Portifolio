@@ -57,7 +57,7 @@ export default function Projects({
             </div>
           </motion.article>
         ))}
-        <p className="note">{projects.note}</p>
+        {projects.note && <p className="note">{projects.note}</p>}
       </FadeIn>
     </section>
   )
