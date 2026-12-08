@@ -182,6 +182,7 @@ const translations: TranslationsMap = {
             'Save and manage a personal list of titles to watch.',
           ],
           tags: ['UI/UX', 'Android Studio', 'Streaming UI'],
+          image: '/images/projects/project-1.jpg',
         },
         {
           id: 'creative-portfolio',
@@ -195,6 +196,7 @@ const translations: TranslationsMap = {
             'Clean, developer-ready design files, typography, and exported visual assets.',
           ],
           tags: ['Figma', 'Wireframes', 'Prototyping'],
+          image: '/images/projects/project-2.jpg',
         },
         {
           id: 'hospital-management-system',
@@ -208,6 +210,7 @@ const translations: TranslationsMap = {
             'Backed by PostgreSQL with structured operational reporting.',
           ],
           tags: ['C#', 'ASP.NET', 'PostgreSQL'],
+          image: '/images/projects/project-3.jpg',
         },
         {
           id: 'daily-bible-verse-telegram-bot',
@@ -221,6 +224,7 @@ const translations: TranslationsMap = {
             'Clean Telegram Bot and Mini App experience for everyday readers.',
           ],
           tags: ['Telegram Bot', 'Automation', 'Mini App'],
+          image: '/images/projects/telegram-bot.jpg',
         },
         {
           id: 'emerta-public-library-website',
@@ -234,6 +238,7 @@ const translations: TranslationsMap = {
             'Designed to promote reading culture and public access to knowledge in Dire Dawa.',
           ],
           tags: ['HTML', 'JS', 'Node.js', 'MySQL'],
+          image: '/images/projects/emerta-library.jpg',
         },
         {
           id: 'payment-system',
@@ -247,6 +252,7 @@ const translations: TranslationsMap = {
             'Modern React client powered by Java REST APIs and PostgreSQL.',
           ],
           tags: ['React', 'Java', 'PostgreSQL', 'REST API'],
+          image: '/images/projects/payment-system.jpg',
         },
       ],
       note: '',
@@ -507,6 +513,7 @@ const translations: TranslationsMap = {
             'የሚመለከቷቸውን ርዕሶች የግል ዝርዝር መያዝና ማስተዳደር።',
           ],
           tags: ['UI/UX', 'Android Studio', 'Streaming UI'],
+          image: '/images/projects/project-1.jpg',
         },
         {
           id: 'creative-portfolio',
@@ -520,6 +527,7 @@ const translations: TranslationsMap = {
             'ለአልሚዎች ዝግጁ የሆኑ ንጹሕ የዲዛይን ፋይሎችና ምስላዊ ሀብቶች።',
           ],
           tags: ['Figma', 'Wireframes', 'Prototyping'],
+          image: '/images/projects/project-2.jpg',
         },
         {
           id: 'hospital-management-system',
@@ -533,6 +541,7 @@ const translations: TranslationsMap = {
             'በPostgreSQL የተደገፈ የተዋቀረ የሥራ ሪፖርት አሠራር።',
           ],
           tags: ['C#', 'ASP.NET', 'PostgreSQL'],
+          image: '/images/projects/project-3.jpg',
         },
         {
           id: 'daily-bible-verse-telegram-bot',
@@ -546,6 +555,7 @@ const translations: TranslationsMap = {
             'ለዕለት ተዕለት አንባቢዎች ቀላል የTelegram Bot እና Mini App አጠቃቀም።',
           ],
           tags: ['Telegram Bot', 'Automation', 'Mini App'],
+          image: '/images/projects/telegram-bot.jpg',
         },
         {
           id: 'emerta-public-library-website',
@@ -559,6 +569,7 @@ const translations: TranslationsMap = {
             'በድሬዳዋ የንባብ ባህልንና የዕውቀት ተደራሽነትን ለማሳደግ የተነደፈ።',
           ],
           tags: ['HTML', 'JS', 'Node.js', 'MySQL'],
+          image: '/images/projects/emerta-library.jpg',
         },
         {
           id: 'payment-system',
@@ -572,6 +583,7 @@ const translations: TranslationsMap = {
             'በJava REST API እና PostgreSQL የተደገፈ የReact መተግበሪያ።',
           ],
           tags: ['React', 'Java', 'PostgreSQL', 'REST API'],
+          image: '/images/projects/payment-system.jpg',
         },
       ],
       note: '',

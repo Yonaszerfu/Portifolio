@@ -130,6 +130,7 @@ export interface ProjectItem {
   overview: string
   highlights: string[]
   tags: string[]
+  image?: string
 }
 
 export interface ProjectsContent {
