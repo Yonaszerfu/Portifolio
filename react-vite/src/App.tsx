@@ -42,8 +42,15 @@ export default function App() {
 
   const handleActiveSectionChange = useCallback((id: string) => {
     setActiveSection(id)
-    if (id === 'top' || id === 'about' || id === 'education' || id === 'stack' || id === 'projects' || id === 'contact') {
-      setHeaderActiveSection(id)
+    const headerAlias: Record<string, string> = {
+      university: 'education',
+      work: 'stack',
+      process: 'stack',
+      testimonials: 'projects',
+    }
+    const resolved = headerAlias[id] ?? id
+    if (resolved === 'top' || resolved === 'about' || resolved === 'education' || resolved === 'stack' || resolved === 'projects' || resolved === 'contact') {
+      setHeaderActiveSection(resolved)
     }
   }, [])
 

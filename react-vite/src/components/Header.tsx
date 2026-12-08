@@ -49,6 +49,18 @@ export default function Header({
     onMenuOpenChange(false)
   }, [location.pathname, location.hash, onMenuOpenChange])
 
+  // Close mobile menu if viewport widens to desktop nav (>= 900px)
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 900px)')
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches && menuOpen) {
+        onMenuOpenChange(false)
+      }
+    }
+    desktopQuery.addEventListener('change', onChange)
+    return () => desktopQuery.removeEventListener('change', onChange)
+  }, [menuOpen, onMenuOpenChange])
+
   // Lock body scroll and manage Escape / outside click
   useEffect(() => {
     if (!menuOpen) {
@@ -96,6 +108,17 @@ export default function Header({
 
   const closeMenu = () => onMenuOpenChange(false)
 
+  const scrollToSectionOnHome = (id: string) => {
+    if (location.pathname !== '/') return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth'
+    if (id === 'top') {
+      window.scrollTo({ top: 0, behavior })
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior })
+    }
+  }
+
   return (
     <header id="site-header" ref={headerRef} data-menu={menuOpen ? 'open' : 'closed'}>
       <a className="skip-link" href="#top">
@@ -113,56 +136,55 @@ export default function Header({
           />
           <span>{nav.logo}</span>
         </Link>
-        <div className="nav-right">
-          <div id="primary-nav" ref={menuRef} className="links nav-menu">
-            {navLinks.map((item) => {
-              const isActive = activeSection === item.id
-              return (
-                <Link
-                  key={item.id}
-                  to={item.to}
-                  className={isActive ? 'active' : undefined}
-                  aria-current={isActive ? 'true' : undefined}
-                  onClick={() => {
-                    onActiveSectionChange(item.id)
-                    closeMenu()
-                  }}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
-          </div>
-          <div className="nav-actions">
-            <button id="lang" type="button" aria-label={nav.langAria} onClick={onToggleLang}>
-              {nav.langLabel}
-            </button>
-            <button
-              id="theme"
-              type="button"
-              aria-label={nav.themeAria}
-              aria-pressed={theme === 'dark'}
-              onClick={onToggleTheme}
-            >
-              ◐
-            </button>
-            <button
-              id="menu-toggle"
-              ref={toggleRef}
-              className="menu-btn"
-              type="button"
-              aria-label={menuOpen ? nav.menuCloseAria : nav.menuOpenAria}
-              aria-expanded={menuOpen}
-              aria-controls="primary-nav"
-              onClick={() => onMenuOpenChange(!menuOpen)}
-            >
-              <span className="menu-icon" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-            </button>
-          </div>
+        <div id="primary-nav" ref={menuRef} className="links nav-menu">
+          {navLinks.map((item) => {
+            const isActive = activeSection === item.id
+            return (
+              <Link
+                key={item.id}
+                to={item.to}
+                className={isActive ? 'active' : undefined}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => {
+                  onActiveSectionChange(item.id)
+                  scrollToSectionOnHome(item.id)
+                  closeMenu()
+                }}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
+        </div>
+        <div className="nav-actions">
+          <button id="lang" type="button" aria-label={nav.langAria} onClick={onToggleLang}>
+            {nav.langLabel}
+          </button>
+          <button
+            id="theme"
+            type="button"
+            aria-label={nav.themeAria}
+            aria-pressed={theme === 'dark'}
+            onClick={onToggleTheme}
+          >
+            ◐
+          </button>
+          <button
+            id="menu-toggle"
+            ref={toggleRef}
+            className="menu-btn"
+            type="button"
+            aria-label={menuOpen ? nav.menuCloseAria : nav.menuOpenAria}
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            onClick={() => onMenuOpenChange(!menuOpen)}
+          >
+            <span className="menu-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
         </div>
       </nav>
     </header>
