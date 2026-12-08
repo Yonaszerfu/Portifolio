@@ -150,6 +150,7 @@ export interface ProjectsContent {
   techLabel: string
   roleLabel: string
   nextProject: string
+  closeLabel: string
   items: ProjectItem[]
   note: string
 }

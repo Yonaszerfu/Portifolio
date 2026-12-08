@@ -173,6 +173,7 @@ const translations: TranslationsMap = {
       techLabel: 'Technologies',
       roleLabel: 'Role',
       nextProject: 'Next project',
+      closeLabel: 'Close project details',
       items: [
         {
           id: 'movie-watch-list',
@@ -509,6 +510,7 @@ const translations: TranslationsMap = {
       techLabel: 'ቴክኖሎጂዎች',
       roleLabel: 'ድርሻ',
       nextProject: 'ቀጣይ ፕሮጀክት',
+      closeLabel: 'ዝርዝር ዝጋ',
       items: [
         {
           id: 'movie-watch-list',
