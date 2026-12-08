@@ -26,6 +26,8 @@ const translations: TranslationsMap = {
     hero: {
       hello: 'Hello, I’m',
       status: 'Open to Collaborate & Design Projects',
+      statusPrefix: 'Open to',
+      statusWords: ['Collaborate', 'Design Projects', 'Freelance Work', 'New Ideas'],
       name: 'Yonas Zerfu',
       roles: ['UI/UX Designer', 'Graphic Designer', 'Web Developer', 'Full Stack Developer', 'Content Creator', 'Media Manager'],
       lede: 'I design and build websites and apps that are easy to use, from the interface people see to the systems behind it.',
@@ -360,6 +362,8 @@ const translations: TranslationsMap = {
     hero: {
       hello: 'ሰላም፣ እኔ',
       status: 'ለትብብር እና ለዲዛይን ፕሮጀክቶች ዝግጁ ነኝ',
+      statusPrefix: 'ዝግጁ ለ',
+      statusWords: ['ትብብር', 'ዲዛይን ፕሮጀክቶች', 'ፍሪላንስ ሥራ', 'አዲስ ሐሳቦች'],
       name: 'ዮናስ ዘርፉ',
       roles: ['የUI/UX ዲዛይነር', 'ግራፊክ ዲዛይነር', 'የዌብ አልሚ', 'ፉል ስታክ አልሚ', 'የይዘት ፈጣሪ', 'የሚዲያ አስተዳዳሪ'],
       lede: 'ተጠቃሚዎች ከሚያዩት ገጽታ ጀምሮ ከጀርባ እስከሚሰራው ሲስተም ድረስ ለመጠቀም ቀላል የሆኑ ድረ-ገጾችን እና መተግበሪያዎችን እነድፋለሁ፣ እገነባለሁ።',

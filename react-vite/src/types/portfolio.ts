@@ -31,6 +31,8 @@ export interface NavContent {
 export interface HeroContent {
   hello: string
   status: string
+  statusPrefix: string
+  statusWords: string[]
   name: string
   roles: string[]
   lede: string

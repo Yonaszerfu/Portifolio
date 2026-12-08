@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import SocialLinks from './SocialLinks'
+import { useTypewriter } from '../hooks/useTypewriter'
 import type { HeroContent } from '../types/portfolio'
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -25,45 +26,155 @@ const heroItem: Variants = {
   },
 }
 
-interface TypedProps {
+interface TypedRoleProps {
   words: string[]
   active?: boolean
+  reducedMotion?: boolean
 }
 
-function Typed({ words, active = true }: TypedProps) {
-  const [text, setText] = useState<string>(words[0] ?? '')
+function TypedRole({ words, active = true, reducedMotion = false }: TypedRoleProps) {
+  const { text, fullWord } = useTypewriter(words, { active, reducedMotion })
+
+  if (reducedMotion) {
+    return (
+      <span id="typed" className="role-static">
+        {fullWord}
+      </span>
+    )
+  }
+
+  return (
+    <span className="role-type-wrap">
+      <span className="role-outline" aria-hidden="true">
+        {fullWord}
+      </span>
+      <span id="typed" className="role-filled">
+        {text}
+        <span className="caret" aria-hidden="true" />
+      </span>
+    </span>
+  )
+}
+
+interface StatusPillProps {
+  status: string
+  prefix: string
+  words: string[]
+  active?: boolean
+  reducedMotion?: boolean
+}
+
+const STATUS_STAY_MS = 1200
+const STATUS_ANIM_MS = 250
+
+function StatusPill({
+  status,
+  prefix,
+  words,
+  active = true,
+  reducedMotion = false,
+}: StatusPillProps) {
+  const [wordIndex, setWordIndex] = useState<number>(0)
+  const [phase, setPhase] = useState<'idle' | 'exiting' | 'entering'>('idle')
+  const [wordWidth, setWordWidth] = useState<number | undefined>(undefined)
+  const sizerRef = useRef<HTMLSpanElement | null>(null)
+
+  const currentWord = words.length > 0 ? (words[wordIndex % words.length] ?? '') : ''
+
+  useLayoutEffect(() => {
+    const sizer = sizerRef.current
+    if (!sizer) return
+    const nextWidth = Math.ceil(sizer.getBoundingClientRect().width)
+    if (nextWidth > 0) {
+      setWordWidth(nextWidth)
+    }
+  }, [currentWord])
 
   useEffect(() => {
-    setText(words[0] ?? '')
-    if (!active || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let i = 0
-    let c = 0
-    let del = false
-    let timer: number | undefined
+    setWordIndex(0)
+    setPhase('idle')
+  }, [words])
 
-    const tick = () => {
-      const w = words[i] ?? ''
-      setText(w.slice(0, c))
-      if (!del && c === w.length) {
-        del = true
-        timer = window.setTimeout(tick, 1400)
-        return
-      }
-      if (del && c === 0) {
-        del = false
-        i = (i + 1) % words.length
-      }
-      c += del ? -1 : 1
-      timer = window.setTimeout(tick, del ? 35 : 70)
+  useEffect(() => {
+    if (!active || reducedMotion || words.length < 2) {
+      return undefined
     }
 
-    tick()
+    let stayTimer = 0
+    let swapTimer = 0
+    let rafId = 0
+
+    const clearTimers = () => {
+      if (stayTimer) window.clearTimeout(stayTimer)
+      if (swapTimer) window.clearTimeout(swapTimer)
+      if (rafId) window.cancelAnimationFrame(rafId)
+      stayTimer = 0
+      swapTimer = 0
+      rafId = 0
+    }
+
+    const scheduleNext = () => {
+      clearTimers()
+      if (document.hidden) return
+      stayTimer = window.setTimeout(() => {
+        if (document.hidden) return
+        setPhase('exiting')
+        swapTimer = window.setTimeout(() => {
+          setWordIndex((prev) => (prev + 1) % words.length)
+          setPhase('entering')
+          rafId = window.requestAnimationFrame(() => {
+            rafId = window.requestAnimationFrame(() => {
+              setPhase('idle')
+              scheduleNext()
+            })
+          })
+        }, STATUS_ANIM_MS)
+      }, STATUS_STAY_MS)
+    }
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        clearTimers()
+        setPhase('idle')
+      } else {
+        scheduleNext()
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    scheduleNext()
+
     return () => {
-      if (timer !== undefined) window.clearTimeout(timer)
+      clearTimers()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
-  }, [words, active])
+  }, [active, reducedMotion, words])
 
-  return <span id="typed">{text}</span>
+  const wordClass =
+    phase === 'exiting'
+      ? 'status-word is-exiting'
+      : phase === 'entering'
+        ? 'status-word is-entering'
+        : 'status-word'
+
+  return (
+    <span className="status-pill" aria-live="off">
+      <span className="status-dot" aria-hidden="true" />
+      <span className="sr-only">{status}</span>
+      <span className="status-text" aria-hidden="true">
+        <span className="status-prefix">{prefix}</span>
+        <span
+          className="status-word-wrap"
+          style={wordWidth !== undefined ? { width: `${wordWidth}px` } : undefined}
+        >
+          <span ref={sizerRef} className="status-word-sizer">
+            {currentWord}
+          </span>
+          <span className={wordClass}>{currentWord}</span>
+        </span>
+      </span>
+    </span>
+  )
 }
 
 interface HeroProps {
@@ -167,10 +278,13 @@ export default function Hero({ hero, heroVisible = true, typingActive = true }: 
         >
           <motion.div className="hero-eyebrow" variants={heroItem}>
             <p className="hello">{hero.hello}</p>
-            <span className="status-pill">
-              <span className="status-dot" aria-hidden="true" />
-              {hero.status}
-            </span>
+            <StatusPill
+              status={hero.status}
+              prefix={hero.statusPrefix}
+              words={hero.statusWords}
+              active={typingActive}
+              reducedMotion={Boolean(reduce)}
+            />
           </motion.div>
           <motion.div className="hero-title-wrap" variants={heroItem}>
             <div className="hero-aura" aria-hidden="true" />
@@ -190,8 +304,11 @@ export default function Hero({ hero, heroVisible = true, typingActive = true }: 
             />
           )}
           <motion.p className="role" aria-live="off" variants={heroItem}>
-            <Typed words={hero.roles} active={typingActive} />
-            <span className="caret" aria-hidden="true" />
+            <TypedRole
+              words={hero.roles}
+              active={typingActive}
+              reducedMotion={Boolean(reduce)}
+            />
           </motion.p>
           <motion.p className="lede" variants={heroItem}>{hero.lede}</motion.p>
           <motion.div variants={heroItem}>
