@@ -27,7 +27,7 @@ export default function HomePage({ t, lang, heroVisible = true, introDone = true
       <Skills skills={t.skills} />
       <ServicesGrid work={t.work} lang={lang} />
       <ProcessSection process={t.process} lang={lang} />
-      <Projects projects={t.projects} showAllLink />
+      <Projects projects={t.projects} />
       <Testimonials testimonials={t.testimonials} lang={lang} />
       <Contact contact={t.contact} lang={lang} />
     </main>

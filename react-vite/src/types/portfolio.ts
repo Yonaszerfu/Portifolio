@@ -126,6 +126,7 @@ export interface ProjectItem {
   id: string
   title: string
   role: string
+  badge?: string
   text: string
   overview: string
   highlights: string[]
@@ -135,6 +136,8 @@ export interface ProjectItem {
 
 export interface ProjectsContent {
   heading: string
+  headingLead: string
+  headingAccent: string
   subtitle: string
   viewAll: string
   viewDetails: string

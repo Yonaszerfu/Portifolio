@@ -158,7 +158,9 @@ const translations: TranslationsMap = {
       ],
     },
     projects: {
-      heading: 'Projects',
+      heading: 'Latest Projects',
+      headingLead: 'Latest',
+      headingAccent: 'Projects',
       subtitle: 'Selected work across web development, full stack applications, and UI/UX design.',
       viewAll: 'All projects',
       viewDetails: 'View details',
@@ -244,6 +246,7 @@ const translations: TranslationsMap = {
           id: 'payment-system',
           title: 'Payment System',
           role: 'Full Stack Developer · Coming Soon',
+          badge: 'Coming Soon',
           text: 'An upcoming web and mobile app payment system for secure online payments in Ethiopian birr (ETB), with checkout, transaction tracking, and digital receipts.',
           overview: 'Upcoming Ethiopian birr (ETB) online payment platform built with React, Java, PostgreSQL, and REST APIs—featuring guided checkout flows, real-time transaction tracking, and digital receipts.',
           highlights: [
@@ -489,7 +492,9 @@ const translations: TranslationsMap = {
       ],
     },
     projects: {
-      heading: 'ፕሮጀክቶች',
+      heading: 'የቅርብ ጊዜ ፕሮጀክቶች',
+      headingLead: 'የቅርብ ጊዜ',
+      headingAccent: 'ፕሮጀክቶች',
       subtitle: 'በዌብ ልማት፣ በፉል ስታክ መተግበሪያዎች እና በUI/UX ዲዛይን የተመረጡ ሥራዎች።',
       viewAll: 'ሁሉንም ፕሮጀክቶች ይመልከቱ',
       viewDetails: 'ዝርዝር ይመልከቱ',
@@ -575,6 +580,7 @@ const translations: TranslationsMap = {
           id: 'payment-system',
           title: 'የክፍያ ሲስተም',
           role: 'ፉል ስታክ አልሚ · በቅርቡ',
+          badge: 'በቅርቡ',
           text: 'በኢትዮጵያ ብር (ETB) ደህንነቱ የተጠበቀ የኦንላይን ክፍያ፣ ቼክአውት፣ የግብይት ክትትል እና ዲጂታል ደረሰኝ የሚያቀርብ የዌብ እና የሞባይል የክፍያ ሲስተም ነው።',
           overview: 'በReact፣ Java፣ PostgreSQL እና REST APIዎች የሚገነባ በኢትዮጵያ ብር (ETB) የኦንላይን ክፍያ፣ የግብይት ክትትል እና ዲጂታል ደረሰኝ የሚያቀርብ መጪ የክፍያ ሲስተም።',
           highlights: [

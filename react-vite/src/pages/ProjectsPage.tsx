@@ -14,7 +14,7 @@ export default function ProjectsPage({ projects }: ProjectsPageProps) {
           ← {projects.backHome}
         </Link>
       </div>
-      <Projects projects={projects} headingTag="h1" />
+      <Projects projects={projects} isSubpage headingTag="h1" />
     </main>
   )
 }
