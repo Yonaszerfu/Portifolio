@@ -439,12 +439,19 @@ html[lang="am"] .process-heading{line-height:1.12;letter-spacing:-.01em}
 html[lang="am"] .projects-heading{line-height:1.3;letter-spacing:0}
 .projects-sub{text-align:center;margin:-20px auto 32px;max-width:56ch;color:var(--muted)}
 .projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.project-card{display:block;position:relative;aspect-ratio:16 / 9;border-radius:16px;overflow:hidden;border:1px solid var(--proj-border);background:var(--surface);text-decoration:none;isolation:isolate;transition:border-color .35s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
-.project-card:focus-visible{outline:3px solid var(--proj-gold);outline-offset:3px;border-radius:16px}
+.project-card{display:block;position:relative;aspect-ratio:16 / 9;border-radius:16px;overflow:hidden;border:1px solid var(--proj-border);background:var(--surface);isolation:isolate;transition:border-color .35s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
+.project-card:focus-within{border-color:var(--proj-gold)}
+.project-card-hit{position:absolute;inset:0;z-index:3;border-radius:16px}
+.project-card-hit:focus-visible{outline:3px solid var(--proj-gold);outline-offset:-3px;border-radius:16px}
 .project-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.22,1,.36,1)}
 .project-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--proj-gold);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 68%),var(--surface)}
-.project-badge{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3;box-shadow:0 6px 16px -6px rgba(0,0,0,.55);pointer-events:none;transition:opacity .25s ease}
+.project-badge{position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3;box-shadow:0 6px 16px -6px rgba(0,0,0,.55);pointer-events:none;transition:opacity .25s ease}
 html[lang="am"] .project-badge{letter-spacing:0}
+.project-github-btn{position:absolute;bottom:12px;right:12px;z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,var(--proj-gold) 65%,transparent);background:color-mix(in srgb,var(--bg-bottom) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--proj-gold);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.project-github-btn:focus-visible,.project-github-btn:active{background:var(--proj-gold);border-color:var(--proj-gold);color:var(--accent-ink);transform:translateY(-2px)}
+@media (hover: hover){
+  .project-github-btn:hover{background:var(--proj-gold);border-color:var(--proj-gold);color:var(--accent-ink);transform:translateY(-2px)}
+}
 .project-overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:12px 14px;background:var(--proj-overlay);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transform:translateY(100%);pointer-events:none;transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)}
 .project-overlay > *{opacity:0;transform:translateY(10px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),color .2s ease}
 .project-title{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(.95rem,1.25vw,1.12rem);line-height:1.2;color:var(--proj-gold)}
@@ -461,7 +468,7 @@ html[lang="am"] .project-title,html[lang="am"] .project-desc{line-height:1.45}
   .project-card:hover .project-badge,.project-card:focus-visible .project-badge,.project-card:focus-within .project-badge{opacity:0}
 }
 @media (hover: none) and (min-width:600px){
-  .project-overlay{opacity:1;transform:none;pointer-events:auto;justify-content:flex-end;align-items:flex-start;text-align:left;padding:14px 16px;background:linear-gradient(to top,var(--proj-overlay) 0%,color-mix(in srgb,var(--proj-overlay) 88%,transparent) 58%,color-mix(in srgb,var(--proj-overlay) 36%,transparent) 100%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .project-overlay{opacity:1;transform:none;pointer-events:none;justify-content:flex-end;align-items:flex-start;text-align:left;padding:14px 56px 14px 16px;background:linear-gradient(to top,var(--proj-overlay) 0%,color-mix(in srgb,var(--proj-overlay) 88%,transparent) 58%,color-mix(in srgb,var(--proj-overlay) 36%,transparent) 100%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
   .project-overlay > *{opacity:1;transform:none;transition-delay:0ms}
   .project-tags{justify-content:flex-start}
   .project-desc{max-width:none;-webkit-line-clamp:2}
@@ -481,8 +488,14 @@ html[lang="am"] .project-title,html[lang="am"] .project-desc{line-height:1.45}
 .project-modal-desc{margin:0;font-size:.96rem;line-height:1.6;color:var(--muted)}
 .project-modal-tags{display:flex;flex-wrap:wrap;gap:6px}
 .project-modal-tags span{font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--proj-gold) 32%,transparent);background:color-mix(in srgb,var(--proj-gold) 12%,transparent);color:var(--ink)}
-.project-modal-footer{margin-top:4px;width:100%;display:flex;align-items:center}
-.project-modal-badge{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.project-modal-footer{margin-top:4px;width:100%;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.project-modal-footer .btn{min-height:44px;flex:1 1 130px;justify-content:center}
+.btn-github{gap:8px;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.btn-github:focus-visible,.btn-github:active{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:var(--accent);color:var(--accent)}
+@media (hover: hover){
+  .btn-github:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:var(--accent);color:var(--accent)}
+}
+.project-modal-badge{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
 html[lang="am"] .project-modal-badge{letter-spacing:0}
 @keyframes projModalFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes projModalFadeOut{from{opacity:1}to{opacity:0}}
@@ -624,13 +637,13 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
 .nf-card p{color:var(--muted);margin:0 0 28px;max-width:48ch}
 
 /* === UNIFIED HOVER / FOCUS / ACTIVE GOLD ACCENT === */
-:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.btn.primary):not(.btn.primary *):not(.status-dot):not(.scroll-nav-status):not(.courses-dot):not(.skill-fill):not(.project-title):not(.project-desc):not(.project-tags):not(.project-more){
+:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-github-btn):not(.project-github-btn *):not(.btn.primary):not(.btn.primary *):not(.status-dot):not(.scroll-nav-status):not(.courses-dot):not(.skill-fill):not(.project-title):not(.project-desc):not(.project-tags):not(.project-more){
   transition:color .2s ease;
 }
 .scroll-nav-tooltip,.footer-inner{transition:opacity .18s ease,transform .18s ease,color .2s ease}
 :is(.links a,.crumb-link,.btn:not(.primary),.social-btn,#theme,#lang,.menu-btn):is(:focus-visible,:active),
 :is(.info-card,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.detail-card,.quote-card,.nf-card):is(:focus-visible,:focus-within,:active),
-:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):is(:focus-visible,:focus-within,:active) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-desc):not(.project-tags *):not(.btn.primary):not(.btn.primary *),
+:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):is(:focus-visible,:focus-within,:active) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-github-btn):not(.project-github-btn *):not(.project-desc):not(.project-tags *):not(.btn.primary):not(.btn.primary *),
 .scroll-nav-link:is(:focus-visible,:active) + .scroll-nav-tooltip{
   color:var(--accent);
 }
@@ -641,7 +654,7 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
 @media (hover: hover){
   :is(.links a,.crumb-link,.btn:not(.primary),.social-btn,#theme,#lang,.menu-btn):hover,
   :is(.info-card,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.detail-card,.quote-card,.nf-card,.footer-inner):hover,
-  :is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):hover :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-desc):not(.project-tags *):not(.btn.primary):not(.btn.primary *),
+  :is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):hover :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-github-btn):not(.project-github-btn *):not(.project-desc):not(.project-tags *):not(.btn.primary):not(.btn.primary *),
   .scroll-nav-link:hover + .scroll-nav-tooltip{
     color:var(--accent);
   }
@@ -692,7 +705,7 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
 }
 @media (max-width:599px){
   .projects-grid{grid-template-columns:1fr}
-  .project-card .project-overlay,.project-card .project-badge{display:none}
+  .project-card .project-overlay,.project-card .project-badge,.project-card .project-github-btn{display:none}
   .info-cards{grid-template-columns:1fr;gap:14px}
   .services-card{padding:20px;border-radius:26px}
   .services-grid-list{grid-template-columns:1fr;gap:12px}
@@ -724,7 +737,7 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
   .status-word{will-change:auto}
   .hero-aura{will-change:auto}
   .hero-glow{opacity:.28;transition:none}
-  .btn,.btn-arrow,.social-btn,.links a,.logo,.logo::after,.logo-icon,#theme,#lang,.menu-btn,.menu-icon span,.nav-menu,.project-card,.project-img,.project-overlay,.project-overlay > *,.project-badge,.edu-item,.edu-item::before,.edu-body,.edu-badge,.course-row,.skill-fill,.slider-track,.quote-author::after,.field input,.field textarea,.crumb-link,.hero-photo,.scroll-nav-progress,.scroll-nav-item,.scroll-nav-tooltip,.scroll-nav-top{transition:color .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
+  .btn,.btn-arrow,.social-btn,.links a,.logo,.logo::after,.logo-icon,#theme,#lang,.menu-btn,.menu-icon span,.nav-menu,.project-card,.project-img,.project-overlay,.project-overlay > *,.project-badge,.project-github-btn,.edu-item,.edu-item::before,.edu-body,.edu-badge,.course-row,.skill-fill,.slider-track,.quote-author::after,.field input,.field textarea,.crumb-link,.hero-photo,.scroll-nav-progress,.scroll-nav-item,.scroll-nav-tooltip,.scroll-nav-top{transition:color .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
   .info-card,.uni-card,.courses-card,.course-row,.skill-card,.skill-track,.quote-card,.slider-btn,.process-card,.services-tile,.services-tile h3,.scroll-nav-link{transition:border-color .2s ease,color .2s ease,background-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
   .scroll-nav-icon{transition:opacity .15s ease}
   .slider-dot::after{transition:border-color .25s ease,background-color .25s ease}
@@ -733,7 +746,7 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
   .nav-menu a{transition:color .2s ease,background-color .2s ease}
   .nav-menu a::before,.nav-menu a::after{transition:opacity .2s ease}
   .courses-icon{transition:none}
-  .btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu a:hover,.nav-menu a:focus-visible,.nav-menu a:active,.uni-card:hover,.courses-card:hover,.courses-card:hover .courses-icon,.course-row:hover,.course-row:focus-visible,.course-row:active,.skill-card:hover,.skill-item:hover,.process-card:hover,.process-card:focus-visible,.process-card:active,#work .services-tile:hover,#work .services-tile:focus-visible,#work .services-tile:active,.project-card:hover,.project-card:focus-visible,.project-card:focus-within,.project-card:hover .project-img,.project-card:focus-visible .project-img,.project-card:focus-within .project-img,.edu-body:hover,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
+  .btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu a:hover,.nav-menu a:focus-visible,.nav-menu a:active,.uni-card:hover,.courses-card:hover,.courses-card:hover .courses-icon,.course-row:hover,.course-row:focus-visible,.course-row:active,.skill-card:hover,.skill-item:hover,.process-card:hover,.process-card:focus-visible,.process-card:active,#work .services-tile:hover,#work .services-tile:focus-visible,#work .services-tile:active,.project-card:hover,.project-card:focus-visible,.project-card:focus-within,.project-card:hover .project-img,.project-card:focus-visible .project-img,.project-card:focus-within .project-img,.project-github-btn:hover,.project-github-btn:focus-visible,.edu-body:hover,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
   .nav-menu a:hover::after,.nav-menu a:focus-visible::after,.nav-menu a:active::after,.nav-menu a.active::after,.nav-menu a[aria-current="true"]::after,.nav-menu a[aria-current="page"]::after{transform:translateY(-50%)}
   @media (min-width:900px){
     #site-header .nav-menu a::after{transition:none}

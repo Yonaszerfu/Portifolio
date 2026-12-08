@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import NotFound from '../components/NotFound'
+import { GitHubIcon } from '../components/SocialLinks'
 import type { NotFoundContent, ProjectsContent } from '../types/portfolio'
 
 interface ProjectDetailPageProps {
@@ -73,6 +74,18 @@ export default function ProjectDetailPage({
             <Link className="btn primary" to="/#contact">
               {ctaContact} <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
+            {project.github && (
+              <a
+                className="btn btn-github"
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} on GitHub`}
+              >
+                <GitHubIcon size={18} />
+                <span>{projects.githubLabel}</span>
+              </a>
+            )}
             {nextProject && nextProject.id !== project.id && (
               <Link className="btn" to={`/projects/${nextProject.id}`}>
                 {projects.nextProject}: {nextProject.title} →

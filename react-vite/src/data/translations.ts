@@ -174,6 +174,7 @@ const translations: TranslationsMap = {
       roleLabel: 'Role',
       nextProject: 'Next project',
       closeLabel: 'Close project details',
+      githubLabel: 'GitHub',
       items: [
         {
           id: 'movie-watch-list',
@@ -188,6 +189,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['UI/UX', 'Android Studio', 'Streaming UI'],
           image: '/images/projects/project-1.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'creative-portfolio',
@@ -202,6 +204,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Figma', 'Wireframes', 'Prototyping'],
           image: '/images/projects/project-2.jpg',
+          github: '',
         },
         {
           id: 'hospital-management-system',
@@ -216,6 +219,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['C#', 'ASP.NET', 'PostgreSQL'],
           image: '/images/projects/project-3.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'daily-bible-verse-telegram-bot',
@@ -230,6 +234,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Telegram Bot', 'Automation', 'Mini App'],
           image: '/images/projects/telegram-bot.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'emerta-public-library-website',
@@ -244,6 +249,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['HTML', 'JS', 'Node.js', 'MySQL'],
           image: '/images/projects/emerta-library.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'payment-system',
@@ -259,6 +265,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['React', 'Java', 'PostgreSQL', 'REST API'],
           image: '/images/projects/payment-system.jpg',
+          github: '',
         },
       ],
       note: '',
@@ -511,6 +518,7 @@ const translations: TranslationsMap = {
       roleLabel: 'ድርሻ',
       nextProject: 'ቀጣይ ፕሮጀክት',
       closeLabel: 'ዝርዝር ዝጋ',
+      githubLabel: 'GitHub',
       items: [
         {
           id: 'movie-watch-list',
@@ -525,6 +533,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['UI/UX', 'Android Studio', 'Streaming UI'],
           image: '/images/projects/project-1.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'creative-portfolio',
@@ -539,6 +548,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Figma', 'Wireframes', 'Prototyping'],
           image: '/images/projects/project-2.jpg',
+          github: '',
         },
         {
           id: 'hospital-management-system',
@@ -553,6 +563,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['C#', 'ASP.NET', 'PostgreSQL'],
           image: '/images/projects/project-3.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'daily-bible-verse-telegram-bot',
@@ -567,6 +578,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Telegram Bot', 'Automation', 'Mini App'],
           image: '/images/projects/telegram-bot.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'emerta-public-library-website',
@@ -581,6 +593,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['HTML', 'JS', 'Node.js', 'MySQL'],
           image: '/images/projects/emerta-library.jpg',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'payment-system',
@@ -596,6 +609,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['React', 'Java', 'PostgreSQL', 'REST API'],
           image: '/images/projects/payment-system.jpg',
+          github: '',
         },
       ],
       note: '',

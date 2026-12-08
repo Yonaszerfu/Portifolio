@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import FadeIn from './FadeIn'
+import { GitHubIcon } from './SocialLinks'
 import type { CSSVarStyle, ProjectItem, ProjectsContent } from '../types/portfolio'
 
 interface ProjectsProps {
@@ -165,13 +166,17 @@ export default function Projects({
             const showImage = Boolean(project.image && !failedImages[project.id])
             const cardStyle: CSSVarStyle = { '--i': idx }
             return (
-              <Link
+              <article
                 key={project.id}
                 className="project-card"
-                to={`/projects/${project.id}`}
                 style={cardStyle}
-                onClick={handleCardClick(project)}
               >
+                <Link
+                  className="project-card-hit"
+                  to={`/projects/${project.id}`}
+                  aria-label={project.title}
+                  onClick={handleCardClick(project)}
+                />
                 {showImage ? (
                   <img
                     className="project-img"
@@ -203,7 +208,20 @@ export default function Projects({
                   </div>
                 )}
                 {project.badge && <span className="project-badge">{project.badge}</span>}
-                <div className="project-overlay">
+                {project.github && (
+                  <a
+                    className="project-github-btn"
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${project.title} on GitHub`}
+                    title={`View ${project.title} on GitHub`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <GitHubIcon size={16} />
+                  </a>
+                )}
+                <div className="project-overlay" aria-hidden="true">
                   <h3 className="project-title" style={{ '--item-i': 0 } as CSSVarStyle}>
                     {project.title}
                   </h3>
@@ -221,7 +239,7 @@ export default function Projects({
                     {projects.viewDetails} <span aria-hidden="true">→</span>
                   </span>
                 </div>
-              </Link>
+              </article>
             )
           })}
         </div>
@@ -314,6 +332,18 @@ export default function Projects({
                     >
                       {projects.viewDetails} <span className="btn-arrow" aria-hidden="true">→</span>
                     </Link>
+                  )}
+                  {activeModalProject.github && (
+                    <a
+                      className="btn btn-github project-modal-github"
+                      href={activeModalProject.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${activeModalProject.title} on GitHub`}
+                    >
+                      <GitHubIcon size={18} />
+                      <span>{projects.githubLabel}</span>
+                    </a>
                   )}
                 </div>
               </div>

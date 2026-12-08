@@ -134,6 +134,7 @@ export interface ProjectItem {
   highlights: string[]
   tags: string[]
   image?: string
+  github?: string
 }
 
 export interface ProjectsContent {
@@ -151,6 +152,7 @@ export interface ProjectsContent {
   roleLabel: string
   nextProject: string
   closeLabel: string
+  githubLabel: string
   items: ProjectItem[]
   note: string
 }
