@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Yonas Zerfu – Full Stack Developer and Designer">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1F0A02"/>
+      <stop offset="45%" stop-color="#471C04"/>
+      <stop offset="100%" stop-color="#6E310A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#140702" fill-opacity=".68" stroke="#F8B24A" stroke-opacity=".22" stroke-width="2"/>
+  <text x="120" y="220" fill="#F8B24A" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="600" font-size="28" letter-spacing="2">FULL STACK DEVELOPER &amp; DESIGNER</text>
+  <text x="120" y="330" fill="#FFF1DC" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="92">Yonas Zerfu</text>
+  <text x="120" y="410" fill="#D9B793" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="500" font-size="32">Dire Dawa University · Harar, Ethiopia</text>
+  <text x="120" y="486" fill="#F8B24A" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="600" font-size="24">Java · Spring · React · Angular · UI/UX Design</text>
+</svg>

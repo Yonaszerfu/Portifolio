@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yonas Zerfu – Full Stack Developer &amp; Designer</title>
+  <meta name="description" content="Portfolio of Yonas Zerfu, IT student at Dire Dawa University, full stack developer and designer.">
+  <meta name="author" content="Yonas Zerfu">
+  <meta name="theme-color" content="#1F0A02">
+  <meta name="theme-color" content="#FFF4E6" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg">
+  <link rel="canonical" href="https://yonaszerfu.github.io/yonas-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yonas Zerfu">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+  <meta property="og:description" content="Portfolio of Yonas Zerfu, IT student at Dire Dawa University, full stack developer and designer.">
+  <meta property="og:url" content="https://yonaszerfu.github.io/yonas-portfolio/">
+  <meta property="og:image" content="https://yonaszerfu.github.io/yonas-portfolio/og-image.svg">
+  <meta property="og:image:alt" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+  <meta name="twitter:description" content="Portfolio of Yonas Zerfu, IT student at Dire Dawa University, full stack developer and designer.">
+  <meta name="twitter:image" content="https://yonaszerfu.github.io/yonas-portfolio/og-image.svg">
+  <meta name="twitter:image:alt" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <script>
+  // Intro screen settings (times in ms): logoInMs (logo pop-in), barDelay (wait before bar starts),
+  // duration (0-100% progress bar), pauseAtFull (pause at 100%), contentOutMs (content dissolve),
+  // exitDuration (overlay fade-out, runs with contentOutMs), minTime (minimum display),
+  // maxTime (failsafe auto-close), logoText, fullName, and showOncePerSession (true = once per session).
+  window.INTRO_CONFIG={
+    logoInMs:300,
+    barDelay:250,
+    duration:900,
+    pauseAtFull:100,
+    contentOutMs:350,
+    exitDuration:600,
+    minTime:1300,
+    maxTime:4000,
+    logoText:'</> Yonka.',
+    fullName:'Yonas Zerfu',
+    showOncePerSession:true
+  };
+  (function(){
+    var d=document.documentElement;
+    try{
+      var t=localStorage.getItem('theme');
+      if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}
+      var l=localStorage.getItem('lang');
+      if(l==='en'||l==='am'){d.setAttribute('lang',l);}
+    }catch(e){}
+    // Temporary dev helper: remove the ?intro=1 check below when you no longer need forced replay
+    var forceReplay=/(?:^|[?&])intro=1(?:&|$)/.test(window.location.search);
+    var seen=false;
+    if(!forceReplay&&window.INTRO_CONFIG.showOncePerSession){
+      try{seen=sessionStorage.getItem('yonka_intro_seen')==='1';}catch(e){}
+    }
+    if(!seen){d.setAttribute('data-intro','active');}
+  })();
+  </script>
+  <style>html[data-intro="active"]{background:#1F0A02;background-image:linear-gradient(215deg,#6E310A 0%,#471C04 45%,#1F0A02 100%)}html[data-intro="active"][data-theme="light"]{background:#FFF4E6;background-image:linear-gradient(215deg,#FFEAD0 0%,#FFF4E6 45%,#FFF9F2 100%)}html[data-intro="active"] body{overflow:hidden}</style>
+  <!-- Privacy-friendly, cookie-free analytics (update data-domain if using a custom domain) -->
+  <script defer data-domain="yonaszerfu.github.io" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

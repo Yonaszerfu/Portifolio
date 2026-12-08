@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yonas Zerfu – Full Stack Developer &amp; Designer</title>
+<meta name="description" content="Portfolio of Yonas Zerfu, IT student at Dire Dawa University, full stack developer and designer.">
+<meta name="author" content="Yonas Zerfu">
+<meta name="theme-color" content="#1F0A02">
+<meta name="theme-color" content="#FFF4E6" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://yonaszerfu.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yonas Zerfu">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+<meta property="og:description" content="Portfolio of Yonas Zerfu, IT student at Dire Dawa University, full stack developer and designer.">
+<meta property="og:url" content="https://yonaszerfu.github.io/">
+<meta property="og:image" content="https://yonaszerfu.github.io/og-image.svg">
+<meta property="og:image:alt" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+<meta name="twitter:description" content="Portfolio of Yonas Zerfu, IT student at Dire Dawa University, full stack developer and designer.">
+<meta name="twitter:image" content="https://yonaszerfu.github.io/og-image.svg">
+<meta name="twitter:image:alt" content="Yonas Zerfu – Full Stack Developer &amp; Designer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+// Intro screen settings (times in ms): logoInMs (logo pop-in), barDelay (wait before bar starts),
+// duration (0-100% progress bar), pauseAtFull (pause at 100%), contentOutMs (content dissolve),
+// exitDuration (overlay fade-out, runs with contentOutMs), minTime (minimum display),
+// maxTime (failsafe auto-close), logoText, fullName, and showOncePerSession (true = once per session).
+window.INTRO_CONFIG={
+  logoInMs:300,
+  barDelay:250,
+  duration:900,
+  pauseAtFull:100,
+  contentOutMs:350,
+  exitDuration:600,
+  minTime:1300,
+  maxTime:4000,
+  logoText:'</> Yonka.',
+  fullName:'Yonas Zerfu',
+  showOncePerSession:true
+};
+(function(){
+  var d=document.documentElement;
+  try{
+    var t=localStorage.getItem('theme');
+    if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}
+    var l=localStorage.getItem('lang');
+    if(l==='en'||l==='am'){d.setAttribute('lang',l);}
+    if(l==='am'){d.setAttribute('data-i18n-pending','');}
+  }catch(e){}
+  // Temporary dev helper: remove the ?intro=1 check below when you no longer need forced replay
+  var forceReplay=/(?:^|[?&])intro=1(?:&|$)/.test(window.location.search);
+  var seen=false;
+  if(!forceReplay&&window.INTRO_CONFIG.showOncePerSession){
+    try{seen=sessionStorage.getItem('yonka_intro_seen')==='1';}catch(e){}
+  }
+  if(!seen){d.setAttribute('data-intro','active');}
+  if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    d.setAttribute('data-hero-intro','pending');
+  }
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+<!-- Privacy-friendly, cookie-free analytics (update data-domain if using a custom domain) -->
+<script defer data-domain="yonaszerfu.github.io" src="https://plausible.io/js/script.js"></script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div id="intro-loader" class="intro-loader">
+  <span id="intro-status" class="sr-only" role="status" aria-live="polite" data-i18n="intro.loading">Loading</span>
+  <div class="intro-glow" aria-hidden="true"></div>
+  <div class="intro-inner" aria-hidden="true">
+    <p id="intro-logo" class="intro-logo">&lt;<span class="intro-slash">/</span>&gt; Yonka.</p>
+    <p id="intro-name" class="intro-name">Yonas Zerfu</p>
+    <div class="intro-progress-wrap">
+      <div class="intro-track"><div id="intro-fill" class="intro-fill"></div></div>
+      <span id="intro-pct" class="intro-pct">0%</span>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('intro-loader');
+  if(!el||!document.documentElement.hasAttribute('data-intro')){if(el&&el.parentNode){el.parentNode.removeChild(el);}return;}
+  var cfg=window.INTRO_CONFIG||{};
+  if(Number(cfg.logoInMs)>0){el.style.setProperty('--intro-logo-ms',Number(cfg.logoInMs)+'ms');}
+  if(Number(cfg.contentOutMs)>=0){el.style.setProperty('--intro-content-out-ms',Number(cfg.contentOutMs)+'ms');}
+  if(Number(cfg.exitDuration)>0){el.style.setProperty('--intro-exit-ms',Number(cfg.exitDuration)+'ms');}
+  var logoEl=document.getElementById('intro-logo');
+  var nameEl=document.getElementById('intro-name');
+  if(logoEl&&cfg.logoText){
+    var idx=cfg.logoText.indexOf('/');
+    if(idx!==-1){
+      logoEl.textContent='';
+      logoEl.appendChild(document.createTextNode(cfg.logoText.slice(0,idx)));
+      var slash=document.createElement('span');slash.className='intro-slash';slash.textContent='/';
+      logoEl.appendChild(slash);
+      logoEl.appendChild(document.createTextNode(cfg.logoText.slice(idx+1)));
+    }else{logoEl.textContent=cfg.logoText;}
+  }
+  if(nameEl&&cfg.fullName){nameEl.textContent=cfg.fullName;}
+  if(document.documentElement.getAttribute('lang')==='am'){
+    var st=document.getElementById('intro-status');if(st){st.textContent='በመጫን ላይ';}
+  }
+})();
+</script>
+<a class="skip-link" href="#top" data-i18n="nav.skip">Skip to content</a>
+<header id="site-header" data-menu="closed">
+  <nav class="wrap" aria-label="Main" data-i18n-aria-label="nav.aria">
+    <a class="logo" href="#top"><img class="logo-icon" src="images/logo-icon.png" alt="" width="24" height="24" aria-hidden="true"><span data-i18n="nav.logo">Yonka.</span></a>
+    <div class="nav-right">
+      <div id="primary-nav" class="links nav-menu">
+        <a class="active" href="#top" data-section="top" aria-current="true" data-i18n="nav.home">Home</a>
+        <a href="#about" data-section="about" data-i18n="nav.about">About</a>
+        <a href="#education" data-section="education" data-i18n="nav.education">Education</a>
+        <a href="#stack" data-section="stack" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-section="projects" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" data-section="contact" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button id="lang" type="button" aria-label="Switch language to Amharic">አማ</button>
+        <button id="theme" type="button" aria-label="Switch light or dark theme" data-i18n-aria-label="nav.themeAria">◐</button>
+        <button id="menu-toggle" class="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="top" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-main">
+        <div class="hero-eyebrow">
+          <p class="hello" data-i18n="hero.hello">Hello, I’m</p>
+          <span class="status-pill" aria-live="off">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="sr-only" data-i18n="hero.status">Open to Collaborate &amp; Design Projects</span>
+            <span class="status-text" aria-hidden="true">
+              <span class="status-prefix" data-i18n="hero.statusPrefix">Open to</span>
+              <span id="status-word-wrap" class="status-word-wrap">
+                <span id="status-word-sizer" class="status-word-sizer">Collaborate</span>
+                <span id="status-word" class="status-word">Collaborate</span>
+              </span>
+            </span>
+          </span>
+        </div>
+        <div class="hero-title-wrap">
+          <div class="hero-aura" aria-hidden="true"></div>
+          <h1 id="hero-name" aria-label="Yonas Zerfu">Yonas Zerfu</h1>
+        </div>
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-glow" aria-hidden="true"></div>
+          <img class="hero-photo" src="images/yonas.jpg" alt="Photo of Yonas Zerfu" width="240" height="240">
+        </div>
+        <p class="role" aria-live="off"><span id="role-wipe" class="role-wipe" data-text="UI/UX Designer">UI/UX Designer</span></p>
+        <p class="lede" data-i18n="hero.lede">I design and build websites and apps that are easy to use, from the interface people see to the systems behind it.</p>
+        <div class="social-row" data-social-links aria-label="Contact links"></div>
+        <div class="btns">
+          <a class="btn primary" href="#projects"><span data-i18n="hero.ctaWork">See my work</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="assets/Yonas_Zerfu_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Yonas Zerfu's CV (opens in a new tab)"><span data-i18n="hero.ctaCv">View CV</span> <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="#contact" data-i18n="hero.ctaContact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About info cards can be edited via INFO_CARDS_DATA at the top of script.js -->
+  <section id="about" aria-labelledby="about-heading"><div class="wrap about">
+    <h2 id="about-heading" data-i18n="about.heading">About me</h2>
+    <div class="about-body">
+      <p data-i18n="about.p1">I’m an IT student at Dire Dawa University and a full stack developer. I enjoy turning ideas into working products: sketching the interface, building the front end, and developing the back end that powers it. I have experience in building web and mobile applications using technologies like HTML, CSS, JavaScript, Node.js, Laravel, Flutter, and Android Studio. Alongside code, I work in graphic design, content creation and media management, so I can take a project from first sketch to finished launch.</p>
+    </div>
+    <ul class="info-cards" id="info-cards"></ul>
+  </div></section>
+
+  <!-- Education entries are populated from EDUCATION_DATA at the top of script.js -->
+  <section id="education" aria-labelledby="education-heading"><div class="wrap">
+    <h2 id="education-heading" class="edu-heading">
+      <img class="edu-icon" src="images/education-icon.png" alt="" width="28" height="28" aria-hidden="true">
+      <span data-i18n="education.heading">Academic Background</span>
+    </h2>
+    <ol class="edu-list" id="edu-list">
+      <li class="edu-item">
+        <div class="edu-date-col"></div>
+        <div class="edu-body">
+          <h3 class="edu-school">St. Joseph Catholic School</h3>
+          <p class="edu-title">Primary and secondary education</p>
+        </div>
+      </li>
+      <li class="edu-item">
+        <div class="edu-date-col"></div>
+        <div class="edu-body">
+          <h3 class="edu-school">Rasmi Private School</h3>
+          <p class="edu-title">Studied English and Somali, building strong skills in speaking, reading, and writing in both languages.</p>
+        </div>
+      </li>
+      <li class="edu-item is-current">
+        <div class="edu-date-col"></div>
+        <div class="edu-body">
+          <div class="edu-body-head">
+            <h3 class="edu-school">Dire Dawa University</h3>
+            <span class="edu-badge">Present</span>
+          </div>
+          <p class="edu-title">Pursuing a BSc in Information Technology</p>
+          <p class="edu-detail">School of Computer</p>
+        </div>
+      </li>
+    </ol>
+  </div></section>
+
+  <!-- Current Studies card data can be edited via UNIVERSITY_DATA at the top of script.js -->
+  <section id="university" aria-labelledby="university-heading"><div class="wrap">
+    <h2 id="university-heading" class="uni-heading" data-i18n="university.heading">Education</h2>
+    <div class="uni-grid">
+      <article class="uni-card" id="university-card">
+      <div class="uni-header">
+        <div class="uni-head-icon-wrap" aria-hidden="true">
+          <img class="uni-head-icon" src="images/uni-grad-icon.png" alt="" width="34" height="34">
+        </div>
+        <div class="uni-head-text">
+          <h3 class="uni-title" data-i18n="university.university">Dire Dawa University</h3>
+          <p class="uni-subtitle" data-i18n="university.subtitle">Institute of Technology | School of Computing</p>
+        </div>
+      </div>
+
+      <div class="uni-divider" aria-hidden="true"></div>
+
+      <div class="uni-details">
+        <div class="uni-detail-block">
+          <h4 class="uni-subhead">
+            <img class="uni-inline-icon" src="images/uni-crystal-icon.png" alt="" width="20" height="20" aria-hidden="true">
+            <span data-i18n="university.degree">BSc in Information Technology</span>
+          </h4>
+          <p class="uni-desc" data-i18n="university.focus">Focusing on Computer Network, Operating System, OOP, AI, ML&amp;NLP and Web/Mobile Development.</p>
+        </div>
+        <div class="uni-detail-block">
+          <h4 class="uni-subhead">
+            <img class="uni-inline-icon" src="images/uni-calendar-icon.png" alt="" width="20" height="20" aria-hidden="true">
+            <span data-i18n="university.statusHeading">Current Academic Status</span>
+          </h4>
+          <p class="uni-desc" data-i18n="university.status">4th Year, 1st Semester (Completing)</p>
+        </div>
+      </div>
+
+      <div class="uni-divider" aria-hidden="true"></div>
+
+      <div class="uni-progress">
+        <div class="uni-progress-head">
+          <span class="uni-progress-label" data-i18n="university.progressLabel">Year 4 Semester 1 Progress</span>
+          <span class="uni-progress-pct" id="uni-progress-pct">90%</span>
+        </div>
+        <div class="uni-progress-track" id="uni-progress-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Year 4 Semester 1 progress" data-i18n-aria-label="university.progressAria">
+          <div class="uni-progress-fill" id="uni-progress-fill"></div>
+        </div>
+        <div class="uni-footer">
+          <span data-i18n="university.graduation">Expected Graduation: July 2027</span>
+          <span data-i18n="university.gpa">GPA: Excellent Standing</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Key Courses Completed data can be edited via COURSES_DATA at the top of script.js -->
+    <article class="courses-card" id="courses-card" aria-labelledby="courses-heading">
+      <div class="courses-header">
+        <div class="courses-title-row">
+          <img class="courses-icon" src="images/courses-icon.png" alt="" width="28" height="28" aria-hidden="true">
+          <h3 id="courses-heading" class="courses-title" data-i18n="courses.title">Key Courses Completed</h3>
+          <span class="courses-dot" aria-hidden="true"></span>
+        </div>
+        <p class="courses-desc" data-i18n="courses.description">Courses completed with great distinctions. High achievements in practical coding and engineering projects.</p>
+      </div>
+      <ul class="courses-list" id="courses-list">
+        <li class="course-row" tabindex="0"><span class="course-name">Internet Programming</span><span class="course-grade"><span class="sr-only">Grade A</span><span aria-hidden="true">A</span></span></li>
+        <li class="course-row" tabindex="0"><span class="course-name">Object Oriented Programming</span><span class="course-grade"><span class="sr-only">Grade A-</span><span aria-hidden="true">A-</span></span></li>
+        <li class="course-row" tabindex="0"><span class="course-name">Java Programming</span><span class="course-grade"><span class="sr-only">Grade B+</span><span aria-hidden="true">B+</span></span></li>
+        <li class="course-row" tabindex="0"><span class="course-name">Advanced Database System</span><span class="course-grade"><span class="sr-only">Grade A</span><span aria-hidden="true">A</span></span></li>
+        <li class="course-row" tabindex="0"><span class="course-name">Mobile/Web Development</span><span class="course-grade"><span class="sr-only">Grade A-</span><span aria-hidden="true">A-</span></span></li>
+        <li class="course-row" tabindex="0"><span class="course-name">Data Structure&amp;Algorithm</span><span class="course-grade"><span class="sr-only">Grade B</span><span aria-hidden="true">B</span></span></li>
+        <li class="course-row" tabindex="0"><span class="course-name">Operating System</span><span class="course-grade"><span class="sr-only">Grade B+</span><span aria-hidden="true">B+</span></span></li>
+      </ul>
+    </article>
+    </div>
+  </div></section>
+
+  <section id="stack"><div class="wrap">
+    <h2 data-i18n="skills.heading">Skills</h2>
+    <div class="skills-grid">
+      <article class="skill-card">
+        <h3 data-i18n="skills.groups.0">Frontend</h3>
+        <ul class="skill-list">
+          <li class="skill-item" style="--level:92%;--i:0">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.htmlCss">HTML5 &amp; CSS3</span><span class="skill-pct">92%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5 and CSS3 proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:88%;--i:1">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.jsTs">JavaScript &amp; TypeScript</span><span class="skill-pct">88%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript and TypeScript proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:85%;--i:2">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.react">React</span><span class="skill-pct">85%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="React proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:82%;--i:3">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.angular">Angular</span><span class="skill-pct">82%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Angular proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:86%;--i:4">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.bootstrap">Bootstrap</span><span class="skill-pct">86%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Bootstrap proficiency"><span class="skill-fill"></span></div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="skill-card">
+        <h3 data-i18n="skills.groups.1">Backend</h3>
+        <ul class="skill-list">
+          <li class="skill-item" style="--level:85%;--i:0">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.javaSpring">Java &amp; Spring</span><span class="skill-pct">85%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Java and Spring proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:82%;--i:1">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.node">Node.js</span><span class="skill-pct">82%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Node.js proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:80%;--i:2">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.mysql">MySQL</span><span class="skill-pct">80%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="MySQL proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:78%;--i:3">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.pythonCpp">Python &amp; C++</span><span class="skill-pct">78%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Python and C++ proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:84%;--i:4">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.linuxGit">Linux, Git &amp; Bash</span><span class="skill-pct">84%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Linux, Git, and Bash proficiency"><span class="skill-fill"></span></div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="skill-card">
+        <h3 data-i18n="skills.groups.2">Design</h3>
+        <ul class="skill-list">
+          <li class="skill-item" style="--level:90%;--i:0">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.uiux">UI/UX Design</span><span class="skill-pct">90%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="UI/UX Design proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:88%;--i:1">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.wireframe">Wireframing &amp; Prototyping</span><span class="skill-pct">88%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Wireframing and Prototyping proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:86%;--i:2">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.figma">Figma</span><span class="skill-pct">86%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Figma proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:85%;--i:3">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.graphic">Graphic Design</span><span class="skill-pct">85%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Graphic Design proficiency"><span class="skill-fill"></span></div>
+          </li>
+          <li class="skill-item" style="--level:84%;--i:4">
+            <div class="skill-head"><span class="skill-name" data-i18n="skills.names.brandMedia">Brand &amp; Media Visuals</span><span class="skill-pct">84%</span></div>
+            <div class="skill-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Brand and Media Visuals proficiency"><span class="skill-fill"></span></div>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- Services tiles are populated from SERVICES_DATA at the top of script.js -->
+  <section id="work" aria-labelledby="work-heading"><div class="wrap">
+    <h2 id="work-heading" data-i18n="work.heading">Services</h2>
+    <div class="services-card" role="group" aria-label="Services" data-i18n-aria-label="work.servicesLabel">
+      <p class="services-label" aria-hidden="true" data-i18n="work.servicesLabel">Services</p>
+      <ul class="services-grid-list" id="services-grid-list"></ul>
+    </div>
+  </div></section>
+
+  <!-- Stack & Process data can be edited via PROCESS_CARDS at the top of script.js -->
+  <section id="process" aria-labelledby="process-heading"><div class="wrap process-layout">
+    <div class="process-head">
+      <p class="process-eyebrow" data-i18n="process.eyebrow">STACK &amp; PROCESS</p>
+      <h2 id="process-heading" class="process-heading" data-i18n="process.heading">How I approach the work.</h2>
+    </div>
+    <div class="process-content">
+      <ul class="process-cards" id="process-cards">
+        <li class="process-card" tabindex="0" style="--i:0">
+          <h3>Design with intention</h3>
+          <p>I start with structure, hierarchy and a clear story, so the interface supports the message instead of just decorating it.</p>
+        </li>
+        <li class="process-card" tabindex="0" style="--i:1">
+          <h3>Build for clarity</h3>
+          <p>I write code that stays readable, scalable and practical, so it is easy to improve and maintain in the future.</p>
+        </li>
+        <li class="process-card" tabindex="0" style="--i:2">
+          <h3>Ship with purpose</h3>
+          <p>Every section, animation and interaction should add to the experience and never distract from it.</p>
+        </li>
+      </ul>
+    </div>
+  </div></section>
+
+  <!-- Projects are rendered from PROJECTS_DATA at the top of script.js -->
+  <section id="projects" aria-labelledby="projects-heading"><div class="wrap">
+    <h2 id="projects-heading" class="projects-heading"><span class="projects-title-lead" data-i18n="projects.headingLead">Latest</span> <span class="projects-title-accent" data-i18n="projects.headingAccent">Projects</span></h2>
+    <div id="projects-grid" class="projects-grid"></div>
+  </div></section>
+
+  <section id="testimonials" aria-labelledby="testimonials-heading"><div class="wrap">
+    <div class="testimonials-head">
+      <h2 id="testimonials-heading" data-i18n="testimonials.heading">Testimonials</h2>
+      <div class="slider-controls">
+        <button class="slider-btn" type="button" data-dir="prev" aria-label="Previous testimonial" data-i18n-aria-label="testimonials.prevAria">‹</button>
+        <button class="slider-btn" type="button" data-dir="next" aria-label="Next testimonial" data-i18n-aria-label="testimonials.nextAria">›</button>
+      </div>
+    </div>
+    <!-- Testimonials are populated from TESTIMONIALS_DATA at the top of script.js -->
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="Testimonials" data-i18n-aria-label="testimonials.carouselAria" tabindex="0">
+      <div class="slider-viewport">
+        <div class="slider-track" style="--slide:0">
+          <figure class="quote-card" aria-hidden="false" tabindex="0">
+            <blockquote>“During his time with us, Yonas solved many PC and printer problems, from slow computers and software errors to printers that would not connect. He worked carefully in a busy office, treated everyone with respect and taught our staff simple steps to avoid the same problems.”</blockquote>
+            <figcaption>
+              <span class="quote-author">Yusuf Ahmed</span>
+              <span class="quote-role">Director of Customs Commission</span>
+            </figcaption>
+          </figure>
+          <figure class="quote-card" aria-hidden="true" tabindex="-1">
+            <blockquote>“Yonas designed our posters and handled the photos and posts for our event. Everything was ready before the deadline, and many people told us it looked professional.”</blockquote>
+            <figcaption>
+              <span class="quote-author">Teshome Getachew</span>
+              <span class="quote-role">Singer</span>
+            </figcaption>
+          </figure>
+          <figure class="quote-card" aria-hidden="true" tabindex="-1">
+            <blockquote>“Yonas learns fast and finishes what he starts. His final project showed strong skills in both the back end and the design, and he took feedback well.”</blockquote>
+            <figcaption>
+              <span class="quote-author">Mr. Kumkumo</span>
+              <span class="quote-role">Lecturer of Dire Dawa University</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="slider-footer">
+        <div class="slider-dots" role="group" aria-label="Choose a testimonial" data-i18n-aria-label="testimonials.tablistAria">
+          <button class="slider-dot is-active" type="button" aria-pressed="true" aria-label="Testimonial 1" data-index="0"></button>
+          <button class="slider-dot" type="button" aria-pressed="false" aria-label="Testimonial 2" data-index="1"></button>
+          <button class="slider-dot" type="button" aria-pressed="false" aria-label="Testimonial 3" data-index="2"></button>
+        </div>
+        <span class="slider-status" aria-live="polite">1 / 3</span>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap contact-grid">
+    <div class="contact-info">
+      <h2 data-i18n="contact.heading">Let’s work together</h2>
+      <p data-i18n="contact.intro">Have a project, an internship or an idea? Send me a message using the form and I will reply as soon as I can.</p>
+      <div class="social-row contact-social" data-social-links aria-label="Contact links"></div>
+    </div>
+
+    <form id="contact-form" class="contact-form" action="https://formspree.io/f/myejzwdg" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New message from Yonas Zerfu Portfolio">
+      <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="field">
+        <label for="cf-name" data-i18n="contact.nameLabel">Name</label>
+        <input id="cf-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Your name" data-i18n-placeholder="contact.namePlaceholder" aria-describedby="cf-name-error">
+        <span class="field-error" id="cf-name-error" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="cf-email" data-i18n="contact.emailLabel">Email</label>
+        <input id="cf-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="contact.emailPlaceholder" aria-describedby="cf-email-error">
+        <span class="field-error" id="cf-email-error" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="cf-message" data-i18n="contact.messageLabel">Message</label>
+        <textarea id="cf-message" name="message" rows="4" required minlength="10" placeholder="Tell me about your project or idea..." data-i18n-placeholder="contact.messagePlaceholder" aria-describedby="cf-message-error"></textarea>
+        <span class="field-error" id="cf-message-error" aria-live="polite"></span>
+      </div>
+
+      <button class="btn primary submit-btn" type="submit"><span data-i18n="contact.submit">Send message</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap footer-inner"><span>© <span id="yr">2026</span> <span data-i18n="footer.owner">Yonas Zerfu.</span> <span data-i18n="footer.built">Built in DireDawa, Ethiopia.</span></span></div></footer>
+
+<nav id="scroll-nav" class="scroll-nav" aria-label="Page sections" data-i18n-aria-label="scrollNav.aria"></nav>
+
+<script defer src="translations.js"></script>
+<script defer src="script.js"></script>
+<script defer src="scroll-nav.js"></script>
+<script defer src="background.js"></script>
+</body>
+</html>

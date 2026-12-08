@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found – Yonas Zerfu</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1F0A02">
+  <meta name="theme-color" content="#FFF4E6" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="/yonas-portfolio/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <script>
+  (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('lang');if(l==='en'||l==='am'){document.documentElement.setAttribute('lang',l);}}catch(e){}})();
+  </script>
+  <style>
+    :root,
+    :root[data-theme="dark"]{
+      --bg-top:#6E310A; --bg-mid:#471C04; --bg-bottom:#1F0A02; --bg:#1F0A02;
+      --surface:rgba(20,7,2,.6); --surface-border:rgba(248,178,74,.18);
+      --ink:#FFF1DC; --muted:#D9B793; --line:rgba(248,178,74,.2);
+      --accent:#F8B24A; --accent-ink:#1F0B03; --glow:rgba(248,178,74,.22); --top-glow:rgba(248,178,74,.14);
+      --display:'Bricolage Grotesque','Noto Sans Ethiopic','Segoe UI',system-ui,sans-serif;
+      --body:'Figtree','Noto Sans Ethiopic','Segoe UI',system-ui,sans-serif;
+      color-scheme:dark;
+    }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]){
+        --bg-top:#6E310A; --bg-mid:#471C04; --bg-bottom:#1F0A02; --bg:#1F0A02;
+        --surface:rgba(20,7,2,.6); --surface-border:rgba(248,178,74,.18);
+        --ink:#FFF1DC; --muted:#D9B793; --line:rgba(248,178,74,.2);
+        --accent:#F8B24A; --accent-ink:#1F0B03; --glow:rgba(248,178,74,.22); --top-glow:rgba(248,178,74,.14);
+        color-scheme:dark;
+      }
+    }
+    :root[data-theme="light"]{
+      --bg-top:#FFEAD0; --bg-mid:#FFF4E6; --bg-bottom:#FFF9F2; --bg:#FFF4E6;
+      --surface:rgba(255,255,255,.88); --surface-border:rgba(180,83,9,.18);
+      --ink:#2B1305; --muted:#6B3A18; --line:rgba(180,83,9,.2);
+      --accent:#B45309; --accent-ink:#FFF8EE; --glow:rgba(180,83,9,.18); --top-glow:rgba(180,83,9,.12);
+      color-scheme:light;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background-color:var(--bg);background-image:radial-gradient(680px circle at 92% 6%,var(--top-glow) 0%,transparent 68%),linear-gradient(215deg,var(--bg-top) 0%,var(--bg-mid) 45%,var(--bg-bottom) 100%);color:var(--ink);font-family:var(--body);line-height:1.65}
+    .card{max-width:560px;width:100%;padding:36px 32px;border-radius:20px;border:1px solid var(--surface-border);background:var(--surface);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    .code{font-family:var(--display);font-weight:800;font-size:clamp(4rem,13vw,6.5rem);line-height:.95;color:var(--accent);margin:0 0 12px}
+    h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 12px;line-height:1.15;color:var(--accent)}
+    p{color:var(--muted);margin:0 0 26px}
+    .btns{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+    .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+    .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="code" aria-hidden="true">404</p>
+    <h1 id="nf-title">This page doesn’t exist.</h1>
+    <p id="nf-text">The link may be broken or the page may have moved. Head back to the portfolio home page.</p>
+    <div class="btns">
+      <a class="btn primary" id="nf-home" href="/yonas-portfolio/">Back to home →</a>
+      <a class="btn" id="nf-contact" href="/yonas-portfolio/#contact">Get in touch</a>
+    </div>
+  </main>
+  <script>
+  if(document.documentElement.getAttribute('lang')==='am'){
+    document.title='ገጹ አልተገኘም – ዮናስ ዘርፉ';
+    document.getElementById('nf-title').textContent='ይህ ገጽ አልተገኘም።';
+    document.getElementById('nf-text').textContent='አገናኙ የተሳሳተ ወይም ገጹ የተዛወረ ሊሆን ይችላል። ወደ ዋናው ፖርትፎሊዮ ገጽ ይመለሱ።';
+    document.getElementById('nf-home').textContent='ወደ መነሻ ተመለስ →';
+    document.getElementById('nf-contact').textContent='ያግኙኝ';
+  }
+  </script>
+</body>
+</html>
