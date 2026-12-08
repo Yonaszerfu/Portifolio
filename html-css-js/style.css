@@ -341,9 +341,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .info-card-icon{width:36px;height:36px;object-fit:contain;display:block;flex:none;margin:0 0 16px}
 .info-card-label{margin:0 0 8px;font-family:var(--body);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;line-height:1.35;color:var(--accent);max-width:100%;overflow-wrap:break-word}
 html[lang="am"] .info-card-label{letter-spacing:0}
-.info-card-title{margin:0 0 6px;font-family:var(--body);font-weight:700;font-size:1.2rem;line-height:1.35;color:var(--ink);max-width:100%;overflow-wrap:break-word}
-.info-card-desc{margin:0;font-family:var(--body);font-weight:400;font-size:.95rem;line-height:1.5;color:var(--muted);max-width:100%;overflow-wrap:break-word}
-.info-card.is-language .info-card-title{margin:0 0 4px;font-family:var(--body);font-weight:400;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.info-card-title{margin:0 0 4px;font-family:var(--body);font-weight:400;font-size:.95rem;line-height:1.5;color:var(--ink);max-width:100%;overflow-wrap:break-word}
+.info-card-desc{margin:0;font-family:var(--body);font-weight:400;font-size:.95rem;line-height:1.5;color:var(--ink);max-width:100%;overflow-wrap:break-word}
 .info-card:focus-visible{border-radius:24px;outline-offset:2px}
 #about .info-card:focus-visible,#about .info-card:active{transform:translateY(-4px);border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 55%,transparent),0 18px 40px -20px color-mix(in srgb,var(--accent) 34%,transparent);transition:opacity .2s ease,transform .2s ease,border-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
 @media (hover: hover){

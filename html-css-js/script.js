@@ -344,7 +344,7 @@
     INFO_CARDS_DATA.forEach(function(item,idx){
       var am=currentLang==='am';
       var li=document.createElement('li');
-      li.className='info-card'+(item.icon==='language.png'?' is-language':'');
+      li.className='info-card';
       li.tabIndex=0;
       li.style.setProperty('--i',String(idx));
 
