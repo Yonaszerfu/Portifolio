@@ -66,10 +66,12 @@ window.INTRO_CONFIG={
 })();
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/bg-mesh.css">
 <!-- Privacy-friendly, cookie-free analytics (update data-domain if using a custom domain) -->
 <script defer data-domain="yonaszerfu.github.io" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 <div id="intro-loader" class="intro-loader">
   <span id="intro-status" class="sr-only" role="status" aria-live="polite" data-i18n="intro.loading">Loading</span>
@@ -110,6 +112,7 @@ window.INTRO_CONFIG={
 })();
 </script>
 <a class="skip-link" href="#top" data-i18n="nav.skip">Skip to content</a>
+<div class="page-content">
 <header id="site-header" data-menu="closed">
   <nav class="wrap" aria-label="Main" data-i18n-aria-label="nav.aria">
     <a class="logo" href="#top"><img class="logo-icon" src="images/logo-icon.png" alt="" width="24" height="24" aria-hidden="true"><span data-i18n="nav.logo">Yonka.</span></a>
@@ -493,6 +496,7 @@ window.INTRO_CONFIG={
 </main>
 
 <footer><div class="wrap footer-inner"><span>© <span id="yr">2026</span> <span data-i18n="footer.owner">Yonas Zerfu.</span> <span data-i18n="footer.built">Built in DireDawa, Ethiopia.</span></span></div></footer>
+</div>
 
 <nav id="scroll-nav" class="scroll-nav" aria-label="Page sections" data-i18n-aria-label="scrollNav.aria"></nav>
 
@@ -500,6 +504,8 @@ window.INTRO_CONFIG={
 <script defer src="script.js"></script>
 <script defer src="scroll-nav.js"></script>
 <script defer src="background.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="js/bg-mesh.js"></script>
 </body>
 </html>
 

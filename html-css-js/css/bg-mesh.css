@@ -1,0 +1,99 @@
+/* 3D Signal Mesh dark-theme background & canvas layering */
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Light theme: hide 3D canvas and keep the existing light background intact */
+:root[data-theme="light"] #bg {
+  display: none;
+}
+
+/* Dark theme only: custom amber-grid CSS page backdrop behind the WebGL canvas */
+:root:not([data-theme="light"])::before,
+:root:not([data-theme="light"])::after {
+  content: none;
+  display: none;
+  animation: none;
+}
+
+:root:not([data-theme="light"]) #bg-canvas {
+  display: none;
+}
+
+:root:not([data-theme="light"]) {
+  background-color: #140903;
+}
+
+:root:not([data-theme="light"]) body {
+  background-color: #140903;
+  background-image:
+    linear-gradient(to right, rgba(245, 168, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 168, 58, 0.045) 1px, transparent 1px),
+    radial-gradient(ellipse 75% 65% at 94% 0%, rgba(176, 112, 40, 0.85), transparent 70%),
+    linear-gradient(180deg, #2b1608 0%, #0e0603 100%);
+  background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* Thin horizontal glowing horizon line at 72% viewport height */
+:root:not([data-theme="light"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 72% 0 auto 0;
+  width: 100%;
+  height: 1px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 168, 58, 0.45) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(245, 168, 58, 0.35);
+  opacity: 0.18;
+  animation: bgHorizonPulse 6s ease-in-out infinite;
+}
+
+@keyframes bgHorizonPulse {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Keep hero text crisp over the bright top-right radial amber glow without dimming the backdrop */
+:root:not([data-theme="light"]) .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 42%,
+    rgba(14, 6, 3, 0.42) 0%,
+    rgba(14, 6, 3, 0.16) 62%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-theme="light"]) body::after {
+    animation: none;
+    opacity: 0.55;
+  }
+}
