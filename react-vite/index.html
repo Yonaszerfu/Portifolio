@@ -62,11 +62,15 @@
   })();
   </script>
   <style>html[data-intro="active"]{background:#1F0A02;background-image:linear-gradient(215deg,#6E310A 0%,#471C04 45%,#1F0A02 100%)}html[data-intro="active"][data-theme="light"]{background:#FFF4E6;background-image:linear-gradient(215deg,#FFEAD0 0%,#FFF4E6 45%,#FFF9F2 100%)}html[data-intro="active"] body{overflow:hidden}</style>
+  <link rel="stylesheet" href="/css/bg-mesh.css?v=2">
   <!-- Privacy-friendly, cookie-free analytics (update data-domain if using a custom domain) -->
   <script defer data-domain="yonaszerfu.github.io" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
-  <div id="root"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="root" class="page-content"></div>
   <script type="module" src="/src/main.tsx"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="/js/bg-mesh.js?v=2"></script>
 </body>
 </html>
