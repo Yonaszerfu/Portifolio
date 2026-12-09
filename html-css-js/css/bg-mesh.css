@@ -33,6 +33,9 @@
 
 :root:not([data-theme="light"]) {
   background-color: #140903;
+  --bg-horizon-min: 0.15;
+  --bg-horizon-max: 1;
+  --bg-horizon-reduced: 0.55;
 }
 
 :root:not([data-theme="light"]) body {
@@ -63,16 +66,16 @@
     transparent 100%
   );
   box-shadow: 0 0 12px rgba(245, 168, 58, 0.35);
-  opacity: 0.18;
+  opacity: var(--bg-horizon-min);
   animation: bgHorizonPulse 6s ease-in-out infinite;
 }
 
 @keyframes bgHorizonPulse {
   0%, 100% {
-    opacity: 0.15;
+    opacity: var(--bg-horizon-min);
   }
   50% {
-    opacity: 1;
+    opacity: var(--bg-horizon-max);
   }
 }
 
@@ -91,9 +94,54 @@
   );
 }
 
+/* Mobile-only (< 700px) backdrop & contrast tuning; desktop (>= 700px) stays untouched */
+@media (max-width: 700px) {
+  :root:not([data-theme="light"]) {
+    --bg-horizon-min: 0.08;
+    --bg-horizon-max: 0.42;
+    --bg-horizon-reduced: 0.25;
+  }
+
+  :root:not([data-theme="light"]) body {
+    background-image:
+      linear-gradient(to right, rgba(245, 168, 58, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245, 168, 58, 0.045) 1px, transparent 1px),
+      radial-gradient(ellipse 56% 38% at 92% 0%, rgba(176, 112, 40, 0.46), transparent 65%),
+      linear-gradient(180deg, #2b1608 0%, #0e0603 100%);
+    background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+  }
+
+  :root:not([data-theme="light"]) .hero::before {
+    background: radial-gradient(
+      ellipse 88% 72% at 50% 48%,
+      rgba(14, 6, 3, 0.5) 0%,
+      rgba(14, 6, 3, 0.28) 65%,
+      transparent 100%
+    );
+  }
+
+  :root:not([data-theme="light"]) section:not(.hero):not(#projects) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  :root:not([data-theme="light"]) section:not(.hero):not(#projects)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(14, 6, 3, 0.3) 0%,
+      rgba(14, 6, 3, 0.22) 100%
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-theme="light"]) body::after {
     animation: none;
-    opacity: 0.55;
+    opacity: var(--bg-horizon-reduced);
   }
 }

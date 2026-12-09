@@ -8,6 +8,9 @@
   var motionQuery = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : { matches: false };
+  var coarseQuery = window.matchMedia
+    ? window.matchMedia('(pointer: coarse)')
+    : { matches: false };
 
   function isDarkTheme() {
     return root.getAttribute('data-theme') !== 'light';
@@ -27,16 +30,46 @@
     return;
   }
 
+  var FOV_DEG = 60;
+  var CAMERA_Z = 40;
+  var HALF_VISIBLE_H = Math.tan((FOV_DEG * Math.PI) / 360) * CAMERA_Z;
+
   var width = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
   var height = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
-  var isMobile = width < 700;
+  var committedWidth = width;
+  var committedHeight = height;
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  function computeMetrics(w, h) {
+    var aspect = w / Math.max(1, h);
+    var halfW = HALF_VISIBLE_H * aspect;
+    var mobile = w < 700;
+    return {
+      width: w,
+      height: h,
+      aspect: aspect,
+      isMobile: mobile,
+      halfW: halfW,
+      halfH: HALF_VISIBLE_H,
+      bounds: mobile
+        ? { x: halfW * 1.18, y: HALF_VISIBLE_H * 1.08, z: 7 }
+        : { x: 32, y: 20, z: 11 }
+    };
+  }
+
+  var metrics = computeMetrics(width, height);
+  var isMobile = metrics.isMobile;
+  var bounds = metrics.bounds;
+
+  function useTouchIdle() {
+    return isMobile || coarseQuery.matches;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
   renderer.setSize(width, height, false);
 
   var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 200);
-  camera.position.z = 40;
+  var camera = new THREE.PerspectiveCamera(FOV_DEG, width / height, 0.1, 200);
+  camera.position.z = CAMERA_Z;
 
   var sceneGroup = new THREE.Group();
   scene.add(sceneGroup);
@@ -50,15 +83,13 @@
   var MOBILE_NODES = 36;
   var LARGE_COUNT = 6;
   var SMALL_MAX = MAX_NODES - LARGE_COUNT;
-  var LINK_DISTANCE = 12;
-  var LINK_DIST_SQ = LINK_DISTANCE * LINK_DISTANCE;
   var MAX_SEGMENTS = 700;
+  var MOBILE_MAX_SEGMENTS = 200;
 
-  var bounds = {
-    x: isMobile ? Math.max(14, Math.min(26, 22 * (width / height))) : 32,
-    y: 20,
-    z: isMobile ? 8 : 11
-  };
+  var activeMaxSegments = isMobile ? MOBILE_MAX_SEGMENTS : MAX_SEGMENTS;
+  var activeLinkDistSq = isMobile
+    ? Math.pow(Math.max(6.4, Math.min(8.4, metrics.halfW * 0.68)), 2)
+    : 144;
 
   var nodeData = [];
   for (var i = 0; i < MAX_NODES; i++) {
@@ -80,9 +111,9 @@
 
   var largeNodeMat = new THREE.PointsMaterial({
     color: 0xffb347,
-    size: 0.9,
+    size: isMobile ? 0.5 : 0.9,
     transparent: true,
-    opacity: 0.9,
+    opacity: isMobile ? 0.6 : 0.9,
     sizeAttenuation: true,
     depthWrite: false
   });
@@ -97,9 +128,9 @@
 
   var smallNodeMat = new THREE.PointsMaterial({
     color: 0xf7b54f,
-    size: 0.45,
+    size: isMobile ? 0.25 : 0.45,
     transparent: true,
-    opacity: 0.9,
+    opacity: isMobile ? 0.6 : 0.9,
     sizeAttenuation: true,
     depthWrite: false
   });
@@ -117,18 +148,54 @@
   var lineMat = new THREE.LineBasicMaterial({
     color: 0xf5a83a,
     transparent: true,
-    opacity: 0.28,
+    opacity: isMobile ? 0.16 : 0.28,
     depthWrite: false
   });
   var lineMesh = new THREE.LineSegments(lineGeo, lineMat);
   sceneGroup.add(lineMesh);
 
-  // Four slowly rotating wireframe icospheres framing left and right side margins
+  // Four slowly rotating wireframe icospheres (desktop margins vs mobile corner/edge framing)
   var icoSpecs = [
-    { radius: 4.8, color: 0xf5a83a, opacity: 0.34, pos: [-31, 11, -4], rx: 0.11, ry: 0.16 },
-    { radius: 3.5, color: 0xffcf7a, opacity: 0.45, pos: [-29, -11, 2], rx: -0.14, ry: 0.12 },
-    { radius: 4.3, color: 0xf5a83a, opacity: 0.28, pos: [31, -4, -5], rx: 0.10, ry: -0.15 },
-    { radius: 3.2, color: 0xf5a83a, opacity: 0.40, pos: [28, -15, 2], rx: -0.12, ry: -0.11 }
+    {
+      radius: 4.8,
+      color: 0xf5a83a,
+      desktopOpacity: 0.34,
+      desktopPos: [-31, 11, -4],
+      mobileOpacity: 0.22,
+      mobileFactor: [-1.0, 0.78, -2],
+      rx: 0.11,
+      ry: 0.16
+    },
+    {
+      radius: 3.5,
+      color: 0xffcf7a,
+      desktopOpacity: 0.45,
+      desktopPos: [-29, -11, 2],
+      mobileOpacity: 0.28,
+      mobileFactor: [1.02, 0.04, 0],
+      rx: -0.14,
+      ry: 0.12
+    },
+    {
+      radius: 4.3,
+      color: 0xf5a83a,
+      desktopOpacity: 0.28,
+      desktopPos: [31, -4, -5],
+      mobileOpacity: 0.20,
+      mobileFactor: [-1.0, -0.76, -2],
+      rx: 0.10,
+      ry: -0.15
+    },
+    {
+      radius: 3.2,
+      color: 0xf5a83a,
+      desktopOpacity: 0.40,
+      desktopPos: [28, -15, 2],
+      mobileOpacity: 0.24,
+      mobileFactor: [0.98, -0.80, 0],
+      rx: -0.12,
+      ry: -0.11
+    }
   ];
   var icospheres = [];
   for (var ic = 0; ic < icoSpecs.length; ic++) {
@@ -139,79 +206,152 @@
     var wireMat = new THREE.LineBasicMaterial({
       color: spec.color,
       transparent: true,
-      opacity: spec.opacity,
+      opacity: isMobile ? spec.mobileOpacity : spec.desktopOpacity,
       depthWrite: false
     });
     var wireMesh = new THREE.LineSegments(wireGeo, wireMat);
-    wireMesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
     wireMesh.rotation.set(rand(0, Math.PI), rand(0, Math.PI), 0);
     sceneGroup.add(wireMesh);
     icospheres.push({
       mesh: wireMesh,
+      mat: wireMat,
+      spec: spec,
       rx: spec.rx,
       ry: spec.ry
     });
   }
 
-  // Torus knot point cloud in upper right
+  // Torus knot point cloud (upper right)
   var torusGeo = new THREE.TorusKnotGeometry(5.5, 1.9, 240, 18, 2, 3);
   var torusMat = new THREE.PointsMaterial({
     color: 0xf5a83a,
-    size: 0.18,
+    size: isMobile ? 0.13 : 0.18,
     transparent: true,
-    opacity: 0.45,
+    opacity: isMobile ? 0.25 : 0.45,
     sizeAttenuation: true,
     depthWrite: false
   });
   var torusPoints = new THREE.Points(torusGeo, torusMat);
-  torusPoints.position.set(25, 13, -4);
   torusPoints.rotation.set(0.35, -0.45, 0.15);
   sceneGroup.add(torusPoints);
 
-  // Dust points (700 desktop, 300 < 700px)
+  // Dust points (700 desktop, 300 < 700px) with normalized seeds mapped to active frustum
   var MAX_DUST = 700;
   var MOBILE_DUST = 300;
+  var dustSeeds = new Float32Array(MAX_DUST * 3);
   var dustPositions = new Float32Array(MAX_DUST * 3);
   for (var d = 0; d < MAX_DUST; d++) {
     var dIdx = d * 3;
-    dustPositions[dIdx] = rand(-44, 44);
-    dustPositions[dIdx + 1] = rand(-26, 26);
-    dustPositions[dIdx + 2] = rand(-16, 14);
+    dustSeeds[dIdx] = rand(-1, 1);
+    dustSeeds[dIdx + 1] = rand(-1, 1);
+    dustSeeds[dIdx + 2] = rand(-1, 1);
   }
   var dustGeo = new THREE.BufferGeometry();
-  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+  var dustAttr = new THREE.BufferAttribute(dustPositions, 3);
+  dustGeo.setAttribute('position', dustAttr);
 
   var dustMat = new THREE.PointsMaterial({
     color: 0xffd9a0,
-    size: 0.16,
+    size: isMobile ? 0.13 : 0.16,
     transparent: true,
-    opacity: 0.45,
+    opacity: isMobile ? 0.38 : 0.45,
     sizeAttenuation: true,
     depthWrite: false
   });
   var dustPoints = new THREE.Points(dustGeo, dustMat);
   sceneGroup.add(dustPoints);
 
-  function syncActiveCounts() {
-    isMobile = width < 700;
-    bounds.x = isMobile ? Math.max(14, Math.min(26, 22 * (width / height))) : 32;
-    bounds.z = isMobile ? 8 : 11;
+  function frustumAtZ(z, halfW, halfH) {
+    var s = (CAMERA_Z - z) / CAMERA_Z;
+    return { w: halfW * s, h: halfH * s };
+  }
+
+  function applyLayoutForViewport(rescaleNodes) {
+    var prevBounds = bounds;
+    var nextMetrics = computeMetrics(width, height);
+    metrics = nextMetrics;
+    isMobile = nextMetrics.isMobile;
+    bounds = nextMetrics.bounds;
+
+    if (rescaleNodes && prevBounds.x > 0 && prevBounds.y > 0 && prevBounds.z > 0) {
+      var sx = bounds.x / prevBounds.x;
+      var sy = bounds.y / prevBounds.y;
+      var sz = bounds.z / prevBounds.z;
+      for (var i = 0; i < MAX_NODES; i++) {
+        nodeData[i].x = Math.max(-bounds.x, Math.min(bounds.x, nodeData[i].x * sx));
+        nodeData[i].y = Math.max(-bounds.y, Math.min(bounds.y, nodeData[i].y * sy));
+        nodeData[i].z = Math.max(-bounds.z, Math.min(bounds.z, nodeData[i].z * sz));
+      }
+    }
 
     var activeNodes = isMobile ? MOBILE_NODES : MAX_NODES;
-    var activeSmall = Math.max(0, activeNodes - LARGE_COUNT);
-    smallNodeGeo.setDrawRange(0, activeSmall);
+    smallNodeGeo.setDrawRange(0, Math.max(0, activeNodes - LARGE_COUNT));
     dustGeo.setDrawRange(0, isMobile ? MOBILE_DUST : MAX_DUST);
+
+    smallNodeMat.size = isMobile ? 0.25 : 0.45;
+    smallNodeMat.opacity = isMobile ? 0.6 : 0.9;
+    largeNodeMat.size = isMobile ? 0.5 : 0.9;
+    largeNodeMat.opacity = isMobile ? 0.6 : 0.9;
+
+    lineMat.opacity = isMobile ? 0.16 : 0.28;
+    activeMaxSegments = isMobile ? MOBILE_MAX_SEGMENTS : MAX_SEGMENTS;
+    activeLinkDistSq = isMobile
+      ? Math.pow(Math.max(6.4, Math.min(8.4, metrics.halfW * 0.68)), 2)
+      : 144;
+
+    var icoScale = isMobile ? 0.55 : 1;
+    for (var ic = 0; ic < icospheres.length; ic++) {
+      var entry = icospheres[ic];
+      var s = entry.spec;
+      entry.mesh.scale.setScalar(icoScale);
+      entry.mat.opacity = isMobile ? s.mobileOpacity : s.desktopOpacity;
+      if (isMobile) {
+        var f = frustumAtZ(s.mobileFactor[2], metrics.halfW, metrics.halfH);
+        entry.mesh.position.set(
+          s.mobileFactor[0] * f.w,
+          s.mobileFactor[1] * f.h,
+          s.mobileFactor[2]
+        );
+      } else {
+        entry.mesh.position.set(s.desktopPos[0], s.desktopPos[1], s.desktopPos[2]);
+      }
+    }
+
+    torusPoints.scale.setScalar(isMobile ? 0.55 : 1);
+    torusMat.size = isMobile ? 0.13 : 0.18;
+    torusMat.opacity = isMobile ? 0.25 : 0.45;
+    if (isMobile) {
+      var tf = frustumAtZ(-3, metrics.halfW, metrics.halfH);
+      torusPoints.position.set(tf.w * 1.04, tf.h * 0.80, -3);
+    } else {
+      torusPoints.position.set(25, 13, -4);
+    }
+
+    dustMat.size = isMobile ? 0.13 : 0.16;
+    dustMat.opacity = isMobile ? 0.38 : 0.45;
+    var dustSpanX = isMobile ? metrics.halfW * 1.28 : 44;
+    var dustSpanY = isMobile ? metrics.halfH * 1.12 : 26;
+    var dustMinZ = isMobile ? -14 : -16;
+    var dustRangeZ = isMobile ? 24 : 30;
+    for (var d = 0; d < MAX_DUST; d++) {
+      var dIdx = d * 3;
+      dustPositions[dIdx] = dustSeeds[dIdx] * dustSpanX;
+      dustPositions[dIdx + 1] = dustSeeds[dIdx + 1] * dustSpanY;
+      dustPositions[dIdx + 2] = dustMinZ + ((dustSeeds[dIdx + 2] + 1) * 0.5) * dustRangeZ;
+    }
+    dustAttr.needsUpdate = true;
   }
 
   function updateNodeGeometry(dt) {
     var activeNodes = isMobile ? MOBILE_NODES : MAX_NODES;
+    var driftScale = isMobile ? 0.72 : 1;
 
     for (var i = 0; i < activeNodes; i++) {
       var n = nodeData[i];
       if (dt > 0) {
-        n.x += n.vx * dt;
-        n.y += n.vy * dt;
-        n.z += n.vz * dt;
+        n.x += n.vx * dt * driftScale;
+        n.y += n.vy * dt * driftScale;
+        n.z += n.vz * dt * driftScale;
       }
 
       if (n.x > bounds.x) {
@@ -255,14 +395,14 @@
     smallNodeAttr.needsUpdate = true;
 
     var segCount = 0;
-    for (var a = 0; a < activeNodes && segCount < MAX_SEGMENTS; a++) {
+    for (var a = 0; a < activeNodes && segCount < activeMaxSegments; a++) {
       var na = nodeData[a];
-      for (var b = a + 1; b < activeNodes && segCount < MAX_SEGMENTS; b++) {
+      for (var b = a + 1; b < activeNodes && segCount < activeMaxSegments; b++) {
         var nb = nodeData[b];
         var dx = na.x - nb.x;
         var dy = na.y - nb.y;
         var dz = na.z - nb.z;
-        if (dx * dx + dy * dy + dz * dz < LINK_DIST_SQ) {
+        if (dx * dx + dy * dy + dz * dz < activeLinkDistSq) {
           var pOff = segCount * 6;
           linePositions[pOff] = na.x;
           linePositions[pOff + 1] = na.y;
@@ -281,7 +421,7 @@
 
   var pointer = { tx: 0, ty: 0 };
   function onPointerMove(e) {
-    if (motionQuery.matches) return;
+    if (motionQuery.matches || useTouchIdle()) return;
     pointer.tx = ((e.clientX / width) - 0.5) * 2;
     pointer.ty = ((e.clientY / height) - 0.5) * 2;
   }
@@ -293,6 +433,7 @@
   var rafId = 0;
   var running = false;
   var lastTime = 0;
+  var idleTime = 0;
 
   function renderStaticFrame() {
     updateNodeGeometry(0);
@@ -318,12 +459,21 @@
     dustPoints.rotation.y += 0.015 * dt;
     dustPoints.rotation.x += 0.006 * dt;
 
-    // Ease scene group toward pointer (~0.12 rad Y, ~0.08 rad X)
-    var targetRotY = pointer.tx * 0.12;
-    var targetRotX = -pointer.ty * 0.08;
-    var ease = Math.min(1, dt * 4.5);
-    sceneGroup.rotation.y += (targetRotY - sceneGroup.rotation.y) * ease;
-    sceneGroup.rotation.x += (targetRotX - sceneGroup.rotation.x) * ease;
+    if (useTouchIdle()) {
+      idleTime += dt;
+      var idleY = Math.sin(idleTime * 0.18) * 0.045;
+      var idleX = Math.cos(idleTime * 0.13) * 0.03;
+      var idleEase = Math.min(1, dt * 2.5);
+      sceneGroup.rotation.y += (idleY - sceneGroup.rotation.y) * idleEase;
+      sceneGroup.rotation.x += (idleX - sceneGroup.rotation.x) * idleEase;
+    } else {
+      // Ease scene group toward pointer (~0.12 rad Y, ~0.08 rad X)
+      var targetRotY = pointer.tx * 0.12;
+      var targetRotX = -pointer.ty * 0.08;
+      var ease = Math.min(1, dt * 4.5);
+      sceneGroup.rotation.y += (targetRotY - sceneGroup.rotation.y) * ease;
+      sceneGroup.rotation.x += (targetRotX - sceneGroup.rotation.x) * ease;
+    }
 
     renderer.render(scene, camera);
     rafId = window.requestAnimationFrame(animate);
@@ -351,13 +501,22 @@
   }
 
   function onResize() {
-    width = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
-    height = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+    var nextW = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
+    var nextH = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+    if (nextW === committedWidth && Math.abs(nextH - committedHeight) <= 120) {
+      return;
+    }
+    committedWidth = nextW;
+    committedHeight = nextH;
+    width = nextW;
+    height = nextH;
+
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var nextIsMobile = width < 700;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, nextIsMobile ? 1.5 : 2));
     renderer.setSize(width, height, false);
-    syncActiveCounts();
+    applyLayoutForViewport(true);
     if (isDarkTheme() && (!running || motionQuery.matches)) {
       renderStaticFrame();
     }
@@ -415,7 +574,7 @@
     motionQuery.addListener(onMotionChange);
   }
 
-  syncActiveCounts();
+  applyLayoutForViewport(false);
   if (isDarkTheme()) {
     renderStaticFrame();
     if (!motionQuery.matches && !document.hidden) {
