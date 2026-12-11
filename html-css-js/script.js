@@ -315,9 +315,10 @@
   document.querySelectorAll('[data-social-links]').forEach(function(container){
     var showLabels=container.classList.contains('contact-social');
     container.textContent='';
-    CONTACT_LINKS.forEach(function(item){
+    CONTACT_LINKS.forEach(function(item,idx){
       var link=document.createElement('a');
       link.className='social-btn';
+      link.style.setProperty('--i',String(idx));
       link.href=item.href;
       link.setAttribute('aria-label',item.ariaLabel);
       link.setAttribute('title',item.title);
@@ -1283,6 +1284,18 @@
 
   var heroNameEl=document.getElementById('hero-name');
   var heroIntroTimer=0;
+  var heroIntroStarted=false;
+  var globalFontsReady=!(document.fonts&&document.fonts.ready);
+  if(!globalFontsReady){
+    var globalFontFallback=setTimeout(function(){globalFontsReady=true;},1200);
+    document.fonts.ready.then(function(){
+      clearTimeout(globalFontFallback);
+      globalFontsReady=true;
+    },function(){
+      clearTimeout(globalFontFallback);
+      globalFontsReady=true;
+    });
+  }
   function renderHeroNameLetters(fullName){
     if(!heroNameEl){return;}
     var text=String(fullName||'').trim();
@@ -1290,14 +1303,14 @@
     heroNameEl.textContent='';
     var chars=Array.from(text);
     var wordWrap=null;
+    var letterIdx=0;
     for(var i=0;i<chars.length;i++){
       var ch=chars[i];
       if(ch===' '){
         wordWrap=null;
         var sp=document.createElement('span');
-        sp.className='hero-letter is-space';
+        sp.className='char is-space';
         sp.setAttribute('aria-hidden','true');
-        sp.style.setProperty('--i',String(i));
         sp.textContent='\u00A0';
         heroNameEl.appendChild(sp);
       }else{
@@ -1308,11 +1321,13 @@
           heroNameEl.appendChild(wordWrap);
         }
         var letter=document.createElement('span');
-        letter.className='hero-letter';
+        letter.className='char';
         letter.setAttribute('aria-hidden','true');
-        letter.style.setProperty('--i',String(i));
+        letter.style.setProperty('--li',String(letterIdx));
+        letter.style.setProperty('--i',String(letterIdx));
         letter.textContent=ch;
         wordWrap.appendChild(letter);
+        letterIdx++;
       }
     }
   }
@@ -1321,6 +1336,8 @@
     root.setAttribute('data-hero-intro','done');
   }
   function startHeroIntro(){
+    if(heroIntroStarted){return;}
+    heroIntroStarted=true;
     if(motionQuery.matches){
       finishHeroIntroNow();
       return;
@@ -1328,7 +1345,65 @@
     if(root.getAttribute('data-hero-intro')==='done'){return;}
     root.setAttribute('data-hero-intro','play');
     if(heroIntroTimer){clearTimeout(heroIntroTimer);}
-    heroIntroTimer=setTimeout(finishHeroIntroNow,1150);
+    heroIntroTimer=setTimeout(finishHeroIntroNow,2600);
+  }
+  function scheduleHeroIntroAfterReady(){
+    var domReady=document.readyState!=='loading';
+    var loadReady=document.readyState==='complete';
+    var fontsReady=globalFontsReady;
+    var launched=false;
+    var loadFallback=0;
+    var tryLaunch=function(){
+      if(launched||!domReady||!fontsReady||!loadReady){return;}
+      launched=true;
+      if(loadFallback){clearTimeout(loadFallback);loadFallback=0;}
+      if(typeof requestAnimationFrame==='function'){
+        requestAnimationFrame(startHeroIntro);
+      }else{
+        startHeroIntro();
+      }
+    };
+    var armLoadFallback=function(){
+      if(!loadReady&&domReady&&fontsReady&&!loadFallback){
+        loadFallback=setTimeout(function(){
+          loadReady=true;
+          tryLaunch();
+        },250);
+      }
+    };
+    if(!domReady){
+      document.addEventListener('DOMContentLoaded',function(){
+        domReady=true;
+        armLoadFallback();
+        tryLaunch();
+      },{once:true});
+    }
+    if(!loadReady){
+      window.addEventListener('load',function(){
+        loadReady=true;
+        tryLaunch();
+      },{once:true});
+      armLoadFallback();
+    }
+    if(!fontsReady){
+      var fontFallback=setTimeout(function(){
+        fontsReady=true;
+        armLoadFallback();
+        tryLaunch();
+      },400);
+      document.fonts.ready.then(function(){
+        clearTimeout(fontFallback);
+        fontsReady=true;
+        armLoadFallback();
+        tryLaunch();
+      },function(){
+        clearTimeout(fontFallback);
+        fontsReady=true;
+        armLoadFallback();
+        tryLaunch();
+      });
+    }
+    tryLaunch();
   }
   if(motionQuery.matches){
     finishHeroIntroNow();
@@ -1605,10 +1680,8 @@
   if(!introActive){
     if(motionQuery.matches){
       finishHeroIntroNow();
-    }else if(typeof requestAnimationFrame==='function'){
-      requestAnimationFrame(startHeroIntro);
     }else{
-      startHeroIntro();
+      scheduleHeroIntroAfterReady();
     }
   }
 
@@ -1681,7 +1754,7 @@
       if(topEl){try{topEl.focus({preventScroll:true});}catch(e){topEl.focus();}}
       setRoleList(getDict().hero.roles);
       resetStatusBadge(getDict().hero.statusWords);
-      startHeroIntro();
+      scheduleHeroIntroAfterReady();
       window.dispatchEvent(new CustomEvent('intro:done'));
     };
 

@@ -166,24 +166,40 @@ html[data-intro="leaving"] .intro-inner{opacity:0;transform:scale(1.04);filter:b
   0%,100%{opacity:.78;transform:translate(-50%,-50%) scale(1)}
   50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
 }
-html[data-intro="active"] .hero-main > *,html[data-hero-intro="pending"] .hero-main > *{opacity:0}
-html[data-hero-intro="play"] .hero-eyebrow{animation:heroFadeUp .28s cubic-bezier(.22,1,.36,1) 0s both}
-html[data-hero-intro="play"] .hero-letter{animation:heroLetterDrop .32s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0) * .03s) both}
-html[data-hero-intro="play"] .hero-photo-wrap{animation:heroPhotoIn .32s cubic-bezier(.22,1,.36,1) .45s both}
-html[data-hero-intro="play"] .role{animation:heroFadeUp .3s cubic-bezier(.22,1,.36,1) .58s both}
-html[data-hero-intro="play"] .lede{animation:heroFadeUp .3s cubic-bezier(.22,1,.36,1) .68s both}
-html[data-hero-intro="play"] .hero-main .social-row{animation:heroFadeUp .28s cubic-bezier(.22,1,.36,1) .75s both}
-html[data-hero-intro="play"] .hero-main .btns{animation:heroFadeUp .28s cubic-bezier(.22,1,.36,1) .8s both}
-@keyframes heroLetterDrop{
-  0%{opacity:0;transform:translateY(-40px) rotate(-10deg)}
-  100%{opacity:1;transform:translateY(0) rotate(0deg)}
+html[data-intro="active"] #site-header,html[data-hero-intro="pending"] #site-header,
+html[data-intro="active"] .hero-eyebrow,html[data-hero-intro="pending"] .hero-eyebrow,
+html[data-intro="active"] #hero-name,html[data-hero-intro="pending"] #hero-name,
+html[data-intro="active"] .hero-photo-wrap,html[data-hero-intro="pending"] .hero-photo-wrap,
+html[data-intro="active"] .role,html[data-hero-intro="pending"] .role,
+html[data-intro="active"] .lede,html[data-hero-intro="pending"] .lede,
+html[data-intro="active"] .hero-main .social-btn,html[data-hero-intro="pending"] .hero-main .social-btn,
+html[data-intro="active"] .hero-main .btns,html[data-hero-intro="pending"] .hero-main .btns{opacity:0}
+html[data-hero-intro="play"] #site-header{animation:heroHeaderIn .7s cubic-bezier(.2,.7,.2,1) 0s both}
+html[data-hero-intro="play"] #site-header[data-menu="open"]{animation:none;opacity:1;transform:none}
+html[data-hero-intro="play"] .hero-eyebrow{animation:heroFadeUp .7s cubic-bezier(.2,.7,.2,1) .12s both}
+html[data-hero-intro="play"] #hero-name{opacity:1}
+html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .char{animation:heroCharReveal .6s cubic-bezier(.2,.7,.2,1) calc(.35s + var(--li,var(--i,0)) * .05s) both}
+html[data-hero-intro="play"] .char.is-space{animation:none}
+html[data-hero-intro="play"] .hero-photo-wrap{animation:heroPhotoIn .7s cubic-bezier(.2,.7,.2,1) .9s both}
+html[data-hero-intro="play"] .role{animation:heroFadeUp .7s cubic-bezier(.2,.7,.2,1) 1.1s both}
+html[data-hero-intro="play"] .lede{animation:heroFadeUp .7s cubic-bezier(.2,.7,.2,1) 1.25s both}
+html[data-hero-intro="play"] .hero-main .social-btn{animation:heroFadeUp .7s cubic-bezier(.2,.7,.2,1) calc(1.4s + var(--i,0) * .06s) both}
+html[data-hero-intro="play"] .hero-main .btns{animation:heroFadeUp .7s cubic-bezier(.2,.7,.2,1) 1.7s both}
+@keyframes heroHeaderIn{
+  0%{opacity:0;transform:translateY(-16px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes heroCharReveal{
+  0%{transform:translateY(115%)}
+  100%{transform:translateY(0)}
 }
 @keyframes heroPhotoIn{
-  0%{opacity:0;transform:scale(.85)}
+  0%{opacity:0;transform:scale(.55)}
+  70%{opacity:1;transform:scale(1.06)}
   100%{opacity:1;transform:scale(1)}
 }
 @keyframes heroFadeUp{
-  0%{opacity:0;transform:translateY(20px)}
+  0%{opacity:0;transform:translateY(22px)}
   100%{opacity:1;transform:translateY(0)}
 }
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
@@ -295,9 +311,9 @@ header[data-menu="open"] .nav-menu{opacity:1;visibility:visible;transform:transl
   50%{transform:translate3d(4%,3%,0) scale(1.07) rotate(2deg);background-position:65% 25%,35% 75%,60% 40%}
   100%{transform:translate3d(-2%,5%,0) scale(1.03) rotate(-2deg);background-position:100% 60%,10% 35%,40% 70%}
 }
-h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,9.5vw,6.6rem);line-height:.95;letter-spacing:-.035em;margin:0;display:block;width:100%;text-align:center;position:relative;z-index:1;color:var(--accent)}
-.hero-word{display:inline-block;white-space:nowrap}
-.hero-letter{display:inline-block}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,9.5vw,6.6rem);line-height:1.08;letter-spacing:-.035em;margin:0;padding-bottom:.08em;display:block;width:100%;text-align:center;position:relative;z-index:1;color:var(--accent);overflow:hidden}
+.hero-word{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;padding:.04em .02em .12em;margin-bottom:-.12em}
+.hero-letter,.char{display:inline-block}
 html[lang="am"] h1{font-size:clamp(2.3rem,8.5vw,5.6rem);line-height:1.3;letter-spacing:0}
 .role{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,4.2vw,2.35rem);line-height:1.15;margin:24px auto 0;width:100%;max-width:100%;min-height:1.25em;text-align:center}
 html[lang="am"] .role{line-height:1.35}
@@ -727,7 +743,7 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
   .intro-glow,.intro-logo,.intro-name,.intro-progress-wrap{animation:none;opacity:1;transform:none}
   .intro-loader,.intro-inner{transition:opacity .25s ease-out}
   html[data-intro="leaving"] .intro-inner{transform:none;filter:none}
-  html[data-intro="active"] .hero-main > *,html[data-hero-intro="pending"] .hero-main > *,html[data-hero-intro="play"] .hero-main > *,html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .hero-eyebrow,html[data-hero-intro="play"] .hero-photo-wrap,html[data-hero-intro="play"] .role,html[data-hero-intro="play"] .lede,html[data-hero-intro="play"] .hero-main .social-row,html[data-hero-intro="play"] .hero-main .btns{opacity:1;transform:none;animation:none}
+  html[data-intro="active"] #site-header,html[data-hero-intro="pending"] #site-header,html[data-hero-intro="play"] #site-header,html[data-intro="active"] .hero-eyebrow,html[data-hero-intro="pending"] .hero-eyebrow,html[data-hero-intro="play"] .hero-eyebrow,html[data-intro="active"] #hero-name,html[data-hero-intro="pending"] #hero-name,html[data-hero-intro="play"] #hero-name,html[data-intro="active"] .hero-photo-wrap,html[data-hero-intro="pending"] .hero-photo-wrap,html[data-hero-intro="play"] .hero-photo-wrap,html[data-intro="active"] .role,html[data-hero-intro="pending"] .role,html[data-hero-intro="play"] .role,html[data-intro="active"] .lede,html[data-hero-intro="pending"] .lede,html[data-hero-intro="play"] .lede,html[data-intro="active"] .hero-main .social-btn,html[data-hero-intro="pending"] .hero-main .social-btn,html[data-hero-intro="play"] .hero-main .social-btn,html[data-intro="active"] .hero-main .btns,html[data-hero-intro="pending"] .hero-main .btns,html[data-hero-intro="play"] .hero-main .btns,html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .char{opacity:1;transform:none;animation:none}
   html::after,.hero-aura,.status-dot,.scroll-nav-top-ring{animation:none}
   .role-wipe::before{animation:none;width:100%;border-right:0}
   .hero-aura,.status-word{will-change:auto}

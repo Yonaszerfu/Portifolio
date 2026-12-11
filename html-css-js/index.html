@@ -62,6 +62,11 @@ window.INTRO_CONFIG={
   if(!seen){d.setAttribute('data-intro','active');}
   if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     d.setAttribute('data-hero-intro','pending');
+    setTimeout(function(){
+      if(d.getAttribute('data-hero-intro')==='pending'&&!d.hasAttribute('data-intro')){
+        d.setAttribute('data-hero-intro','done');
+      }
+    },3500);
   }
 })();
 </script>
