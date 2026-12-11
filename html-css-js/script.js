@@ -1183,6 +1183,7 @@
     if(!siteHeader||!menuToggle){return;}
     menuOpen=Boolean(open);
     siteHeader.setAttribute('data-menu',menuOpen?'open':'closed');
+    root.classList.toggle('is-menu-open',menuOpen);
     menuToggle.setAttribute('aria-expanded',menuOpen?'true':'false');
     var d=getDict();
     if(d&&d.nav){
@@ -1230,7 +1231,7 @@
 
   var navLinks=primaryNav?Array.prototype.slice.call(primaryNav.querySelectorAll('a[data-section]')):[];
   var activeSection='top';
-  var NAV_SECTION_ALIAS={university:'education',work:'stack',process:'stack',testimonials:'projects'};
+  var NAV_SECTION_ALIAS={university:'education',process:'work',testimonials:'projects'};
   function setActiveNav(id){
     if(!id||!navLinks.length){return;}
     var resolvedId=NAV_SECTION_ALIAS[id]||id;
@@ -1252,6 +1253,32 @@
         if(targetId){setActiveNav(targetId);}
       });
     });
+  }
+
+  var headerProgress=document.getElementById('header-progress');
+  var headerScrollRaf=0;
+  var updateHeaderScroll=function(){
+    headerScrollRaf=0;
+    if(!siteHeader){return;}
+    var scrollTop=window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
+    var scrolled=scrollTop>80;
+    siteHeader.classList.toggle('header--scrolled',scrolled);
+    root.classList.toggle('is-header-scrolled',scrolled);
+    if(headerProgress){
+      var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+      var progress=maxScroll>0?Math.min(1,Math.max(0,scrollTop/maxScroll)):0;
+      headerProgress.style.transform='scaleX('+progress.toFixed(4)+')';
+    }
+  };
+  var scheduleHeaderScroll=function(){
+    if(!headerScrollRaf){
+      headerScrollRaf=window.requestAnimationFrame(updateHeaderScroll);
+    }
+  };
+  if(siteHeader){
+    window.addEventListener('scroll',scheduleHeaderScroll,{passive:true});
+    window.addEventListener('resize',scheduleHeaderScroll,{passive:true});
+    updateHeaderScroll();
   }
 
   var heroNameEl=document.getElementById('hero-name');

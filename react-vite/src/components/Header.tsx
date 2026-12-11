@@ -40,6 +40,7 @@ export default function Header({
     { id: 'about', to: '/#about', label: nav.about },
     { id: 'education', to: '/#education', label: nav.education },
     { id: 'stack', to: '/#stack', label: nav.skills },
+    { id: 'work', to: '/#work', label: nav.services },
     { id: 'projects', to: '/#projects', label: nav.projects },
     { id: 'contact', to: '/#contact', label: nav.contact },
   ]

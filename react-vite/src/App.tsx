@@ -44,12 +44,11 @@ export default function App() {
     setActiveSection(id)
     const headerAlias: Record<string, string> = {
       university: 'education',
-      work: 'stack',
-      process: 'stack',
+      process: 'work',
       testimonials: 'projects',
     }
     const resolved = headerAlias[id] ?? id
-    if (resolved === 'top' || resolved === 'about' || resolved === 'education' || resolved === 'stack' || resolved === 'projects' || resolved === 'contact') {
+    if (resolved === 'top' || resolved === 'about' || resolved === 'education' || resolved === 'stack' || resolved === 'work' || resolved === 'projects' || resolved === 'contact') {
       setHeaderActiveSection(resolved)
     }
   }, [])
