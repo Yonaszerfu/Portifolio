@@ -1313,6 +1313,7 @@
         sp.setAttribute('aria-hidden','true');
         sp.textContent='\u00A0';
         heroNameEl.appendChild(sp);
+        heroNameEl.appendChild(document.createElement('wbr'));
       }else{
         if(!wordWrap){
           wordWrap=document.createElement('span');
