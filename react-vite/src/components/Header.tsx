@@ -30,6 +30,7 @@ export default function Header({
   onToggleTheme,
 }: HeaderProps) {
   const headerRef = useRef<HTMLElement | null>(null)
+  const progressRef = useRef<HTMLDivElement | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
   const wasOpenRef = useRef<boolean>(false)
@@ -62,8 +63,40 @@ export default function Header({
     return () => desktopQuery.removeEventListener('change', onChange)
   }, [menuOpen, onMenuOpenChange])
 
+  // Track scroll state for transparent top header + 3px progress bar
+  useEffect(() => {
+    let rafId = 0
+    const update = () => {
+      rafId = 0
+      const header = headerRef.current
+      if (!header) return
+      const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0
+      const scrolled = scrollTop > 80
+      header.classList.toggle('header--scrolled', scrolled)
+      document.documentElement.classList.toggle('is-header-scrolled', scrolled)
+      const bar = progressRef.current
+      if (bar) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`
+      }
+    }
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule, { passive: true })
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [location.pathname])
+
   // Lock body scroll and manage Escape / outside click
   useEffect(() => {
+    document.documentElement.classList.toggle('is-menu-open', menuOpen)
     if (!menuOpen) {
       document.body.style.overflow = ''
       if (wasOpenRef.current) {
@@ -101,6 +134,7 @@ export default function Header({
     return () => {
       window.clearTimeout(focusTimer)
       document.body.style.overflow = ''
+      document.documentElement.classList.remove('is-menu-open')
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('mousedown', onPointerDown)
       document.removeEventListener('touchstart', onPointerDown)
@@ -188,6 +222,7 @@ export default function Header({
           </button>
         </div>
       </nav>
+      <div ref={progressRef} id="header-progress" className="header-progress" aria-hidden="true" />
     </header>
   )
 }
