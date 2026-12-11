@@ -285,7 +285,7 @@ html[lang="am"] .role{line-height:1.35;min-height:1.45em}
 section{padding:72px 0;border-top:1px solid var(--line)}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;margin:0 0 32px;line-height:1.1;color:var(--accent)}
 .about h2{text-align:center}
-.about-body{max-width:62ch;margin:0 auto}
+.about-body{max-width:62ch;margin:0 auto;color:var(--muted)}
 .about p{margin:0 0 16px}
 .about p:last-child{margin-bottom:0}
 .facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
