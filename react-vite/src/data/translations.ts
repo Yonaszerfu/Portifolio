@@ -204,7 +204,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Figma', 'Wireframes', 'Prototyping'],
           image: '/images/projects/project-2.jpg',
-          github: '',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'hospital-management-system',
@@ -548,7 +548,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Figma', 'Wireframes', 'Prototyping'],
           image: '/images/projects/project-2.jpg',
-          github: '',
+          github: 'https://github.com/Yonaszerfu?tab=repositories',
         },
         {
           id: 'hospital-management-system',
