@@ -165,7 +165,7 @@
   //   tags: ['HTML', 'CSS', 'JS'],
   //   image: 'images/projects/project-1.jpg',
   //   liveUrl: 'https://...', // leave '' to hide live button
-  //   codeUrl: 'https://...'  // leave '' to hide source code button
+  //   github: 'https://...'   // leave '' to hide GitHub button
   // }
   var PROJECTS_DATA=[
     {
@@ -178,7 +178,7 @@
       tags:['UI/UX','Android Studio','Streaming UI'],
       image:'images/projects/project-1.jpg',
       liveUrl:'',
-      codeUrl:'https://github.com/Yonaszerfu?tab=repositories'
+      github:'https://github.com/Yonaszerfu?tab=repositories'
     },
     {
       title:'Creative Portfolio',
@@ -190,7 +190,7 @@
       tags:['Figma','Wireframes','Prototyping'],
       image:'images/projects/project-2.jpg',
       liveUrl:'',
-      codeUrl:'https://github.com/Yonaszerfu?tab=repositories'
+      github:'https://github.com/Yonaszerfu?tab=repositories'
     },
     {
       title:'HMS (Hospital Management System)',
@@ -202,7 +202,7 @@
       tags:['C#','ASP.NET','PostgreSQL'],
       image:'images/projects/project-3.jpg',
       liveUrl:'',
-      codeUrl:'https://github.com/Yonaszerfu?tab=repositories'
+      github:'https://github.com/Yonaszerfu?tab=repositories'
     },
     {
       title:'Daily Bible Verse Telegram Bot',
@@ -214,7 +214,7 @@
       tags:['Telegram Bot','Automation','Mini App'],
       image:'images/projects/telegram-bot.jpg',
       liveUrl:'',
-      codeUrl:'https://github.com/Yonaszerfu?tab=repositories'
+      github:''
     },
     {
       title:'Emerta Public Library Website',
@@ -226,7 +226,7 @@
       tags:['HTML','JS','Node.js','MySQL'],
       image:'images/projects/emerta-library.jpg',
       liveUrl:'',
-      codeUrl:'https://github.com/Yonaszerfu?tab=repositories'
+      github:'https://github.com/Yonaszerfu?tab=repositories'
     },
     {
       title:'Payment System',
@@ -240,7 +240,7 @@
       tags:['React','Java','PostgreSQL','REST API'],
       image:'images/projects/payment-system.jpg',
       liveUrl:'',
-      codeUrl:'https://github.com/Yonaszerfu?tab=repositories'
+      github:''
     }
   ];
 
@@ -797,7 +797,7 @@
   if(projectsSection&&projectsGrid){
     var initPDict=(dictMap[currentLang]&&dictMap[currentLang].projects)||{};
     var initLiveLabel=initPDict.viewLiveAria||'View live';
-    var initCodeLabel=initPDict.sourceCodeAria||'Source code';
+    var initGithubLabel=initPDict.githubLabel||'GitHub';
     var touchHoverQuery=window.matchMedia('(hover: none)');
 
     projectsGrid.textContent='';
@@ -872,8 +872,9 @@
         overlay.appendChild(tagsWrap);
       }
 
-      var liveBtn=null,codeBtn=null;
-      if(item.liveUrl||item.codeUrl){
+      var githubUrl=item.github||'';
+      var liveBtn=null,codeBtn=null,codeBtnText=null;
+      if(item.liveUrl||githubUrl){
         var actions=document.createElement('div');
         actions.className='project-actions';
         actions.style.setProperty('--item-i',String(itemIdx++));
@@ -889,15 +890,18 @@
           liveBtn.addEventListener('click',function(e){e.stopPropagation();});
           actions.appendChild(liveBtn);
         }
-        if(item.codeUrl){
+        if(githubUrl){
           codeBtn=document.createElement('a');
-          codeBtn.className='project-action-btn';
-          codeBtn.href=item.codeUrl;
+          codeBtn.className='project-action-btn project-github-btn';
+          codeBtn.href=githubUrl;
           codeBtn.target='_blank';
           codeBtn.rel='noopener noreferrer';
-          codeBtn.setAttribute('aria-label',initCodeLabel+': '+loc.title);
-          codeBtn.title=initCodeLabel;
+          codeBtn.setAttribute('aria-label','View '+loc.title+' on GitHub');
+          codeBtn.title='View '+loc.title+' on GitHub';
           codeBtn.innerHTML=PROJECT_CODE_SVG;
+          codeBtnText=document.createElement('span');
+          codeBtnText.textContent=initGithubLabel;
+          codeBtn.appendChild(codeBtnText);
           codeBtn.addEventListener('click',function(e){e.stopPropagation();});
           actions.appendChild(codeBtn);
         }
@@ -905,7 +909,7 @@
       }
 
       card.appendChild(overlay);
-      var targetUrl=item.codeUrl||item.liveUrl;
+      var targetUrl=githubUrl||item.liveUrl;
       card.addEventListener('click',function(e){
         if(e.target&&e.target.closest&&e.target.closest('.project-action-btn')){return;}
         if(!touchHoverQuery.matches){
@@ -952,7 +956,8 @@
         catEl:catEl,
         descEl:descEl,
         liveBtn:liveBtn,
-        codeBtn:codeBtn
+        codeBtn:codeBtn,
+        codeBtnText:codeBtnText
       });
     });
 
@@ -1515,7 +1520,7 @@
     if(projectCardNodes.length){
       var pDict=d.projects||{};
       var liveLabel=pDict.viewLiveAria||'View live';
-      var codeLabel=pDict.sourceCodeAria||'Source code';
+      var githubLabel=pDict.githubLabel||'GitHub';
       projectCardNodes.forEach(function(node){
         var loc=getLocalizedProject(node.base,lang);
         node.img.alt=loc.title;
@@ -1529,8 +1534,9 @@
           node.liveBtn.title=liveLabel;
         }
         if(node.codeBtn){
-          node.codeBtn.setAttribute('aria-label',codeLabel+': '+loc.title);
-          node.codeBtn.title=codeLabel;
+          node.codeBtn.setAttribute('aria-label','View '+loc.title+' on GitHub');
+          node.codeBtn.title='View '+loc.title+' on GitHub';
+          if(node.codeBtnText){node.codeBtnText.textContent=githubLabel;}
         }
       });
     }

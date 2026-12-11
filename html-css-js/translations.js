@@ -148,6 +148,7 @@ window.PORTFOLIO_TRANSLATIONS = {
       headingAccent: 'Projects',
       viewLiveAria: 'View live',
       sourceCodeAria: 'Source code',
+      githubLabel: 'GitHub',
     },
     testimonials: {
       heading: 'Testimonials',
@@ -373,6 +374,7 @@ window.PORTFOLIO_TRANSLATIONS = {
       headingAccent: 'ፕሮጀክቶች',
       viewLiveAria: 'ቀጥታ ይመልከቱ',
       sourceCodeAria: 'ምንጭ ኮድ',
+      githubLabel: 'GitHub',
     },
     testimonials: {
       heading: 'ምስክርነቶች',

@@ -520,6 +520,7 @@ html[lang="am"] .project-badge{letter-spacing:0}
 .project-tags span{font-size:.7rem;font-weight:500;padding:2px 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--proj-gold) 28%,transparent);background:color-mix(in srgb,var(--proj-gold) 10%,transparent);color:var(--proj-cream)}
 .project-actions{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:2px}
 .project-action-btn{width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,var(--proj-gold) 55%,transparent);background:color-mix(in srgb,var(--proj-gold) 12%,transparent);color:var(--proj-gold);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.project-action-btn.project-github-btn{width:auto;height:32px;padding:0 12px;border-radius:999px;gap:6px;font-family:var(--body);font-size:.78rem;font-weight:600;line-height:1;white-space:nowrap}
 .project-action-btn:focus-visible,.project-action-btn:active{background:var(--proj-gold);border-color:var(--proj-gold);color:var(--accent-ink);transform:translateY(-2px)}
 @media (hover: hover){
   .project-action-btn:hover{background:var(--proj-gold);border-color:var(--proj-gold);color:var(--accent-ink);transform:translateY(-2px)}
@@ -633,13 +634,13 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
 .nf-card p{color:var(--muted);margin:0 0 28px;max-width:48ch}
 
 /* === UNIFIED HOVER / FOCUS / ACTIVE GOLD ACCENT === */
-:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.quote-card,.nf-card,.footer-inner) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-action-btn):not(.btn.primary):not(.btn.primary *):not(.status-dot):not(.scroll-nav-status):not(.courses-dot):not(.skill-fill):not(.project-title):not(.project-cat):not(.project-desc):not(.project-tags):not(.project-actions){
+:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.quote-card,.nf-card,.footer-inner) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-action-btn):not(.project-action-btn *):not(.btn.primary):not(.btn.primary *):not(.status-dot):not(.scroll-nav-status):not(.courses-dot):not(.skill-fill):not(.project-title):not(.project-cat):not(.project-desc):not(.project-tags):not(.project-actions){
   transition:color .2s ease;
 }
 .scroll-nav-tooltip,.footer-inner{transition:opacity .18s ease,transform .18s ease,color .2s ease}
 :is(.links a,.btn:not(.primary),.social-btn,#theme,#lang,.menu-btn):is(:focus-visible,:active),
 :is(.info-card,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.quote-card,.nf-card):is(:focus-visible,:focus-within,:active),
-:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):is(:focus-visible,:focus-within,:active) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-action-btn):not(.btn.primary):not(.btn.primary *),
+:is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):is(:focus-visible,:focus-within,:active) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-action-btn):not(.project-action-btn *):not(.btn.primary):not(.btn.primary *),
 .scroll-nav-link:is(:focus-visible,:active) + .scroll-nav-tooltip{
   color:var(--accent);
 }
@@ -650,7 +651,7 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
 @media (hover: hover){
   :is(.links a,.btn:not(.primary),.social-btn,#theme,#lang,.menu-btn):hover,
   :is(.info-card,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.quote-card,.nf-card,.footer-inner):hover,
-  :is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):hover :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-action-btn):not(.btn.primary):not(.btn.primary *),
+  :is(.info-card,.edu-item,.edu-body,.uni-card,.courses-card,.course-row,.services-tile,.skill-card,.skill-item,.process-card,.project-card,.quote-card,.nf-card,.footer-inner,.btn:not(.primary),.social-btn):hover :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-action-btn):not(.project-action-btn *):not(.btn.primary):not(.btn.primary *),
   .scroll-nav-link:hover + .scroll-nav-tooltip{
     color:var(--accent);
   }

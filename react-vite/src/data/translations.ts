@@ -234,6 +234,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Telegram Bot', 'Automation', 'Mini App'],
           image: '/images/projects/telegram-bot.jpg',
+          github: '',
         },
         {
           id: 'emerta-public-library-website',
@@ -577,6 +578,7 @@ const translations: TranslationsMap = {
           ],
           tags: ['Telegram Bot', 'Automation', 'Mini App'],
           image: '/images/projects/telegram-bot.jpg',
+          github: '',
         },
         {
           id: 'emerta-public-library-website',

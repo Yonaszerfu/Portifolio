@@ -218,7 +218,8 @@ export default function Projects({
                     title={`View ${project.title} on GitHub`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <GitHubIcon size={16} />
+                    <GitHubIcon size={15} />
+                    <span>{projects.githubLabel}</span>
                   </a>
                 )}
                 <div className="project-overlay" aria-hidden="true">
