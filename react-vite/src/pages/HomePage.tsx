@@ -13,14 +13,14 @@ import type { Language, TranslationContent } from '../types/portfolio'
 interface HomePageProps {
   t: TranslationContent
   lang: Language
-  heroVisible?: boolean
+  heroAnimated?: boolean
   introDone?: boolean
 }
 
-export default function HomePage({ t, lang, heroVisible = true, introDone = true }: HomePageProps) {
+export default function HomePage({ t, lang, heroAnimated = false, introDone = true }: HomePageProps) {
   return (
     <main id="top" tabIndex={-1}>
-      <Hero hero={t.hero} heroVisible={heroVisible} typingActive={introDone} />
+      <Hero hero={t.hero} heroAnimated={heroAnimated} typingActive={introDone} />
       <About about={t.about} lang={lang} />
       <Education heading={t.education.heading} lang={lang} />
       <UniversityCard university={t.university} courses={t.courses} lang={lang} />

@@ -1,30 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import SocialLinks from './SocialLinks'
 import { useTypewriter } from '../hooks/useTypewriter'
-import type { HeroContent } from '../types/portfolio'
-
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1]
-
-const heroContainer: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
-    },
-  },
-}
-
-const heroItem: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: EASE_OUT },
-  },
-}
+import type { CSSVarStyle, HeroContent } from '../types/portfolio'
 
 interface TypedRoleProps {
   words: string[]
@@ -177,13 +156,61 @@ function StatusPill({
   )
 }
 
+function renderNameChars(fullName: string): ReactNode[] {
+  const tokens: ReactNode[] = []
+  const chars = Array.from(fullName.trim())
+  let wordLetters: ReactNode[] = []
+  let wordIndex = 0
+  let letterIndex = 0
+
+  const flushWord = () => {
+    if (wordLetters.length === 0) return
+    tokens.push(
+      <span key={`word-${wordIndex}`} className="hero-word" aria-hidden="true">
+        {wordLetters}
+      </span>
+    )
+    wordLetters = []
+    wordIndex += 1
+  }
+
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i]
+    if (ch === ' ') {
+      flushWord()
+      tokens.push(
+        <span key={`space-${i}`} className="char is-space" aria-hidden="true">
+          &nbsp;
+        </span>
+      )
+      tokens.push(<wbr key={`wbr-${i}`} />)
+    } else {
+      const idx = letterIndex
+      wordLetters.push(
+        <span
+          key={`char-${idx}`}
+          className="char"
+          aria-hidden="true"
+          style={{ '--li': idx, '--i': idx } as CSSVarStyle}
+        >
+          {ch}
+        </span>
+      )
+      letterIndex += 1
+    }
+  }
+
+  flushWord()
+  return tokens
+}
+
 interface HeroProps {
   hero: HeroContent
-  heroVisible?: boolean
+  heroAnimated?: boolean
   typingActive?: boolean
 }
 
-export default function Hero({ hero, heroVisible = true, typingActive = true }: HeroProps) {
+export default function Hero({ hero, heroAnimated = false, typingActive = true }: HeroProps) {
   const heroRef = useRef<HTMLElement | null>(null)
   const photoRef = useRef<HTMLImageElement | null>(null)
   const [photoVisible, setPhotoVisible] = useState<boolean>(true)
@@ -266,17 +293,16 @@ export default function Hero({ hero, heroVisible = true, typingActive = true }: 
   }, [])
 
   return (
-    <section className="hero" aria-labelledby="hero-name" ref={heroRef}>
+    <section
+      className={heroAnimated ? 'hero is-animated' : 'hero'}
+      aria-labelledby="hero-name"
+      ref={heroRef}
+    >
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
       <div className="wrap hero-inner">
-        <motion.div
-          className="hero-main"
-          variants={heroContainer}
-          initial={reduce ? false : 'hidden'}
-          animate={heroVisible || reduce ? 'visible' : 'hidden'}
-        >
-          <motion.div className="hero-eyebrow" variants={heroItem}>
+        <div className="hero-main">
+          <div className="hero-eyebrow" style={{ '--delay': '0.12s' } as CSSVarStyle}>
             <p className="hello">{hero.hello}</p>
             <StatusPill
               status={hero.status}
@@ -285,36 +311,39 @@ export default function Hero({ hero, heroVisible = true, typingActive = true }: 
               active={typingActive}
               reducedMotion={Boolean(reduce)}
             />
-          </motion.div>
-          <motion.div className="hero-title-wrap" variants={heroItem}>
+          </div>
+          <div className="hero-title-wrap">
             <div className="hero-aura" aria-hidden="true" />
-            <h1 id="hero-name">{hero.name}</h1>
-          </motion.div>
+            <h1 id="hero-name" aria-label={hero.name}>
+              {renderNameChars(hero.name)}
+            </h1>
+          </div>
           {photoVisible && (
-            <motion.img
-              ref={photoRef}
-              className="hero-photo"
-              src={`${import.meta.env.BASE_URL}yonas.jpg`}
-              alt="Photo of Yonas Zerfu"
-              width={240}
-              height={240}
-              variants={heroItem}
-              whileHover={reduce ? undefined : { scale: 1.03 }}
-              onError={() => setPhotoVisible(false)}
-            />
+            <div className="hero-photo-wrap" style={{ '--delay': '0.9s' } as CSSVarStyle}>
+              <div className="hero-photo-glow" aria-hidden="true" />
+              <img
+                ref={photoRef}
+                className="hero-photo"
+                src={`${import.meta.env.BASE_URL}yonas.jpg`}
+                alt="Photo of Yonas Zerfu"
+                width={240}
+                height={240}
+                onError={() => setPhotoVisible(false)}
+              />
+            </div>
           )}
-          <motion.p className="role" aria-live="off" variants={heroItem}>
+          <p className="role" aria-live="off" style={{ '--delay': '1.1s' } as CSSVarStyle}>
             <TypedRole
               words={hero.roles}
               active={typingActive}
               reducedMotion={Boolean(reduce)}
             />
-          </motion.p>
-          <motion.p className="lede" variants={heroItem}>{hero.lede}</motion.p>
-          <motion.div variants={heroItem}>
-            <SocialLinks />
-          </motion.div>
-          <motion.div className="btns" variants={heroItem}>
+          </p>
+          <p className="lede" style={{ '--delay': '1.25s' } as CSSVarStyle}>
+            {hero.lede}
+          </p>
+          <SocialLinks staggered />
+          <div className="btns" style={{ '--delay': '1.7s' } as CSSVarStyle}>
             <Link className="btn primary" to="/projects">
               {hero.ctaWork} <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
@@ -328,8 +357,8 @@ export default function Hero({ hero, heroVisible = true, typingActive = true }: 
               {hero.ctaCv} <span aria-hidden="true">↗</span>
             </a>
             <Link className="btn" to="/#contact">{hero.ctaContact}</Link>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   )

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import type { NavContent, ThemeMode } from '../types/portfolio'
+import type { CSSVarStyle, NavContent, ThemeMode } from '../types/portfolio'
 
 interface NavLinkItem {
   id: string
@@ -155,7 +155,12 @@ export default function Header({
   }
 
   return (
-    <header id="site-header" ref={headerRef} data-menu={menuOpen ? 'open' : 'closed'}>
+    <header
+      id="site-header"
+      ref={headerRef}
+      data-menu={menuOpen ? 'open' : 'closed'}
+      style={{ '--delay': '0s' } as CSSVarStyle}
+    >
       <a className="skip-link" href="#top">
         {nav.skip}
       </a>

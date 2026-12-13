@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import translations from './data/translations'
@@ -36,9 +36,126 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('top')
   const [headerActiveSection, setHeaderActiveSection] = useState<string>('top')
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
+  const [heroAnimated, setHeroAnimated] = useState<boolean>(false)
+  const heroIntroStartedRef = useRef<boolean>(false)
+  const heroIntroTimerRef = useRef<number>(0)
 
   const location = useLocation()
   const t = translations[lang]
+
+  const finishHeroIntroNow = useCallback(() => {
+    if (heroIntroTimerRef.current) {
+      window.clearTimeout(heroIntroTimerRef.current)
+      heroIntroTimerRef.current = 0
+    }
+    document.documentElement.setAttribute('data-hero-intro', 'done')
+  }, [])
+
+  useEffect(() => {
+    if (introPhase !== 'done' || heroIntroStartedRef.current) return
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motionQuery.matches || location.pathname !== '/') {
+      heroIntroStartedRef.current = true
+      finishHeroIntroNow()
+      return
+    }
+
+    let cancelled = false
+    let fontsReady = !(document.fonts && document.fonts.ready)
+    let loadReady = document.readyState === 'complete'
+    let fontFallback = 0
+    let loadFallback = 0
+    let rafId = 0
+
+    const startHeroIntro = () => {
+      if (cancelled || heroIntroStartedRef.current) return
+      heroIntroStartedRef.current = true
+      if (motionQuery.matches) {
+        finishHeroIntroNow()
+        return
+      }
+      if (document.documentElement.getAttribute('data-hero-intro') === 'done') return
+      document.documentElement.setAttribute('data-hero-intro', 'play')
+      setHeroAnimated(true)
+      if (heroIntroTimerRef.current) window.clearTimeout(heroIntroTimerRef.current)
+      heroIntroTimerRef.current = window.setTimeout(finishHeroIntroNow, 2600)
+    }
+
+    const tryLaunch = () => {
+      if (cancelled || heroIntroStartedRef.current || !fontsReady || !loadReady) return
+      if (loadFallback) {
+        window.clearTimeout(loadFallback)
+        loadFallback = 0
+      }
+      rafId = window.requestAnimationFrame(startHeroIntro)
+    }
+
+    const armLoadFallback = () => {
+      if (!loadReady && fontsReady && !loadFallback) {
+        loadFallback = window.setTimeout(() => {
+          loadReady = true
+          tryLaunch()
+        }, 250)
+      }
+    }
+
+    const onLoad = () => {
+      loadReady = true
+      tryLaunch()
+    }
+
+    if (!loadReady) {
+      window.addEventListener('load', onLoad, { once: true })
+      armLoadFallback()
+    }
+
+    if (!fontsReady && document.fonts && document.fonts.ready) {
+      fontFallback = window.setTimeout(() => {
+        fontsReady = true
+        armLoadFallback()
+        tryLaunch()
+      }, 1200)
+      document.fonts.ready.then(
+        () => {
+          if (fontFallback) window.clearTimeout(fontFallback)
+          fontsReady = true
+          armLoadFallback()
+          tryLaunch()
+        },
+        () => {
+          if (fontFallback) window.clearTimeout(fontFallback)
+          fontsReady = true
+          armLoadFallback()
+          tryLaunch()
+        }
+      )
+    }
+
+    const onMotionChange = () => {
+      if (motionQuery.matches) finishHeroIntroNow()
+    }
+    motionQuery.addEventListener('change', onMotionChange)
+
+    tryLaunch()
+
+    return () => {
+      cancelled = true
+      if (fontFallback) window.clearTimeout(fontFallback)
+      if (loadFallback) window.clearTimeout(loadFallback)
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('load', onLoad)
+      motionQuery.removeEventListener('change', onMotionChange)
+    }
+  }, [introPhase, location.pathname, finishHeroIntroNow])
+
+  useEffect(() => {
+    return () => {
+      if (heroIntroTimerRef.current) {
+        window.clearTimeout(heroIntroTimerRef.current)
+      }
+    }
+  }, [])
 
   const handleActiveSectionChange = useCallback((id: string) => {
     setActiveSection(id)
@@ -118,6 +235,7 @@ export default function App() {
 
   const toggleLang = () => {
     const next: Language = lang === 'en' ? 'am' : 'en'
+    finishHeroIntroNow()
     try {
       localStorage.setItem('lang', next)
     } catch {}
@@ -149,7 +267,7 @@ export default function App() {
               <HomePage
                 t={t}
                 lang={lang}
-                heroVisible={introPhase !== 'active'}
+                heroAnimated={heroAnimated}
                 introDone={introPhase === 'done'}
               />
             }

@@ -1,5 +1,5 @@
 import { SOCIAL_LINKS } from '../data/site'
-import type { SocialIconName } from '../types/portfolio'
+import type { CSSVarStyle, SocialIconName } from '../types/portfolio'
 
 export function GitHubIcon({ size = 20 }: { size?: number }) {
   return (
@@ -45,18 +45,21 @@ function SocialIcon({ name }: { name: SocialIconName }) {
 export default function SocialLinks({
   className,
   showLabels = false,
+  staggered = false,
 }: {
   className?: string
   showLabels?: boolean
+  staggered?: boolean
 }) {
   const rowClassName = className ? `social-row ${className}` : 'social-row'
 
   return (
     <div className={rowClassName} aria-label="Contact links">
-      {SOCIAL_LINKS.map((item) => (
+      {SOCIAL_LINKS.map((item, idx) => (
         <a
           key={item.label}
           className="social-btn"
+          style={staggered ? ({ '--i': idx } as CSSVarStyle) : undefined}
           href={item.href}
           aria-label={item.ariaLabel}
           title={item.title}
