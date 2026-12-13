@@ -1344,6 +1344,8 @@
       return;
     }
     if(root.getAttribute('data-hero-intro')==='done'){return;}
+    var heroEl=document.querySelector('.hero');
+    if(heroEl){heroEl.classList.add('is-animated');}
     root.setAttribute('data-hero-intro','play');
     if(heroIntroTimer){clearTimeout(heroIntroTimer);}
     heroIntroTimer=setTimeout(finishHeroIntroNow,2600);
