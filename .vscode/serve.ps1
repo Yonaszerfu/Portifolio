@@ -86,6 +86,8 @@ try {
         $ctx.Response.Headers["Cache-Control"] = "no-store"
         $ctx.Response.ContentLength64 = $bytes.Length
         $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+      } elseif ($reqPath -eq "/favicon.ico") {
+        $ctx.Response.StatusCode = 204
       } else {
         $ctx.Response.StatusCode = 404
         $notFound = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found")
