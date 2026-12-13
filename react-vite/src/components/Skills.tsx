@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import FadeIn from './FadeIn'
+import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CSSVarStyle, SkillsContent } from '../types/portfolio'
 
 interface SkillsProps {
@@ -51,7 +52,10 @@ export default function Skills({ skills }: SkillsProps) {
   return (
     <section id="stack" ref={sectionRef} data-reveal={visible ? 'visible' : 'pending'}>
       <FadeIn className="wrap">
-        <h2>{skills.heading}</h2>
+        <h2 className="section-heading">
+          <SectionHeadingIcon icon="skills.png" alt="Skills icon" />
+          <span>{skills.heading}</span>
+        </h2>
         <div className="skills-grid">
           {skills.groups.map((group) => (
             <article className="skill-card" key={group.title}>

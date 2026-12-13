@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import FadeIn from './FadeIn'
+import SectionHeadingIcon from './SectionHeadingIcon'
 import { GitHubIcon } from './SocialLinks'
 import type { CSSVarStyle, ProjectItem, ProjectsContent } from '../types/portfolio'
 
@@ -154,9 +155,12 @@ export default function Projects({
       aria-labelledby="projects-heading"
     >
       <FadeIn className="wrap">
-        <Heading id="projects-heading" className="projects-heading">
-          <span className="projects-title-lead">{projects.headingLead}</span>{' '}
-          <span className="projects-title-accent">{projects.headingAccent}</span>
+        <Heading id="projects-heading" className="projects-heading section-heading">
+          <SectionHeadingIcon icon="projects.png" alt="Projects icon" />
+          <span className="section-heading-text">
+            <span className="projects-title-lead">{projects.headingLead}</span>{' '}
+            <span className="projects-title-accent">{projects.headingAccent}</span>
+          </span>
         </Heading>
         {isSubpage && projects.subtitle && (
           <p className="page-sub projects-sub">{projects.subtitle}</p>

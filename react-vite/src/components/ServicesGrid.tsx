@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CSSVarStyle, Language, ServiceItem, WorkContent } from '../types/portfolio'
 
 // Services tiles — edit, add, or remove { name, offer } items below to update the Services grid
@@ -77,7 +78,10 @@ export default function ServicesGrid({ work, lang }: ServicesGridProps) {
       aria-labelledby="work-heading"
     >
       <div className="wrap">
-        <h2 id="work-heading">{work.heading}</h2>
+        <h2 id="work-heading" className="section-heading">
+          <SectionHeadingIcon icon="services.png" alt="Services icon" />
+          <span>{work.heading}</span>
+        </h2>
 
         <div className="services-card" role="group" aria-label={work.servicesLabel}>
           <p className="services-label" aria-hidden="true">

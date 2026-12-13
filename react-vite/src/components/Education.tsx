@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import SectionHeadingIcon from './SectionHeadingIcon'
 import type { Language } from '../types/portfolio'
 
 export interface EducationEntry {
@@ -92,15 +93,8 @@ export default function Education({ heading = 'Academic Background', lang = 'en'
       aria-labelledby="education-heading"
     >
       <div className="wrap">
-        <h2 id="education-heading" className="edu-heading">
-          <img
-            className="edu-icon"
-            src={`${import.meta.env.BASE_URL}education-icon.png`}
-            alt=""
-            width={28}
-            height={28}
-            aria-hidden="true"
-          />
+        <h2 id="education-heading" className="edu-heading section-heading">
+          <SectionHeadingIcon icon="academic-background.png" alt="Academic Background icon" />
           <span>{heading}</span>
         </h2>
         <ol className="edu-list">

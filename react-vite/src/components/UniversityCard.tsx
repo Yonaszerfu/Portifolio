@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import FadeIn from './FadeIn'
 import ProgressBar from './ProgressBar'
 import CoursesCard from './CoursesCard'
+import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CoursesContent, Language, UniversityContent } from '../types/portfolio'
 
 export interface UniversityCardData {
@@ -81,8 +82,9 @@ export default function UniversityCard({ university, courses, lang }: University
   return (
     <section id="university" ref={sectionRef} aria-labelledby="university-heading">
       <FadeIn className="wrap">
-        <h2 id="university-heading" className="uni-heading">
-          {university.heading}
+        <h2 id="university-heading" className="uni-heading section-heading">
+          <SectionHeadingIcon icon="graduation-hat.png" alt="Education icon" />
+          <span>{university.heading}</span>
         </h2>
         <div className="uni-grid">
           <article className="uni-card">

@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
 import FadeIn from './FadeIn'
+import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CSSVarStyle, Language, TestimonialsContent } from '../types/portfolio'
 
 export interface TestimonialEntry {
@@ -59,7 +60,10 @@ export default function Testimonials({ testimonials, lang }: TestimonialsProps) 
     <section id="testimonials" aria-labelledby="testimonials-heading">
       <FadeIn className="wrap">
         <div className="testimonials-head">
-          <h2 id="testimonials-heading">{testimonials.heading}</h2>
+          <h2 id="testimonials-heading" className="section-heading">
+            <SectionHeadingIcon icon="testimonials.png" alt="Testimonials icon" />
+            <span>{testimonials.heading}</span>
+          </h2>
           <div className="slider-controls">
             <button
               className="slider-btn"
