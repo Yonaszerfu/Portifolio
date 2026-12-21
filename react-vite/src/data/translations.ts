@@ -87,7 +87,6 @@ const translations: TranslationsMap = {
     },
     work: {
       heading: 'Services',
-      servicesLabel: 'Services',
       items: [
         {
           name: 'Full-stack product build',
@@ -432,7 +431,6 @@ const translations: TranslationsMap = {
     },
     work: {
       heading: 'አገልግሎቶች',
-      servicesLabel: 'አገልግሎቶች',
       items: [
         {
           name: 'ፉል-ስታክ የምርት ግንባታ',

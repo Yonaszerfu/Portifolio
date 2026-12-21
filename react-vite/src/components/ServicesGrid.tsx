@@ -83,10 +83,7 @@ export default function ServicesGrid({ work, lang }: ServicesGridProps) {
           <span>{work.heading}</span>
         </h2>
 
-        <div className="services-card" role="group" aria-label={work.servicesLabel}>
-          <p className="services-label" aria-hidden="true">
-            {work.servicesLabel}
-          </p>
+        <div className="services-card" role="group" aria-label={work.heading}>
           <ul className="services-grid-list">
             {SERVICES_DATA.map((item, idx) => {
               const tr = lang === 'am' ? work.items[idx] : undefined

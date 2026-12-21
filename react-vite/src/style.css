@@ -446,8 +446,6 @@ html[lang="am"] .edu-badge{letter-spacing:0}
 .courses-card[data-reveal="visible"] .course-row{opacity:1;transform:translateY(0)}
 
 .services-card{padding:32px;border:1px solid var(--surface-border);border-radius:32px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 40px rgba(0,0,0,.35);font-family:var(--body)}
-.services-label{margin:0 0 20px;font-family:var(--body);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
-html[lang="am"] .services-label{letter-spacing:0}
 .services-grid-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 .services-tile{min-width:0;height:100%;padding:18px 22px;border:1px solid var(--surface-border);border-radius:22px;background:color-mix(in srgb,var(--accent) 4%,transparent);display:flex;flex-direction:column;align-items:flex-start;text-align:left;transition:opacity .48s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 60ms),transform .48s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 60ms),border-color .2s ease,box-shadow .2s ease}
 .services-grid-list > .services-tile:last-child:nth-child(odd){grid-column:1 / -1}

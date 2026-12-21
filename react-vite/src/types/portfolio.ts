@@ -93,7 +93,6 @@ export interface ServiceTranslationItem {
 
 export interface WorkContent {
   heading: string
-  servicesLabel: string
   items: ServiceTranslationItem[]
 }
 
