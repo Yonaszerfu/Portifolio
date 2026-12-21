@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import type { CSSVarStyle, NavContent, ThemeMode } from '../types/portfolio'
 
@@ -33,7 +33,13 @@ export default function Header({
   const progressRef = useRef<HTMLDivElement | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
-  const wasOpenRef = useRef<boolean>(false)
+  const overlayRef = useRef<HTMLDivElement | null>(null)
+  const restoreFocusRef = useRef<boolean>(false)
+  const prevOverflowRef = useRef<{ overflow: string; paddingRight: string }>({
+    overflow: '',
+    paddingRight: '',
+  })
+  const [linksReady, setLinksReady] = useState<boolean>(false)
   const location = useLocation()
 
   const navLinks: NavLinkItem[] = [
@@ -48,6 +54,7 @@ export default function Header({
 
   // Close mobile menu when route or hash changes
   useEffect(() => {
+    restoreFocusRef.current = false
     onMenuOpenChange(false)
   }, [location.pathname, location.hash, onMenuOpenChange])
 
@@ -56,6 +63,7 @@ export default function Header({
     const desktopQuery = window.matchMedia('(min-width: 900px)')
     const onChange = (e: MediaQueryListEvent) => {
       if (e.matches && menuOpen) {
+        restoreFocusRef.current = false
         onMenuOpenChange(false)
       }
     }
@@ -94,54 +102,88 @@ export default function Header({
     }
   }, [location.pathname])
 
-  // Lock body scroll and manage Escape / outside click
+  // Lock body scroll (without layout shift) and manage focus, Escape, and outside click
   useEffect(() => {
     document.documentElement.classList.toggle('is-menu-open', menuOpen)
     if (!menuOpen) {
-      document.body.style.overflow = ''
-      if (wasOpenRef.current) {
-        toggleRef.current?.focus()
-        wasOpenRef.current = false
+      setLinksReady(false)
+      document.body.style.overflow = prevOverflowRef.current.overflow
+      document.body.style.paddingRight = prevOverflowRef.current.paddingRight
+      if (restoreFocusRef.current) {
+        restoreFocusRef.current = false
+        try {
+          toggleRef.current?.focus({ preventScroll: true })
+        } catch {
+          toggleRef.current?.focus()
+        }
       }
       return
     }
 
-    wasOpenRef.current = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLinksReady(true)
+    }
+
+    prevOverflowRef.current = {
+      overflow: document.body.style.overflow,
+      paddingRight: document.body.style.paddingRight,
+    }
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+    if (scrollbarWidth > 0) {
+      const computedPadRight = parseFloat(window.getComputedStyle(document.body).paddingRight) || 0
+      document.body.style.paddingRight = `${computedPadRight + scrollbarWidth}px`
+    }
     document.body.style.overflow = 'hidden'
 
     const focusTimer = window.setTimeout(() => {
       const firstLink = menuRef.current?.querySelector<HTMLAnchorElement>('a')
-      firstLink?.focus()
+      if (firstLink) {
+        try {
+          firstLink.focus({ preventScroll: true })
+        } catch {
+          firstLink.focus()
+        }
+      }
     }, 10)
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        restoreFocusRef.current = true
         onMenuOpenChange(false)
       }
     }
 
-    const onPointerDown = (e: MouseEvent | TouchEvent) => {
-      const target = e.target as Node | null
-      if (headerRef.current && target && !headerRef.current.contains(target)) {
-        onMenuOpenChange(false)
+    const onDocumentClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target) return
+      if (
+        menuRef.current?.contains(target) ||
+        toggleRef.current?.contains(target) ||
+        overlayRef.current?.contains(target)
+      ) {
+        return
       }
+      restoreFocusRef.current = !target.closest('a.logo')
+      onMenuOpenChange(false)
     }
 
     document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('mousedown', onPointerDown)
-    document.addEventListener('touchstart', onPointerDown, { passive: true })
+    document.addEventListener('click', onDocumentClick)
 
     return () => {
       window.clearTimeout(focusTimer)
-      document.body.style.overflow = ''
+      document.body.style.overflow = prevOverflowRef.current.overflow
+      document.body.style.paddingRight = prevOverflowRef.current.paddingRight
       document.documentElement.classList.remove('is-menu-open')
       document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('mousedown', onPointerDown)
-      document.removeEventListener('touchstart', onPointerDown)
+      document.removeEventListener('click', onDocumentClick)
     }
   }, [menuOpen, onMenuOpenChange])
 
-  const closeMenu = () => onMenuOpenChange(false)
+  const closeMenu = (restoreFocus = false) => {
+    restoreFocusRef.current = restoreFocus
+    onMenuOpenChange(false)
+  }
 
   const scrollToSectionOnHome = (id: string) => {
     if (location.pathname !== '/') return
@@ -154,80 +196,119 @@ export default function Header({
     }
   }
 
+  const headerClasses = [
+    menuOpen ? 'menu-open' : '',
+    menuOpen && linksReady ? 'menu-links-ready' : '',
+  ]
+    .filter(Boolean)
+    .join(' ') || undefined
+
   return (
-    <header
-      id="site-header"
-      ref={headerRef}
-      data-menu={menuOpen ? 'open' : 'closed'}
-      style={{ '--delay': '0s' } as CSSVarStyle}
-    >
-      <a className="skip-link" href="#top">
-        {nav.skip}
-      </a>
-      <nav className="wrap" aria-label={nav.aria}>
-        <Link className="logo" to="/" onClick={closeMenu}>
-          <img
-            className="logo-icon"
-            src={`${import.meta.env.BASE_URL}logo-icon.png`}
-            alt=""
-            width={24}
-            height={24}
-            aria-hidden="true"
-          />
-          <span>{nav.logo}</span>
-        </Link>
-        <div id="primary-nav" ref={menuRef} className="links nav-menu">
-          {navLinks.map((item) => {
-            const isActive = activeSection === item.id
-            return (
-              <Link
-                key={item.id}
-                to={item.to}
-                className={isActive ? 'active' : undefined}
-                aria-current={isActive ? 'true' : undefined}
-                onClick={() => {
-                  onActiveSectionChange(item.id)
-                  scrollToSectionOnHome(item.id)
-                  closeMenu()
-                }}
-              >
-                {item.label}
-              </Link>
-            )
-          })}
-        </div>
-        <div className="nav-actions">
-          <button id="lang" type="button" aria-label={nav.langAria} onClick={onToggleLang}>
-            {nav.langLabel}
-          </button>
-          <button
-            id="theme"
-            type="button"
-            aria-label={nav.themeAria}
-            aria-pressed={theme === 'dark'}
-            onClick={onToggleTheme}
-          >
-            ◐
-          </button>
-          <button
-            id="menu-toggle"
-            ref={toggleRef}
-            className="menu-btn"
-            type="button"
-            aria-label={menuOpen ? nav.menuCloseAria : nav.menuOpenAria}
-            aria-expanded={menuOpen}
-            aria-controls="primary-nav"
-            onClick={() => onMenuOpenChange(!menuOpen)}
-          >
-            <span className="menu-icon" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-          </button>
-        </div>
-      </nav>
-      <div ref={progressRef} id="header-progress" className="header-progress" aria-hidden="true" />
-    </header>
+    <>
+      <header
+        id="site-header"
+        ref={headerRef}
+        className={headerClasses}
+        data-menu={menuOpen ? 'open' : 'closed'}
+        style={{ '--delay': '0s' } as CSSVarStyle}
+      >
+        <a className="skip-link" href="#top">
+          {nav.skip}
+        </a>
+        <nav className="wrap" aria-label={nav.aria}>
+          <Link className="logo" to="/" onClick={() => closeMenu(false)}>
+            <img
+              className="logo-icon"
+              src={`${import.meta.env.BASE_URL}logo-icon.png`}
+              alt=""
+              width={24}
+              height={24}
+              aria-hidden="true"
+            />
+            <span>{nav.logo}</span>
+          </Link>
+          <div id="primary-nav" ref={menuRef} className="links nav-menu">
+            {navLinks.map((item, idx) => {
+              const isActive = activeSection === item.id
+              const isLast = idx === navLinks.length - 1
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  className={isActive ? 'active' : undefined}
+                  aria-current={isActive ? 'true' : undefined}
+                  onTransitionEnd={
+                    isLast
+                      ? (e) => {
+                          if (e.target === e.currentTarget && e.propertyName === 'opacity' && menuOpen) {
+                            setLinksReady(true)
+                          }
+                        }
+                      : undefined
+                  }
+                  onClick={() => {
+                    onActiveSectionChange(item.id)
+                    document.body.style.overflow = prevOverflowRef.current.overflow
+                    document.body.style.paddingRight = prevOverflowRef.current.paddingRight
+                    closeMenu(false)
+                    scrollToSectionOnHome(item.id)
+                  }}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+          </div>
+          <div className="nav-actions">
+            <button id="lang" type="button" aria-label={nav.langAria} onClick={onToggleLang}>
+              {nav.langLabel}
+            </button>
+            <button
+              id="theme"
+              type="button"
+              aria-label={nav.themeAria}
+              aria-pressed={theme === 'dark'}
+              onClick={onToggleTheme}
+            >
+              ◐
+            </button>
+            <button
+              id="menu-toggle"
+              ref={toggleRef}
+              className="menu-btn"
+              type="button"
+              aria-label={menuOpen ? nav.menuCloseAria : nav.menuOpenAria}
+              aria-expanded={menuOpen}
+              aria-controls="primary-nav"
+              onClick={() => {
+                if (menuOpen) {
+                  closeMenu(true)
+                } else {
+                  onMenuOpenChange(true)
+                }
+              }}
+            >
+              <span className="menu-icon" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
+        </nav>
+        <div ref={progressRef} id="header-progress" className="header-progress" aria-hidden="true" />
+      </header>
+      <div
+        id="menu-overlay"
+        ref={overlayRef}
+        className="menu-overlay"
+        aria-hidden="true"
+        onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          if (menuOpen) closeMenu(true)
+        }}
+      />
+    </>
   )
 }
