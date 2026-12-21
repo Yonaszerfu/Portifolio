@@ -150,6 +150,7 @@ a{color:var(--accent)}
 main:focus{outline:none}
 .intro-loader{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100dvh;padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px));background-color:var(--bg);background-image:radial-gradient(680px circle at 92% 6%,var(--top-glow) 0%,transparent 68%),linear-gradient(215deg,var(--bg-top) 0%,var(--bg-mid) 45%,var(--bg-bottom) 100%);color:var(--ink);overflow:hidden;opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--intro-exit-ms,.6s) ease-out}
 html[data-intro="active"] .intro-loader,html[data-intro="leaving"] .intro-loader{display:flex}
+html[data-intro="active"] .page-content{visibility:hidden}
 html[data-intro="active"],html[data-intro="active"] body,html[data-intro="leaving"],html[data-intro="leaving"] body{overflow:hidden}
 html[data-intro="leaving"] .intro-loader{opacity:0;pointer-events:none}
 .intro-glow{position:absolute;left:50%;top:42%;width:clamp(220px,55vw,380px);height:clamp(220px,55vw,380px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent) 0%,color-mix(in srgb,var(--glow) 42%,transparent) 46%,transparent 72%);filter:blur(42px);pointer-events:none;z-index:0;animation:introGlowPulse 3.2s ease-in-out infinite}
