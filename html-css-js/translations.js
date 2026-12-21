@@ -85,7 +85,6 @@ window.PORTFOLIO_TRANSLATIONS = {
     },
     work: {
       heading: 'Services',
-      servicesLabel: 'Services',
       items: [
         {
           name: 'Full-stack product build',
@@ -312,7 +311,6 @@ window.PORTFOLIO_TRANSLATIONS = {
     },
     work: {
       heading: 'አገልግሎቶች',
-      servicesLabel: 'አገልግሎቶች',
       items: [
         {
           name: 'ፉል-ስታክ የምርት ግንባታ',
