@@ -142,7 +142,6 @@ const translations: TranslationsMap = {
       ],
     },
     process: {
-      eyebrow: 'STACK & PROCESS',
       heading: 'How I approach the work.',
       cards: [
         {
@@ -486,7 +485,6 @@ const translations: TranslationsMap = {
       ],
     },
     process: {
-      eyebrow: 'ቴክኖሎጂዎች እና የአሠራር ሂደት',
       heading: 'ሥራዬን የምመራበት መንገድ።',
       cards: [
         {

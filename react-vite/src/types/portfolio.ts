@@ -119,7 +119,6 @@ export interface ProcessCardItem {
 }
 
 export interface ProcessContent {
-  eyebrow: string
   heading: string
   cards: ProcessCardItem[]
 }

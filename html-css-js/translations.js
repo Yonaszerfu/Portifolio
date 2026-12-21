@@ -126,7 +126,6 @@ window.PORTFOLIO_TRANSLATIONS = {
       },
     },
     process: {
-      eyebrow: 'STACK & PROCESS',
       heading: 'How I approach the work.',
       cards: [
         {
@@ -352,7 +351,6 @@ window.PORTFOLIO_TRANSLATIONS = {
       },
     },
     process: {
-      eyebrow: 'ቴክኖሎጂዎች እና የአሠራር ሂደት',
       heading: 'ሥራዬን የምመራበት መንገድ።',
       cards: [
         {

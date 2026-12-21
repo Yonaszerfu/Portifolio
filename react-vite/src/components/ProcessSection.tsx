@@ -74,7 +74,6 @@ export default function ProcessSection({ process, lang }: ProcessSectionProps) {
     >
       <div className="wrap process-layout">
         <div className="process-head">
-          <p className="process-eyebrow">{process.eyebrow}</p>
           <h2 id="process-heading" className="process-heading">
             {process.heading}
           </h2>
