@@ -102,19 +102,19 @@
   // Testimonials data — edit, reorder, or add testimonials here (each item has quote, name, and role)
   var TESTIMONIALS_DATA=[
     {
-      quote:'During his time with us, Yonas solved many PC and printer problems, from slow computers and software errors to printers that would not connect. He worked carefully in a busy office, treated everyone with respect and taught our staff simple steps to avoid the same problems.',
-      name:'Yusuf Ahmed',
-      role:'Director of Customs Commission'
+      quote:'[Placeholder quote 1 — replace with a real client or colleague testimonial.]',
+      name:'[Client / Colleague Name 1]',
+      role:'[Role / Organization 1]'
     },
     {
-      quote:'Yonas designed our posters and handled the photos and posts for our event. Everything was ready before the deadline, and many people told us it looked professional.',
-      name:'Teshome Getachew',
-      role:'Singer'
+      quote:'[Placeholder quote 2 — replace with a real client or colleague testimonial.]',
+      name:'[Client / Colleague Name 2]',
+      role:'[Role / Organization 2]'
     },
     {
-      quote:'Yonas learns fast and finishes what he starts. His final project showed strong skills in both the back end and the design, and he took feedback well.',
-      name:'Mr. Kumkumo',
-      role:'Lecturer of Dire Dawa University'
+      quote:'[Placeholder quote 3 — replace with a real client or colleague testimonial.]',
+      name:'[Client / Colleague Name 3]',
+      role:'[Role / Organization 3]'
     }
   ];
 
@@ -993,29 +993,25 @@
     }
   }
 
-  var sliderWrap=document.getElementById('testimonials');
+  var testimonialsSection=document.getElementById('testimonials');
   var testimonialNodes=[];
-  if(sliderWrap){
-    var track=sliderWrap.querySelector('.slider-track');
-    var dotsWrap=sliderWrap.querySelector('.slider-dots');
-    var statusEl=sliderWrap.querySelector('.slider-status');
-    var sliderEl=sliderWrap.querySelector('.slider');
+  if(testimonialsSection){
+    var testimonialsGrid=document.getElementById('testimonials-grid');
     var initTDict=(dictMap[currentLang]&&dictMap[currentLang].testimonials)||{};
     var initTItems=initTDict.items||[];
-    var initDotLabel=initTDict.dotLabel||'Testimonial';
 
-    if(track&&dotsWrap&&TESTIMONIALS_DATA.length){
-      track.textContent='';
-      dotsWrap.textContent='';
+    if(testimonialsGrid&&TESTIMONIALS_DATA.length){
+      testimonialsGrid.textContent='';
       TESTIMONIALS_DATA.forEach(function(item,idx){
         var tr=currentLang==='am'?initTItems[idx]:null;
         var quoteText=(tr&&tr.quote)||item.quote;
+        var nameText=(tr&&tr.name)||item.name;
         var roleText=(tr&&tr.role)||item.role;
 
         var figure=document.createElement('figure');
         figure.className='quote-card';
-        figure.setAttribute('aria-hidden',idx===0?'false':'true');
-        figure.tabIndex=idx===0?0:-1;
+        figure.style.setProperty('--i',String(idx));
+        figure.tabIndex=0;
 
         var bq=document.createElement('blockquote');
         bq.textContent='“'+quoteText+'”';
@@ -1023,7 +1019,7 @@
         var cap=document.createElement('figcaption');
         var authorEl=document.createElement('span');
         authorEl.className='quote-author';
-        authorEl.textContent=item.name;
+        authorEl.textContent=nameText;
 
         var roleEl=document.createElement('span');
         roleEl.className='quote-role';
@@ -1034,54 +1030,30 @@
 
         figure.appendChild(bq);
         figure.appendChild(cap);
-        track.appendChild(figure);
-        testimonialNodes.push({bq:bq,roleEl:roleEl,base:item});
-
-        var dot=document.createElement('button');
-        dot.className='slider-dot'+(idx===0?' is-active':'');
-        dot.type='button';
-        dot.setAttribute('aria-pressed',idx===0?'true':'false');
-        dot.setAttribute('aria-label',initDotLabel+' '+(idx+1));
-        dot.setAttribute('data-index',String(idx));
-        dotsWrap.appendChild(dot);
+        testimonialsGrid.appendChild(figure);
+        testimonialNodes.push({bq:bq,authorEl:authorEl,roleEl:roleEl,base:item});
       });
     }
 
-    var slides=sliderWrap.querySelectorAll('.quote-card');
-    var dots=sliderWrap.querySelectorAll('.slider-dot');
-    var currentSlide=0,totalSlides=slides.length;
-    var goToSlide=function(next){
-      if(!totalSlides){return;}
-      currentSlide=(next+totalSlides)%totalSlides;
-      track.style.setProperty('--slide',String(currentSlide));
-      for(var s=0;s<totalSlides;s++){
-        var isCurrent=s===currentSlide;
-        slides[s].setAttribute('aria-hidden',isCurrent?'false':'true');
-        slides[s].tabIndex=isCurrent?0:-1;
+    if(!motionQuery.matches&&'IntersectionObserver' in window){
+      testimonialsSection.setAttribute('data-reveal','pending');
+      var testObs=new IntersectionObserver(function(entries){
+        if(entries.some(function(entry){return entry.isIntersecting;})){
+          testimonialsSection.setAttribute('data-reveal','visible');
+          testObs.disconnect();
+        }
+      },{threshold:0.15});
+      testObs.observe(testimonialsSection);
+      if(motionQuery.addEventListener){
+        motionQuery.addEventListener('change',function(){
+          if(motionQuery.matches){
+            testimonialsSection.setAttribute('data-reveal','visible');
+            testObs.disconnect();
+          }
+        });
       }
-      for(var d=0;d<dots.length;d++){
-        var activeDot=d===currentSlide;
-        dots[d].classList.toggle('is-active',activeDot);
-        dots[d].setAttribute('aria-pressed',activeDot?'true':'false');
-      }
-      if(statusEl){statusEl.textContent=(currentSlide+1)+' / '+totalSlides;}
-    };
-    if(statusEl&&totalSlides){statusEl.textContent='1 / '+totalSlides;}
-    sliderWrap.querySelectorAll('.slider-btn').forEach(function(b){
-      b.addEventListener('click',function(){
-        goToSlide(currentSlide+(b.getAttribute('data-dir')==='next'?1:-1));
-      });
-    });
-    dots.forEach(function(dot){
-      dot.addEventListener('click',function(){
-        goToSlide(Number(dot.getAttribute('data-index'))||0);
-      });
-    });
-    if(sliderEl){
-      sliderEl.addEventListener('keydown',function(e){
-        if(e.key==='ArrowRight'){e.preventDefault();goToSlide(currentSlide+1);}
-        else if(e.key==='ArrowLeft'){e.preventDefault();goToSlide(currentSlide-1);}
-      });
+    }else{
+      testimonialsSection.setAttribute('data-reveal','visible');
     }
   }
 
@@ -1235,10 +1207,7 @@
         menuFocusTimer=setTimeout(function(){
           menuFocusTimer=0;
           if(!menuOpen){return;}
-          var firstLink=primaryNav.querySelector('a');
-          if(firstLink){
-            try{firstLink.focus({preventScroll:true});}catch(e){firstLink.focus();}
-          }
+          try{primaryNav.focus({preventScroll:true});}catch(e){primaryNav.focus();}
         },10);
       }
     }else{
@@ -1285,13 +1254,56 @@
       desktopNavQuery.addListener(onDesktopNavChange);
     }
     window.addEventListener('resize',function(){
-      if(menuOpen&&window.innerWidth>=900){setMenuOpen(false,false);}
+      if(menuOpen&&window.innerWidth>=900&&!siteHeader.classList.contains('nav-collapsed')){setMenuOpen(false,false);}
     },{passive:true});
+  }
+
+  var headerNavEl=siteHeader?siteHeader.querySelector('nav'):null;
+  var headerLogoEl=siteHeader?siteHeader.querySelector('.logo'):null;
+  var headerActionsEl=siteHeader?siteHeader.querySelector('.nav-actions'):null;
+  var syncNavLayout=function(){
+    if(!siteHeader||!primaryNav||!headerNavEl||!headerLogoEl||!headerActionsEl){return;}
+    if(window.innerWidth<900){
+      siteHeader.classList.remove('nav-collapsed');
+      return;
+    }
+    siteHeader.classList.remove('nav-collapsed');
+    var firstLink=primaryNav.querySelector('a');
+    var lastLink=menuNavLinks.length?menuNavLinks[menuNavLinks.length-1]:null;
+    var overflows=primaryNav.scrollWidth>primaryNav.clientWidth+1||headerNavEl.scrollWidth>headerNavEl.clientWidth+1;
+    if(!overflows&&firstLink&&lastLink){
+      var logoRect=headerLogoEl.getBoundingClientRect();
+      var actionsRect=headerActionsEl.getBoundingClientRect();
+      var firstRect=firstLink.getBoundingClientRect();
+      var lastRect=lastLink.getBoundingClientRect();
+      if(firstRect.left<logoRect.right+8||lastRect.right>actionsRect.left-8||firstRect.height>44){
+        overflows=true;
+      }
+    }
+    siteHeader.classList.toggle('nav-collapsed',overflows);
+    if(!overflows&&menuOpen){setMenuOpen(false,false);}
+  };
+  var navLayoutRaf=0;
+  var scheduleNavLayout=function(){
+    if(!navLayoutRaf){
+      navLayoutRaf=window.requestAnimationFrame(function(){
+        navLayoutRaf=0;
+        syncNavLayout();
+      });
+    }
+  };
+  if(siteHeader&&primaryNav){
+    syncNavLayout();
+    window.addEventListener('resize',scheduleNavLayout,{passive:true});
+    window.addEventListener('lang:change',scheduleNavLayout);
+    if(document.fonts&&document.fonts.ready){
+      document.fonts.ready.then(scheduleNavLayout,function(){});
+    }
   }
 
   var navLinks=primaryNav?Array.prototype.slice.call(primaryNav.querySelectorAll('a[data-section]')):[];
   var activeSection='top';
-  var NAV_SECTION_ALIAS={university:'education',process:'work',testimonials:'projects'};
+  var NAV_SECTION_ALIAS={university:'education',process:'work'};
   function setActiveNav(id){
     if(!id||!navLinks.length){return;}
     var resolvedId=NAV_SECTION_ALIAS[id]||id;
@@ -1685,8 +1697,10 @@
       testimonialNodes.forEach(function(node,idx){
         var tr=lang==='am'?tItems[idx]:null;
         var quoteText=(tr&&tr.quote)||node.base.quote;
+        var nameText=(tr&&tr.name)||node.base.name;
         var roleText=(tr&&tr.role)||node.base.role;
         node.bq.textContent='“'+quoteText+'”';
+        if(node.authorEl){node.authorEl.textContent=nameText;}
         node.roleEl.textContent=roleText;
       });
     }
@@ -1729,9 +1743,6 @@
         }
       });
     }
-    document.querySelectorAll('.slider-dot').forEach(function(dot,idx){
-      dot.setAttribute('aria-label',d.testimonials.dotLabel+' '+(idx+1));
-    });
     document.querySelectorAll('.skill-item').forEach(function(item){
       var sName=item.querySelector('.skill-name');
       var sPct=item.querySelector('.skill-pct');

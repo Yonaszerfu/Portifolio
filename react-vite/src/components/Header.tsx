@@ -30,16 +30,22 @@ export default function Header({
   onToggleTheme,
 }: HeaderProps) {
   const headerRef = useRef<HTMLElement | null>(null)
+  const navBarRef = useRef<HTMLElement | null>(null)
+  const logoRef = useRef<HTMLAnchorElement | null>(null)
+  const actionsRef = useRef<HTMLDivElement | null>(null)
   const progressRef = useRef<HTMLDivElement | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
   const overlayRef = useRef<HTMLDivElement | null>(null)
   const restoreFocusRef = useRef<boolean>(false)
+  const menuOpenRef = useRef<boolean>(menuOpen)
+  menuOpenRef.current = menuOpen
   const prevOverflowRef = useRef<{ overflow: string; paddingRight: string }>({
     overflow: '',
     paddingRight: '',
   })
   const [linksReady, setLinksReady] = useState<boolean>(false)
+  const [navCollapsed, setNavCollapsed] = useState<boolean>(false)
   const location = useLocation()
 
   const navLinks: NavLinkItem[] = [
@@ -49,6 +55,7 @@ export default function Header({
     { id: 'stack', to: '/#stack', label: nav.skills },
     { id: 'work', to: '/#work', label: nav.services },
     { id: 'projects', to: '/#projects', label: nav.projects },
+    { id: 'testimonials', to: '/#testimonials', label: nav.testimonials },
     { id: 'contact', to: '/#contact', label: nav.contact },
   ]
 
@@ -58,11 +65,75 @@ export default function Header({
     onMenuOpenChange(false)
   }, [location.pathname, location.hash, onMenuOpenChange])
 
-  // Close mobile menu if viewport widens to desktop nav (>= 900px)
+  // Switch to hamburger menu if desktop links cannot fit on one line
+  useEffect(() => {
+    let rafId = 0
+
+    const syncNavLayout = () => {
+      rafId = 0
+      const header = headerRef.current
+      const navEl = navBarRef.current
+      const primaryNav = menuRef.current
+      const logoEl = logoRef.current
+      const actionsEl = actionsRef.current
+      if (!header || !navEl || !primaryNav || !logoEl || !actionsEl) return
+
+      if (window.innerWidth < 900) {
+        header.classList.remove('nav-collapsed')
+        setNavCollapsed(false)
+        return
+      }
+
+      header.classList.remove('nav-collapsed')
+      const firstLink = primaryNav.querySelector('a')
+      const lastLink = primaryNav.querySelector('a:last-child')
+      let overflows =
+        primaryNav.scrollWidth > primaryNav.clientWidth + 1 ||
+        navEl.scrollWidth > navEl.clientWidth + 1
+
+      if (!overflows && firstLink && lastLink) {
+        const logoRect = logoEl.getBoundingClientRect()
+        const actionsRect = actionsEl.getBoundingClientRect()
+        const firstRect = firstLink.getBoundingClientRect()
+        const lastRect = lastLink.getBoundingClientRect()
+        if (
+          firstRect.left < logoRect.right + 8 ||
+          lastRect.right > actionsRect.left - 8 ||
+          firstRect.height > 44
+        ) {
+          overflows = true
+        }
+      }
+
+      header.classList.toggle('nav-collapsed', overflows)
+      setNavCollapsed(overflows)
+      if (!overflows && menuOpenRef.current) {
+        restoreFocusRef.current = false
+        onMenuOpenChange(false)
+      }
+    }
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncNavLayout)
+    }
+
+    syncNavLayout()
+    window.addEventListener('resize', schedule, { passive: true })
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(schedule, () => {})
+    }
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [nav, onMenuOpenChange])
+
+  // Close mobile menu if viewport widens to desktop nav (>= 900px) and links fit
   useEffect(() => {
     const desktopQuery = window.matchMedia('(min-width: 900px)')
     const onChange = (e: MediaQueryListEvent) => {
-      if (e.matches && menuOpen) {
+      if (e.matches && menuOpen && !headerRef.current?.classList.contains('nav-collapsed')) {
         restoreFocusRef.current = false
         onMenuOpenChange(false)
       }
@@ -136,12 +207,12 @@ export default function Header({
     document.body.style.overflow = 'hidden'
 
     const focusTimer = window.setTimeout(() => {
-      const firstLink = menuRef.current?.querySelector<HTMLAnchorElement>('a')
-      if (firstLink) {
+      const menuEl = menuRef.current
+      if (menuEl) {
         try {
-          firstLink.focus({ preventScroll: true })
+          menuEl.focus({ preventScroll: true })
         } catch {
-          firstLink.focus()
+          menuEl.focus()
         }
       }
     }, 10)
@@ -199,6 +270,7 @@ export default function Header({
   const headerClasses = [
     menuOpen ? 'menu-open' : '',
     menuOpen && linksReady ? 'menu-links-ready' : '',
+    navCollapsed ? 'nav-collapsed' : '',
   ]
     .filter(Boolean)
     .join(' ') || undefined
@@ -215,8 +287,8 @@ export default function Header({
         <a className="skip-link" href="#top">
           {nav.skip}
         </a>
-        <nav className="wrap" aria-label={nav.aria}>
-          <Link className="logo" to="/" onClick={() => closeMenu(false)}>
+        <nav ref={navBarRef} className="wrap" aria-label={nav.aria}>
+          <Link ref={logoRef} className="logo" to="/" onClick={() => closeMenu(false)}>
             <img
               className="logo-icon"
               src={`${import.meta.env.BASE_URL}logo-icon.png`}
@@ -227,7 +299,7 @@ export default function Header({
             />
             <span>{nav.logo}</span>
           </Link>
-          <div id="primary-nav" ref={menuRef} className="links nav-menu">
+          <div id="primary-nav" ref={menuRef} className="links nav-menu" tabIndex={-1}>
             {navLinks.map((item, idx) => {
               const isActive = activeSection === item.id
               const isLast = idx === navLinks.length - 1
@@ -259,7 +331,7 @@ export default function Header({
               )
             })}
           </div>
-          <div className="nav-actions">
+          <div ref={actionsRef} className="nav-actions">
             <button id="lang" type="button" aria-label={nav.langAria} onClick={onToggleLang}>
               {nav.langLabel}
             </button>

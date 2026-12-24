@@ -21,6 +21,7 @@ export interface NavContent {
   skills: string
   services: string
   projects: string
+  testimonials: string
   contact: string
   themeAria: string
   menuOpenAria: string
@@ -164,11 +165,6 @@ export interface TestimonialItem {
 
 export interface TestimonialsContent {
   heading: string
-  prevAria: string
-  nextAria: string
-  carouselAria: string
-  tablistAria: string
-  dotLabel: string
   items: TestimonialItem[]
 }
 

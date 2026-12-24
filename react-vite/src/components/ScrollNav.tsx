@@ -98,49 +98,34 @@ export default function ScrollNav({
 
     if (targets.length === 0) return
 
-    const visibleRatios: Record<string, number> = {}
+    const computeActiveSection = (): string => {
+      const y = window.scrollY || window.pageYOffset || 0
+      if (y < 80) return 'top'
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      if (maxScroll > 0 && y >= maxScroll - 4) {
+        return targets[targets.length - 1].id
+      }
+      const triggerY = window.innerHeight * 0.38
+      let bestId = targets[0].id
+      for (let i = 0; i < targets.length; i++) {
+        if (targets[i].el.getBoundingClientRect().top <= triggerY) {
+          bestId = targets[i].id
+        }
+      }
+      return bestId
+    }
+
     let observer: IntersectionObserver | null = null
 
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const match = targets.find((item) => item.el === entry.target)
-            if (!match) return
-            if (entry.isIntersecting) {
-              visibleRatios[match.id] = entry.intersectionRatio
-            } else {
-              delete visibleRatios[match.id]
-            }
-          })
-
-          if (window.scrollY < 80) {
-            if (activeRef.current !== 'top') onActiveSectionChange('top')
-            return
-          }
-
-          const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-          if (maxScroll > 0 && window.scrollY >= maxScroll - 4) {
-            const lastId = targets[targets.length - 1].id
-            if (activeRef.current !== lastId) onActiveSectionChange(lastId)
-            return
-          }
-
-          let bestId: string | null = null
-          let bestRatio = -1
-          targets.forEach((item) => {
-            const ratio = visibleRatios[item.id]
-            if (ratio !== undefined && ratio > bestRatio) {
-              bestRatio = ratio
-              bestId = item.id
-            }
-          })
-
-          if (bestId && bestId !== activeRef.current) {
-            onActiveSectionChange(bestId)
+        () => {
+          const nextId = computeActiveSection()
+          if (nextId !== activeRef.current) {
+            onActiveSectionChange(nextId)
           }
         },
-        { rootMargin: '-40% 0px -50% 0px', threshold: [0, 0.1, 0.25, 0.5] }
+        { rootMargin: '-38% 0px -52% 0px', threshold: [0, 0.1, 0.25, 0.5] }
       )
 
       targets.forEach((item) => observer?.observe(item.el))
@@ -149,17 +134,15 @@ export default function ScrollNav({
     let rafId = 0
     const syncScroll = () => {
       rafId = 0
-      const y = window.scrollY
+      const y = window.scrollY || window.pageYOffset || 0
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0
       setProgress(ratio * 100)
       setScrolledPast(y > 200)
 
-      if (y < 80 && activeRef.current !== 'top') {
-        onActiveSectionChange('top')
-      } else if (maxScroll > 0 && y >= maxScroll - 4) {
-        const lastId = targets[targets.length - 1].id
-        if (activeRef.current !== lastId) onActiveSectionChange(lastId)
+      const nextId = computeActiveSection()
+      if (nextId !== activeRef.current) {
+        onActiveSectionChange(nextId)
       }
     }
 

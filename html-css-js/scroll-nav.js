@@ -200,29 +200,28 @@
     }
   };
 
-  var visibleRatios={};
-  if('IntersectionObserver' in window){
-    var observer=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        var match=activeSections.find(function(sec){return sec.el===entry.target;});
-        if(!match){return;}
-        if(entry.isIntersecting){visibleRatios[match.id]=entry.intersectionRatio;}
-        else{delete visibleRatios[match.id];}
-      });
-      if(window.scrollY<80){setActiveSection('top');return;}
-      var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
-      if(maxScroll>0&&window.scrollY>=maxScroll-4){
-        setActiveSection(activeSections[activeSections.length-1].id);
-        return;
+  var computeActiveSection=function(){
+    var y=window.scrollY||window.pageYOffset||0;
+    if(y<80){return 'top';}
+    var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+    if(maxScroll>0&&y>=maxScroll-4){
+      return activeSections[activeSections.length-1].id;
+    }
+    var triggerY=window.innerHeight*0.38;
+    var bestId=activeSections[0].id;
+    for(var i=0;i<activeSections.length;i++){
+      if(activeSections[i].el.getBoundingClientRect().top<=triggerY){
+        bestId=activeSections[i].id;
       }
-      var bestId=null;
-      var bestRatio=-1;
-      activeSections.forEach(function(sec){
-        var ratio=visibleRatios[sec.id];
-        if(ratio!==undefined&&ratio>bestRatio){bestRatio=ratio;bestId=sec.id;}
-      });
-      if(bestId&&bestId!==currentActiveId){setActiveSection(bestId);}
-    },{rootMargin:'-40% 0px -50% 0px',threshold:[0,0.1,0.25,0.5]});
+    }
+    return bestId;
+  };
+
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(){
+      var nextId=computeActiveSection();
+      if(nextId!==currentActiveId){setActiveSection(nextId);}
+    },{rootMargin:'-38% 0px -52% 0px',threshold:[0,0.1,0.25,0.5]});
 
     activeSections.forEach(function(sec){observer.observe(sec.el);});
   }
@@ -230,17 +229,13 @@
   var scrollRaf=0;
   var updateScrollState=function(){
     scrollRaf=0;
-    var y=window.scrollY;
+    var y=window.scrollY||window.pageYOffset||0;
     var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
     var ratio=maxScroll>0?Math.min(1,Math.max(0,y/maxScroll)):0;
     progressEl.style.height=(ratio*100).toFixed(2)+'%';
     navEl.setAttribute('data-scrolled',y>200?'true':'false');
-    if(y<80&&currentActiveId!=='top'){
-      setActiveSection('top');
-    }else if(maxScroll>0&&y>=maxScroll-4){
-      var lastId=activeSections[activeSections.length-1].id;
-      if(currentActiveId!==lastId){setActiveSection(lastId);}
-    }
+    var nextId=computeActiveSection();
+    if(nextId!==currentActiveId){setActiveSection(nextId);}
   };
 
   window.addEventListener('scroll',function(){

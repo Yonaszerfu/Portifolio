@@ -162,10 +162,18 @@ export default function App() {
     const headerAlias: Record<string, string> = {
       university: 'education',
       process: 'work',
-      testimonials: 'projects',
     }
     const resolved = headerAlias[id] ?? id
-    if (resolved === 'top' || resolved === 'about' || resolved === 'education' || resolved === 'stack' || resolved === 'work' || resolved === 'projects' || resolved === 'contact') {
+    if (
+      resolved === 'top' ||
+      resolved === 'about' ||
+      resolved === 'education' ||
+      resolved === 'stack' ||
+      resolved === 'work' ||
+      resolved === 'projects' ||
+      resolved === 'testimonials' ||
+      resolved === 'contact'
+    ) {
       setHeaderActiveSection(resolved)
     }
   }, [])
