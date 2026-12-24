@@ -42,15 +42,6 @@ export default function Certifications({ certifications, lang }: CertificationsP
                       className="cert-card"
                       tabIndex={copyIdx === 0 ? 0 : -1}
                     >
-                      <span className="cert-icon-wrap" aria-hidden="true">
-                        <img
-                          className="cert-icon"
-                          src={`${import.meta.env.BASE_URL}icons/certifications.png`}
-                          alt=""
-                          width={28}
-                          height={28}
-                        />
-                      </span>
                       <div className="cert-meta">
                         <span className="cert-provider">{item.provider}</span>
                         <h3 className="cert-course">{courseText}</h3>

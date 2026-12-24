@@ -1022,18 +1022,6 @@
           li.className='cert-card';
           li.tabIndex=copyIdx===0?0:-1;
 
-          var iconWrap=document.createElement('span');
-          iconWrap.className='cert-icon-wrap';
-          iconWrap.setAttribute('aria-hidden','true');
-
-          var iconImg=document.createElement('img');
-          iconImg.className='cert-icon';
-          iconImg.src='images/icons/certifications.png';
-          iconImg.alt='';
-          iconImg.width=28;
-          iconImg.height=28;
-          iconWrap.appendChild(iconImg);
-
           var meta=document.createElement('div');
           meta.className='cert-meta';
 
@@ -1047,7 +1035,6 @@
 
           meta.appendChild(provEl);
           meta.appendChild(courseEl);
-          li.appendChild(iconWrap);
           li.appendChild(meta);
           ul.appendChild(li);
           certNodes.push({courseEl:courseEl,idx:idx,base:item});
