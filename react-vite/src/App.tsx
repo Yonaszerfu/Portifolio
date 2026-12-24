@@ -163,7 +163,20 @@ export default function App() {
       university: 'education',
       process: 'work',
     }
-    const resolved = headerAlias[id] ?? id
+    let resolved = headerAlias[id] ?? id
+    if (resolved === 'projects') {
+      const triggerY = window.innerHeight * 0.38
+      const certEl = document.getElementById('certifications')
+      const testEl = document.getElementById('testimonials')
+      if (
+        certEl &&
+        testEl &&
+        certEl.getBoundingClientRect().top <= triggerY &&
+        testEl.getBoundingClientRect().top > triggerY
+      ) {
+        resolved = 'certifications'
+      }
+    }
     if (
       resolved === 'top' ||
       resolved === 'about' ||
@@ -171,6 +184,7 @@ export default function App() {
       resolved === 'stack' ||
       resolved === 'work' ||
       resolved === 'projects' ||
+      resolved === 'certifications' ||
       resolved === 'testimonials' ||
       resolved === 'contact'
     ) {

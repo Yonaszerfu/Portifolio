@@ -21,6 +21,7 @@ export interface NavContent {
   skills: string
   services: string
   projects: string
+  certifications: string
   testimonials: string
   contact: string
   themeAria: string

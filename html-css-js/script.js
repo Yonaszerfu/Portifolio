@@ -1475,6 +1475,14 @@
   function setActiveNav(id){
     if(!id||!navLinks.length){return;}
     var resolvedId=NAV_SECTION_ALIAS[id]||id;
+    if(resolvedId==='projects'){
+      var triggerY=window.innerHeight*0.38;
+      var certEl=document.getElementById('certifications');
+      var testEl=document.getElementById('testimonials');
+      if(certEl&&testEl&&certEl.getBoundingClientRect().top<=triggerY&&testEl.getBoundingClientRect().top>triggerY){
+        resolvedId='certifications';
+      }
+    }
     var hasLink=navLinks.some(function(link){return link.getAttribute('data-section')===resolvedId;});
     if(!hasLink){return;}
     activeSection=resolvedId;
@@ -1508,6 +1516,18 @@
       var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
       var progress=maxScroll>0?Math.min(1,Math.max(0,scrollTop/maxScroll)):0;
       headerProgress.style.transform='scaleX('+progress.toFixed(4)+')';
+    }
+    var certSec=document.getElementById('certifications');
+    var testSec=document.getElementById('testimonials');
+    if(certSec&&testSec&&scrollTop>=80){
+      var hdrTriggerY=window.innerHeight*0.38;
+      var cTop=certSec.getBoundingClientRect().top;
+      var tTop=testSec.getBoundingClientRect().top;
+      if(cTop<=hdrTriggerY&&tTop>hdrTriggerY){
+        setActiveNav('certifications');
+      }else if(cTop>hdrTriggerY&&activeSection==='certifications'){
+        setActiveNav('projects');
+      }
     }
   };
   var scheduleHeaderScroll=function(){

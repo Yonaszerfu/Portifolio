@@ -55,6 +55,7 @@ export default function Header({
     { id: 'stack', to: '/#stack', label: nav.skills },
     { id: 'work', to: '/#work', label: nav.services },
     { id: 'projects', to: '/#projects', label: nav.projects },
+    { id: 'certifications', to: '/#certifications', label: nav.certifications },
     { id: 'testimonials', to: '/#testimonials', label: nav.testimonials },
     { id: 'contact', to: '/#contact', label: nav.contact },
   ]
@@ -159,6 +160,20 @@ export default function Header({
         const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0
         bar.style.transform = `scaleX(${progress.toFixed(4)})`
       }
+      if (location.pathname === '/') {
+        const triggerY = window.innerHeight * 0.38
+        const certEl = document.getElementById('certifications')
+        const testEl = document.getElementById('testimonials')
+        if (certEl && testEl && scrollTop >= 80) {
+          const certTop = certEl.getBoundingClientRect().top
+          const testTop = testEl.getBoundingClientRect().top
+          if (certTop <= triggerY && testTop > triggerY) {
+            onActiveSectionChange('certifications')
+          } else if (certTop > triggerY && activeSection === 'certifications') {
+            onActiveSectionChange('projects')
+          }
+        }
+      }
     }
     const schedule = () => {
       if (!rafId) rafId = window.requestAnimationFrame(update)
@@ -171,7 +186,7 @@ export default function Header({
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
     }
-  }, [location.pathname])
+  }, [location.pathname, activeSection, onActiveSectionChange])
 
   // Lock body scroll (without layout shift) and manage focus, Escape, and outside click
   useEffect(() => {

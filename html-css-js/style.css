@@ -251,6 +251,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:76px;ga
 .nav-menu a:nth-child(6){--menu-i:5}
 .nav-menu a:nth-child(7){--menu-i:6}
 .nav-menu a:nth-child(8){--menu-i:7}
+.nav-menu a:nth-child(9){--menu-i:8}
 :where(#site-header.menu-open) .nav-menu a{opacity:1;transform:translateY(0);transition:color .2s ease,background-color .2s ease,border-color .2s ease,opacity var(--menu-link-duration) var(--menu-ease) calc(var(--menu-link-start-delay) + var(--menu-i,0) * var(--menu-link-stagger)),transform var(--menu-link-duration) var(--menu-ease) calc(var(--menu-link-start-delay) + var(--menu-i,0) * var(--menu-link-stagger))}
 :where(#site-header.menu-open.menu-links-ready) .nav-menu a{transition:color .2s ease,background-color .2s ease,transform .2s ease,border-color .2s ease}
 html[lang="am"] .nav-menu a{letter-spacing:0}
