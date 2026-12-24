@@ -6,6 +6,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import NotFound from './components/NotFound'
 import ScrollNav from './components/ScrollNav'
+import BackToTop from './components/BackToTop'
 import Dots from './components/Dots'
 import IntroLoader from './components/IntroLoader'
 import HomePage from './pages/HomePage'
@@ -288,6 +289,7 @@ export default function App() {
       </div>
 
       <Footer footer={t.footer} />
+      <BackToTop label={t.footer.backTopAria} />
       {location.pathname === '/' && (
         <ScrollNav
           scrollNav={t.scrollNav}

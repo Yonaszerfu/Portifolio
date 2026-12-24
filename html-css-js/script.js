@@ -1341,6 +1341,31 @@
     updateHeaderScroll();
   }
 
+  var backToTopBtn=document.getElementById('back-to-top');
+  if(backToTopBtn){
+    var backToTopRaf=0;
+    var updateBackToTop=function(){
+      backToTopRaf=0;
+      var scrollTop=window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
+      var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+      var isAtEnd=maxScroll>40&&scrollTop>=maxScroll-40;
+      backToTopBtn.classList.toggle('is-visible',isAtEnd);
+      backToTopBtn.setAttribute('aria-hidden',isAtEnd?'false':'true');
+      backToTopBtn.tabIndex=isAtEnd?0:-1;
+    };
+    var scheduleBackToTop=function(){
+      if(!backToTopRaf){
+        backToTopRaf=window.requestAnimationFrame(updateBackToTop);
+      }
+    };
+    backToTopBtn.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:motionQuery.matches?'auto':'smooth'});
+    });
+    window.addEventListener('scroll',scheduleBackToTop,{passive:true});
+    window.addEventListener('resize',scheduleBackToTop,{passive:true});
+    updateBackToTop();
+  }
+
   var heroNameEl=document.getElementById('hero-name');
   var heroIntroTimer=0;
   var heroIntroStarted=false;
