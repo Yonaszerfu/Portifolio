@@ -270,6 +270,16 @@ const translations: TranslationsMap = {
       ],
       note: '',
     },
+    certifications: {
+      heading: 'Certifications',
+      items: [
+        { provider: '[Provider 1]', course: '[Course / Certificate 1]' },
+        { provider: '[Provider 2]', course: '[Course / Certificate 2]' },
+        { provider: '[Provider 3]', course: '[Course / Certificate 3]' },
+        { provider: '[Provider 4]', course: '[Course / Certificate 4]' },
+        { provider: '5 Million Coders', course: 'Programming' },
+      ],
+    },
     testimonials: {
       heading: 'Testimonials',
       items: [
@@ -608,6 +618,16 @@ const translations: TranslationsMap = {
         },
       ],
       note: '',
+    },
+    certifications: {
+      heading: 'የምስክር ወረቀቶች',
+      items: [
+        { provider: '[Provider 1]', course: '[ኮርስ / የምስክር ወረቀት 1]' },
+        { provider: '[Provider 2]', course: '[ኮርስ / የምስክር ወረቀት 2]' },
+        { provider: '[Provider 3]', course: '[ኮርስ / የምስክር ወረቀት 3]' },
+        { provider: '[Provider 4]', course: '[ኮርስ / የምስክር ወረቀት 4]' },
+        { provider: '5 Million Coders', course: 'ፕሮግራሚንግ' },
+      ],
     },
     testimonials: {
       heading: 'ምስክርነቶች',

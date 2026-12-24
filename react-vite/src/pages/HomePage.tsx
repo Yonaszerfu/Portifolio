@@ -6,6 +6,7 @@ import ProcessSection from '../components/ProcessSection'
 import Skills from '../components/Skills'
 import ServicesGrid from '../components/ServicesGrid'
 import Projects from '../components/Projects'
+import Certifications from '../components/Certifications'
 import Testimonials from '../components/Testimonials'
 import Contact from '../components/Contact'
 import type { Language, TranslationContent } from '../types/portfolio'
@@ -28,6 +29,7 @@ export default function HomePage({ t, lang, heroAnimated = false, introDone = tr
       <ServicesGrid work={t.work} lang={lang} />
       <ProcessSection process={t.process} lang={lang} />
       <Projects projects={t.projects} />
+      <Certifications certifications={t.certifications} lang={lang} />
       <Testimonials testimonials={t.testimonials} lang={lang} />
       <Contact contact={t.contact} lang={lang} />
     </main>

@@ -118,6 +118,15 @@
     }
   ];
 
+  // Certifications data — replace placeholder entries 1-4 with your real certificates
+  var CERTIFICATIONS_DATA=[
+    {provider:'[Provider 1]',course:'[Course / Certificate 1]'},
+    {provider:'[Provider 2]',course:'[Course / Certificate 2]'},
+    {provider:'[Provider 3]',course:'[Course / Certificate 3]'},
+    {provider:'[Provider 4]',course:'[Course / Certificate 4]'},
+    {provider:'5 Million Coders',course:'Programming'}
+  ];
+
   // Stack & Process cards — add, remove, or edit card titles and descriptions here
   var PROCESS_CARDS=[
     {
@@ -993,6 +1002,61 @@
     }
   }
 
+  var certSection=document.getElementById('certifications');
+  var certNodes=[];
+  if(certSection){
+    var certTrack=document.getElementById('cert-track');
+    var initCertDict=(dictMap[currentLang]&&dictMap[currentLang].certifications)||{};
+    var initCertItems=initCertDict.items||[];
+    if(certTrack&&CERTIFICATIONS_DATA.length){
+      certTrack.textContent='';
+      for(var copyIdx=0;copyIdx<2;copyIdx++){
+        var ul=document.createElement('ul');
+        ul.className='cert-group';
+        if(copyIdx===1){ul.setAttribute('aria-hidden','true');}
+        CERTIFICATIONS_DATA.forEach(function(item,idx){
+          var tr=currentLang==='am'?initCertItems[idx]:null;
+          var courseText=(tr&&tr.course)||item.course;
+
+          var li=document.createElement('li');
+          li.className='cert-card';
+          li.tabIndex=copyIdx===0?0:-1;
+
+          var iconWrap=document.createElement('span');
+          iconWrap.className='cert-icon-wrap';
+          iconWrap.setAttribute('aria-hidden','true');
+
+          var iconImg=document.createElement('img');
+          iconImg.className='cert-icon';
+          iconImg.src='images/icons/certifications.png';
+          iconImg.alt='';
+          iconImg.width=28;
+          iconImg.height=28;
+          iconWrap.appendChild(iconImg);
+
+          var meta=document.createElement('div');
+          meta.className='cert-meta';
+
+          var provEl=document.createElement('span');
+          provEl.className='cert-provider';
+          provEl.textContent=item.provider;
+
+          var courseEl=document.createElement('h3');
+          courseEl.className='cert-course';
+          courseEl.textContent=courseText;
+
+          meta.appendChild(provEl);
+          meta.appendChild(courseEl);
+          li.appendChild(iconWrap);
+          li.appendChild(meta);
+          ul.appendChild(li);
+          certNodes.push({courseEl:courseEl,idx:idx,base:item});
+        });
+        certTrack.appendChild(ul);
+      }
+    }
+  }
+
   var testimonialsSection=document.getElementById('testimonials');
   var testimonialNodes=[];
   if(testimonialsSection){
@@ -1690,6 +1754,13 @@
         node.labelEl.textContent=(am&&node.base.labelAm)||node.base.label;
         node.titleEl.textContent=(am&&node.base.titleAm)||node.base.title;
         node.descEl.textContent=(am&&node.base.descriptionAm)||node.base.description;
+      });
+    }
+    if(certNodes.length){
+      var cItems=(d.certifications&&d.certifications.items)||[];
+      certNodes.forEach(function(node){
+        var tr=lang==='am'?cItems[node.idx]:null;
+        node.courseEl.textContent=(tr&&tr.course)||node.base.course;
       });
     }
     if(testimonialNodes.length){

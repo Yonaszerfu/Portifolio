@@ -608,6 +608,28 @@ html[lang="am"] .project-modal-badge{letter-spacing:0}
 .detail-tech .tags{justify-content:flex-start}
 .detail-actions{display:flex;flex-wrap:wrap;gap:12px}
 
+.cert-marquee{overflow:hidden;position:relative;padding:8px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.cert-track{display:flex;width:max-content;animation:certMarquee 26s linear infinite;will-change:transform}
+.cert-marquee:hover .cert-track,.cert-marquee:focus-within .cert-track{animation-play-state:paused}
+.cert-group{list-style:none;margin:0;padding:0 18px 0 0;display:flex;gap:18px;flex:none;align-items:stretch}
+.cert-card{flex:none;min-width:236px;max-width:280px;padding:18px 20px;border:1px solid var(--surface-border);border-radius:18px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 32px -20px rgba(0,0,0,.45);display:flex;align-items:center;gap:14px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.cert-card:focus-visible{border-radius:18px}
+.cert-card:focus-visible,.cert-card:active{transform:translateY(-3px);border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 55%,transparent),0 12px 28px -16px color-mix(in srgb,var(--accent) 32%,transparent)}
+.cert-card:focus-visible .cert-course,.cert-card:active .cert-course{color:var(--accent)}
+@media (hover: hover){
+  .cert-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 55%,transparent),0 12px 28px -16px color-mix(in srgb,var(--accent) 32%,transparent)}
+  .cert-card:hover .cert-course{color:var(--accent)}
+}
+.cert-icon-wrap{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--surface-border);background:color-mix(in srgb,var(--accent) 10%,transparent);display:inline-flex;align-items:center;justify-content:center}
+.cert-icon{width:28px;height:28px;object-fit:contain;display:block}
+.cert-meta{min-width:0;display:flex;flex-direction:column;gap:3px}
+.cert-provider{font-family:var(--body);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);line-height:1.25;overflow-wrap:break-word}
+.cert-course{margin:0;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.3;color:var(--ink);overflow-wrap:break-word;transition:color .25s ease}
+@keyframes certMarquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
 .testimonials-head{margin-bottom:32px}
 .testimonials-head h2{margin:0}
 .testimonials-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
@@ -817,7 +839,13 @@ html[data-intro="active"] .back-to-top,html.is-menu-open .back-to-top{opacity:0;
   .intro-loader,.intro-inner{transition:opacity .25s ease-out}
   html[data-intro="leaving"] .intro-inner{transform:none;filter:none}
   html[data-intro="active"] #site-header,html[data-hero-intro="pending"] #site-header,html[data-hero-intro="play"] #site-header,html[data-intro="active"] .hero-eyebrow,html[data-hero-intro="pending"] .hero-eyebrow,html[data-hero-intro="play"] .hero-eyebrow,html[data-intro="active"] #hero-name,html[data-hero-intro="pending"] #hero-name,html[data-hero-intro="play"] #hero-name,html[data-intro="active"] .hero-photo-wrap,html[data-hero-intro="pending"] .hero-photo-wrap,html[data-hero-intro="play"] .hero-photo-wrap,html[data-intro="active"] .role,html[data-hero-intro="pending"] .role,html[data-hero-intro="play"] .role,html[data-intro="active"] .lede,html[data-hero-intro="pending"] .lede,html[data-hero-intro="play"] .lede,html[data-intro="active"] .hero-main .social-btn,html[data-hero-intro="pending"] .hero-main .social-btn,html[data-hero-intro="play"] .hero-main .social-btn,html[data-intro="active"] .hero-main .btns,html[data-hero-intro="pending"] .hero-main .btns,html[data-hero-intro="play"] .hero-main .btns,html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .char{opacity:1;transform:none;animation:none}
-  .caret,.hero-aura,.status-dot,.page-transition,.scroll-nav-top-ring,.project-modal-backdrop,.project-modal-sheet,.back-to-top,.back-to-top.is-visible,.hero-photo-float,.hero-photo-glow{animation:none}
+  .caret,.hero-aura,.status-dot,.page-transition,.scroll-nav-top-ring,.project-modal-backdrop,.project-modal-sheet,.back-to-top,.back-to-top.is-visible,.hero-photo-float,.hero-photo-glow,.cert-track{animation:none}
+  .cert-track{width:auto;will-change:auto}
+  .cert-group[aria-hidden="true"]{display:none}
+  .cert-group{flex-wrap:wrap;padding-right:0}
+  .cert-marquee{-webkit-mask-image:none;mask-image:none}
+  .cert-card{transition:border-color .2s ease,color .2s ease,background-color .2s ease,box-shadow .2s ease}
+  .cert-card:hover,.cert-card:focus-visible,.cert-card:active{transform:none}
   .hero-photo-float{transform:none;will-change:auto}
   .hero-photo-glow{opacity:.88;transform:none;will-change:auto}
   .back-to-top,.back-to-top.is-visible{transition:none;transform:none}

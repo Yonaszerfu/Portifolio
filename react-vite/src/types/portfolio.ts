@@ -157,6 +157,16 @@ export interface ProjectsContent {
   note: string
 }
 
+export interface CertificationItem {
+  provider: string
+  course: string
+}
+
+export interface CertificationsContent {
+  heading: string
+  items: CertificationItem[]
+}
+
 export interface TestimonialItem {
   quote: string
   name: string
@@ -225,6 +235,7 @@ export interface TranslationContent {
   skills: SkillsContent
   process: ProcessContent
   projects: ProjectsContent
+  certifications: CertificationsContent
   testimonials: TestimonialsContent
   contact: ContactContent
   footer: FooterContent
