@@ -739,23 +739,25 @@ html[data-intro="active"] .scroll-nav{opacity:0;visibility:hidden;pointer-events
 .scroll-nav-initials{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--accent);letter-spacing:-.02em}
 .scroll-nav-status{position:absolute;top:0;right:0;width:13px;height:13px;border-radius:999px;background:var(--online);border:2px solid var(--bg);box-shadow:0 0 8px var(--online-glow);pointer-events:none}
 
-.back-to-top{display:none;position:absolute;top:20px;right:max(12px,env(safe-area-inset-right,0px));z-index:9;width:48px;height:48px;padding:0;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 26px -10px rgba(0,0,0,.55),0 0 18px var(--glow);align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.3);animation:none;transition:opacity .18s ease,filter .2s ease,visibility 0s linear .18s}
-.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1);transition:opacity .12s ease,filter .2s ease,visibility 0s linear 0s;animation:backToTopBounce 1s cubic-bezier(.22,1,.36,1) forwards}
+.back-to-top{display:none;position:absolute;top:20px;right:max(12px,env(safe-area-inset-right,0px));z-index:9;width:48px;height:48px;padding:0;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 26px -10px rgba(0,0,0,.55),0 0 18px var(--glow);align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(0);animation:none;transition:opacity .18s ease,filter .2s ease,visibility 0s linear .18s}
+.back-to-top::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:2px solid var(--accent);opacity:0;transform:scale(1);pointer-events:none}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .18s ease,filter .2s ease,visibility 0s linear 0s;animation:backToTopFloat 1.4s ease-in-out infinite}
+.back-to-top.is-visible::after{animation:backToTopRing 1.4s ease-in-out infinite}
 .back-to-top:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:999px}
 .back-to-top:focus-visible,.back-to-top:active{filter:brightness(1.08)}
 @media (hover: hover){
   .back-to-top:hover{filter:brightness(1.08)}
 }
-@keyframes backToTopBounce{
-  0%{opacity:0;transform:scale(.3)}
-  32%{opacity:1;transform:scale(1.1)}
-  40%{opacity:1;transform:scale(1)}
-  56%{transform:translateY(-10px) scale(1)}
-  70%{transform:translateY(0) scale(1)}
-  85%{transform:translateY(-5px) scale(1)}
-  100%{opacity:1;transform:translateY(0) scale(1)}
+@keyframes backToTopFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes backToTopRing{
+  0%{opacity:.65;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.48)}
 }
 html[data-intro="active"] .back-to-top,html.is-menu-open .back-to-top{opacity:0;visibility:hidden;pointer-events:none;animation:none}
+html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::after{animation:none;opacity:0}
 
 .not-found{min-height:calc(100vh - 160px);display:flex;align-items:center;padding:72px 0;position:relative;overflow:hidden;isolation:isolate}
 .nf-card{position:relative;max-width:640px;padding:38px 36px;border:1px solid var(--surface-border);border-radius:20px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 18px 42px -24px rgba(0,0,0,.5)}
@@ -870,7 +872,7 @@ html[data-intro="active"] .back-to-top,html.is-menu-open .back-to-top{opacity:0;
   .intro-loader,.intro-inner{transition:opacity .25s ease-out}
   html[data-intro="leaving"] .intro-inner{transform:none;filter:none}
   html[data-intro="active"] #site-header,html[data-hero-intro="pending"] #site-header,html[data-hero-intro="play"] #site-header,html[data-intro="active"] .hero-eyebrow,html[data-hero-intro="pending"] .hero-eyebrow,html[data-hero-intro="play"] .hero-eyebrow,html[data-intro="active"] #hero-name,html[data-hero-intro="pending"] #hero-name,html[data-hero-intro="play"] #hero-name,html[data-intro="active"] .hero-photo-wrap,html[data-hero-intro="pending"] .hero-photo-wrap,html[data-hero-intro="play"] .hero-photo-wrap,html[data-intro="active"] .role,html[data-hero-intro="pending"] .role,html[data-hero-intro="play"] .role,html[data-intro="active"] .lede,html[data-hero-intro="pending"] .lede,html[data-hero-intro="play"] .lede,html[data-intro="active"] .hero-main .social-btn,html[data-hero-intro="pending"] .hero-main .social-btn,html[data-hero-intro="play"] .hero-main .social-btn,html[data-intro="active"] .hero-main .btns,html[data-hero-intro="pending"] .hero-main .btns,html[data-hero-intro="play"] .hero-main .btns,html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .char{opacity:1;transform:none;animation:none}
-  .caret,.hero-aura,.status-dot,.page-transition,.scroll-nav-top-ring,.project-modal-backdrop,.project-modal-sheet,.back-to-top,.back-to-top.is-visible,.hero-photo-float,.hero-photo-glow,.cert-track{animation:none}
+  .caret,.hero-aura,.status-dot,.page-transition,.scroll-nav-top-ring,.project-modal-backdrop,.project-modal-sheet,.back-to-top,.back-to-top.is-visible,.back-to-top::after,.back-to-top.is-visible::after,.hero-photo-float,.hero-photo-glow,.cert-track{animation:none}
   .cert-track{width:auto;will-change:auto}
   .cert-group[aria-hidden="true"]{display:none}
   .cert-group{flex-wrap:wrap;padding-right:0}
@@ -880,6 +882,7 @@ html[data-intro="active"] .back-to-top,html.is-menu-open .back-to-top{opacity:0;
   .hero-photo-float{transform:none;will-change:auto}
   .hero-photo-glow{opacity:.88;transform:none;will-change:auto}
   .back-to-top,.back-to-top.is-visible{transition:none;transform:none}
+  .back-to-top::after,.back-to-top.is-visible::after{opacity:0;transform:none}
   .status-word-wrap,.status-word{transition:none}
   .status-word.is-exiting,.status-word.is-entering{opacity:1;transform:none}
   .status-word{will-change:auto}
