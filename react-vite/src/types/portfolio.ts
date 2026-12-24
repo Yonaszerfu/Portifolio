@@ -175,6 +175,11 @@ export interface TestimonialItem {
 
 export interface TestimonialsContent {
   heading: string
+  prevAria: string
+  nextAria: string
+  carouselAria: string
+  tablistAria: string
+  dotLabel: string
   items: TestimonialItem[]
 }
 

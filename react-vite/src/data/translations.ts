@@ -282,6 +282,11 @@ const translations: TranslationsMap = {
     },
     testimonials: {
       heading: 'Testimonials',
+      prevAria: 'Previous testimonial',
+      nextAria: 'Next testimonial',
+      carouselAria: 'Testimonials',
+      tablistAria: 'Choose a testimonial',
+      dotLabel: 'Testimonial',
       items: [
         {
           quote:
@@ -634,6 +639,11 @@ const translations: TranslationsMap = {
     },
     testimonials: {
       heading: 'ምስክርነቶች',
+      prevAria: 'ቀዳሚ ምስክርነት',
+      nextAria: 'ቀጣይ ምስክርነት',
+      carouselAria: 'ምስክርነቶች',
+      tablistAria: 'ምስክርነት ይምረጡ',
+      dotLabel: 'ምስክርነት',
       items: [
         {
           quote:

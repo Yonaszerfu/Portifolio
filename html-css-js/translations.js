@@ -162,6 +162,11 @@ window.PORTFOLIO_TRANSLATIONS = {
     },
     testimonials: {
       heading: 'Testimonials',
+      prevAria: 'Previous testimonial',
+      nextAria: 'Next testimonial',
+      carouselAria: 'Testimonials',
+      tablistAria: 'Choose a testimonial',
+      dotLabel: 'Testimonial',
       items: [
         {
           quote: 'During his time with us, Yonas solved many PC and printer problems, from slow computers and software errors to printers that would not connect. He worked carefully in a busy office, treated everyone with respect and taught our staff simple steps to avoid the same problems.',
@@ -393,6 +398,11 @@ window.PORTFOLIO_TRANSLATIONS = {
     },
     testimonials: {
       heading: 'ምስክርነቶች',
+      prevAria: 'ቀዳሚ ምስክርነት',
+      nextAria: 'ቀጣይ ምስክርነት',
+      carouselAria: 'ምስክርነቶች',
+      tablistAria: 'ምስክርነት ይምረጡ',
+      dotLabel: 'ምስክርነት',
       items: [
         {
           quote: 'ከእኛ ጋር በነበረበት ጊዜ ዮናስ ከዘገዩ ኮምፒውተሮችና የሶፍትዌር ስህተቶች አንስቶ የማይገናኙ ፕሪንተሮችን ጨምሮ ብዙ የPC እና የፕሪንተር ችግሮችን ፈትቷል። በተጨናነቀ ቢሮ ውስጥ በጥንቃቄ ይሠራ ነበር፤ ሁሉንም ሰው በአክብሮት ያስተናግድ ነበር፤ እንዲሁም ሠራተኞቻችን ተመሳሳይ ችግሮች እንዳያጋጥሟቸው ቀላል የጥንቃቄ እርምጃዎችን አስተምሯቸዋል።',
