@@ -118,12 +118,12 @@
     }
   ];
 
-  // Certifications data — replace placeholder entries 1-4 with your real certificates
+  // Certifications data — add, remove, or edit certificates here
   var CERTIFICATIONS_DATA=[
-    {provider:'[Provider 1]',course:'[Course / Certificate 1]'},
-    {provider:'[Provider 2]',course:'[Course / Certificate 2]'},
-    {provider:'[Provider 3]',course:'[Course / Certificate 3]'},
-    {provider:'[Provider 4]',course:'[Course / Certificate 4]'},
+    {provider:'Safaricom Talent Cloud',course:'Full Stack Web Development'},
+    {provider:'Cisco',course:'Networking Technician'},
+    {provider:'Venture Meda & iceaddis',course:'E-commerce'},
+    {provider:'Cursa',course:'UI/UX Design'},
     {provider:'5 Million Coders',course:'Programming'}
   ];
 
