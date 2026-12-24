@@ -102,19 +102,19 @@
   // Testimonials data — edit, reorder, or add testimonials here (each item has quote, name, and role)
   var TESTIMONIALS_DATA=[
     {
-      quote:'[Placeholder quote 1 — replace with a real client or colleague testimonial.]',
-      name:'[Client / Colleague Name 1]',
-      role:'[Role / Organization 1]'
+      quote:'During his time with us, Yonas solved many PC and printer problems, from slow computers and software errors to printers that would not connect. He worked carefully in a busy office, treated everyone with respect and taught our staff simple steps to avoid the same problems.',
+      name:'Yusuf Ahmed',
+      role:'Director of Customs Commission'
     },
     {
-      quote:'[Placeholder quote 2 — replace with a real client or colleague testimonial.]',
-      name:'[Client / Colleague Name 2]',
-      role:'[Role / Organization 2]'
+      quote:'Yonas designed our posters and handled the photos and posts for our event. Everything was ready before the deadline, and many people told us it looked professional.',
+      name:'Teshome Getachew',
+      role:'Singer'
     },
     {
-      quote:'[Placeholder quote 3 — replace with a real client or colleague testimonial.]',
-      name:'[Client / Colleague Name 3]',
-      role:'[Role / Organization 3]'
+      quote:'Yonas learns fast and finishes what he starts. His final project showed strong skills in both the back end and the design, and he took feedback well.',
+      name:'Mr. Kumkumo',
+      role:'Lecturer of Dire Dawa University'
     }
   ];
 
