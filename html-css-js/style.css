@@ -304,7 +304,16 @@ html[lang="am"] .nav-menu a{letter-spacing:0}
 .hero-inner{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .hero-main{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;max-width:760px;margin-inline:auto;text-align:center}
 .hero-photo-wrap{position:relative;display:grid;place-items:center;margin:24px auto 0;isolation:isolate}
-.hero-photo-glow{position:absolute;inset:-24px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 44%,transparent) 0%,color-mix(in srgb,var(--glow) 62%,transparent) 46%,transparent 72%);filter:blur(26px);opacity:.88}
+.hero-photo-float{position:relative;display:grid;place-items:center;animation:heroPhotoFloat 4s ease-in-out infinite;will-change:transform}
+.hero-photo-glow{position:absolute;inset:-24px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 44%,transparent) 0%,color-mix(in srgb,var(--glow) 62%,transparent) 46%,transparent 72%);filter:blur(26px);opacity:.88;animation:heroPhotoGlow 3s ease-in-out infinite;will-change:transform,opacity}
+@keyframes heroPhotoFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-16px)}
+}
+@keyframes heroPhotoGlow{
+  0%,100%{opacity:.48;transform:scale(.92)}
+  50%{opacity:1;transform:scale(1.16)}
+}
 .hero-photo{position:relative;z-index:1;width:240px;height:240px;max-width:100%;border-radius:50%;object-fit:cover;object-position:center top;display:block;margin:0;border:4px solid var(--accent);box-shadow:0 0 0 12px color-mix(in srgb,var(--glow) 35%,transparent),0 24px 48px -18px color-mix(in srgb,var(--glow) 70%,transparent);transition:transform .25s ease,box-shadow .25s ease}
 @media (hover: hover){
   .hero-photo:hover{transform:scale(1.03);box-shadow:0 0 0 14px color-mix(in srgb,var(--accent) 28%,var(--glow)),0 28px 54px -16px color-mix(in srgb,var(--accent) 42%,var(--glow))}
@@ -790,7 +799,9 @@ html[data-intro="active"] .back-to-top,html.is-menu-open .back-to-top{opacity:0;
   .intro-loader,.intro-inner{transition:opacity .25s ease-out}
   html[data-intro="leaving"] .intro-inner{transform:none;filter:none}
   html[data-intro="active"] #site-header,html[data-hero-intro="pending"] #site-header,html[data-hero-intro="play"] #site-header,html[data-intro="active"] .hero-eyebrow,html[data-hero-intro="pending"] .hero-eyebrow,html[data-hero-intro="play"] .hero-eyebrow,html[data-intro="active"] #hero-name,html[data-hero-intro="pending"] #hero-name,html[data-hero-intro="play"] #hero-name,html[data-intro="active"] .hero-photo-wrap,html[data-hero-intro="pending"] .hero-photo-wrap,html[data-hero-intro="play"] .hero-photo-wrap,html[data-intro="active"] .role,html[data-hero-intro="pending"] .role,html[data-hero-intro="play"] .role,html[data-intro="active"] .lede,html[data-hero-intro="pending"] .lede,html[data-hero-intro="play"] .lede,html[data-intro="active"] .hero-main .social-btn,html[data-hero-intro="pending"] .hero-main .social-btn,html[data-hero-intro="play"] .hero-main .social-btn,html[data-intro="active"] .hero-main .btns,html[data-hero-intro="pending"] .hero-main .btns,html[data-hero-intro="play"] .hero-main .btns,html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .char{opacity:1;transform:none;animation:none}
-  html::after,.hero-aura,.status-dot,.scroll-nav-top-ring,.back-to-top,.back-to-top.is-visible{animation:none}
+  html::after,.hero-aura,.status-dot,.scroll-nav-top-ring,.back-to-top,.back-to-top.is-visible,.hero-photo-float,.hero-photo-glow{animation:none}
+  .hero-photo-float{transform:none;will-change:auto}
+  .hero-photo-glow{opacity:.88;transform:none;will-change:auto}
   .back-to-top,.back-to-top.is-visible{transition:none;transform:none}
   .role-wipe::before{animation:none;width:100%;border-right:0}
   .hero-aura,.status-word{will-change:auto}

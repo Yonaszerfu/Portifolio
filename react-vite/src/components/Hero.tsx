@@ -320,16 +320,18 @@ export default function Hero({ hero, heroAnimated = false, typingActive = true }
           </div>
           {photoVisible && (
             <div className="hero-photo-wrap" style={{ '--delay': '0.9s' } as CSSVarStyle}>
-              <div className="hero-photo-glow" aria-hidden="true" />
-              <img
-                ref={photoRef}
-                className="hero-photo"
-                src={`${import.meta.env.BASE_URL}yonas.jpg`}
-                alt="Photo of Yonas Zerfu"
-                width={240}
-                height={240}
-                onError={() => setPhotoVisible(false)}
-              />
+              <div className="hero-photo-float">
+                <div className="hero-photo-glow" aria-hidden="true" />
+                <img
+                  ref={photoRef}
+                  className="hero-photo"
+                  src={`${import.meta.env.BASE_URL}yonas.jpg`}
+                  alt="Photo of Yonas Zerfu"
+                  width={240}
+                  height={240}
+                  onError={() => setPhotoVisible(false)}
+                />
+              </div>
             </div>
           )}
           <p className="role" aria-live="off" style={{ '--delay': '1.1s' } as CSSVarStyle}>
