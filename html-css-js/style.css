@@ -581,7 +581,7 @@ html[lang="am"] .project-badge{letter-spacing:0}
 }
 html[lang="am"] .project-title,html[lang="am"] .project-cat,html[lang="am"] .project-desc,html[lang="am"] .project-mobile-bar{line-height:1.55}
 
-.cert-marquee{overflow:hidden;position:relative;padding:8px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.cert-marquee{overflow:hidden;position:relative;padding:8px 0;touch-action:pan-y;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
 .cert-track{display:flex;width:max-content;animation:certMarquee 26s linear infinite;will-change:transform}
 @media (hover: hover) and (pointer: fine){
   .cert-marquee:hover .cert-track{animation-play-state:paused}
@@ -801,6 +801,13 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .course-row{border-radius:26px;padding:10px 12px 10px 16px}
   .course-row:focus-visible{border-radius:26px}
   .quote-card,.contact-form{padding:22px}
+  .cert-marquee{padding:6px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+  .cert-track{animation-duration:22s}
+  .cert-group{gap:12px;padding:0 12px 0 0}
+  .cert-card{min-width:196px;max-width:232px;padding:14px 16px;border-radius:16px}
+  .cert-card:focus-visible{border-radius:16px}
+  .cert-provider{font-size:.7rem;letter-spacing:.07em}
+  .cert-course{font-size:.96rem;line-height:1.28}
   .nf-card{padding:26px 22px}
   section{padding:52px 0}
   .section-heading-icon{width:32px;height:32px}
@@ -820,6 +827,11 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .testimonials-head h2,.testimonials-head .section-heading{gap:10px;font-size:clamp(1.3rem,5.2vw,1.8rem);white-space:nowrap}
   .slider-controls{gap:8px}
   .slider-btn{width:36px;height:36px}
+  .cert-group{gap:10px;padding:0 10px 0 0}
+  .cert-card{min-width:176px;max-width:214px;padding:12px 14px;border-radius:14px}
+  .cert-card:focus-visible{border-radius:14px}
+  .cert-provider{font-size:.66rem}
+  .cert-course{font-size:.9rem}
 }
 @media (max-height:500px){
   .scroll-nav{--sn-count:5}
