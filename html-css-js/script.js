@@ -1020,7 +1020,6 @@
 
           var li=document.createElement('li');
           li.className='cert-card';
-          li.tabIndex=copyIdx===0?0:-1;
 
           var meta=document.createElement('div');
           meta.className='cert-meta';
@@ -1191,6 +1190,7 @@
       });
       sliderStack.addEventListener('pointerup',onSwipeFinish);
       sliderStack.addEventListener('pointercancel',onSwipeFinish);
+      sliderStack.addEventListener('lostpointercapture',onSwipeFinish);
       updateSlider();
     }
 

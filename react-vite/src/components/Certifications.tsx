@@ -40,7 +40,6 @@ export default function Certifications({ certifications, lang }: CertificationsP
                     <li
                       key={`${copyIdx}-${idx}`}
                       className="cert-card"
-                      tabIndex={copyIdx === 0 ? 0 : -1}
                     >
                       <div className="cert-meta">
                         <span className="cert-provider">{item.provider}</span>

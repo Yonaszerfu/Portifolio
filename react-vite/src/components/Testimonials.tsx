@@ -207,6 +207,7 @@ export default function Testimonials({ testimonials, lang }: TestimonialsProps) 
             onPointerMove={onPointerMove}
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
+            onLostPointerCapture={finishDrag}
           >
             {items.map((item, idx) => {
               const tr = lang === 'am' ? testimonials.items[idx] : undefined
