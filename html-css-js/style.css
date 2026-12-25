@@ -514,11 +514,11 @@ html[lang="am"] .edu-badge{letter-spacing:0}
 @media (hover: hover) and (pointer: fine){
   .stack-box:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--surface-border))}
 }
-.stack-header{margin:0;max-width:68ch}
+.stack-header{margin:0}
 .stack-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:0 0 10px}
 .stack-subheading{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.22;color:var(--ink);min-width:0;overflow-wrap:break-word}
 .stack-dot{width:9px;height:9px;border-radius:50%;background:#fab346;flex:none}
-.stack-intro{margin:0;font-family:var(--body);font-size:clamp(.98rem,1.4vw,1.04rem);line-height:1.6;color:var(--muted)}
+.stack-intro{margin:0;max-width:68ch;font-family:var(--body);font-size:clamp(.98rem,1.4vw,1.04rem);line-height:1.6;color:var(--muted)}
 .skills-grid{display:grid;grid-template-columns:1fr;gap:20px}
 @media (min-width:801px){
   .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
