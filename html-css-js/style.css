@@ -512,9 +512,10 @@ html[lang="am"] .edu-badge{letter-spacing:0}
 
 .stack-box{padding:32px;border:1px solid var(--surface-border);border-radius:24px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 36px -18px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:24px;transition:border-color .25s ease,box-shadow .25s ease}
 .stack-box:hover,.stack-box:active{border-color:color-mix(in srgb,var(--accent) 55%,var(--surface-border))}
+.stack-box:hover .stack-subheading,.stack-box:active .stack-subheading{color:var(--accent)}
 .stack-header{margin:0}
 .stack-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:0 0 10px}
-.stack-subheading{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.22;color:var(--ink);min-width:0;overflow-wrap:break-word}
+.stack-subheading{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.22;color:var(--ink);min-width:0;overflow-wrap:break-word;transition:color .22s ease}
 .stack-dot{width:9px;height:9px;border-radius:50%;background:#fab346;flex:none}
 .stack-intro{margin:0;max-width:68ch;font-family:var(--body);font-size:clamp(.98rem,1.4vw,1.04rem);line-height:1.6;color:var(--muted)}
 .skills-grid{display:grid;grid-template-columns:1fr;gap:20px}
@@ -527,16 +528,17 @@ html[lang="am"] .edu-badge{letter-spacing:0}
 .skill-card-head{display:flex;align-items:flex-start;gap:14px;min-width:0}
 .skill-card-icon{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid #4d3016;background:rgba(250,179,70,.08);color:#fab346;font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:1.1rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .skill-card-titles{min-width:0;flex:1 1 auto}
-.skill-card-title{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:1.08rem;line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:#faebd0;overflow-wrap:break-word}
+.skill-card-title{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:1.08rem;line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:#faebd0;overflow-wrap:break-word;transition:color .22s ease}
 html[lang="am"] .skill-card-title{letter-spacing:0}
 .skill-card-label{margin:0;font-family:var(--body);font-size:.9rem;line-height:1.4;color:#dab487;overflow-wrap:break-word}
 .skill-tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
-.skill-tag{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 12px;border-radius:999px;border:1px solid #4d3016;background:rgba(250,179,70,.06);color:#faebd0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.84rem;font-weight:500;line-height:1.3;overflow-wrap:anywhere;transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,background-color .22s ease}
+.skill-tag{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 12px;border-radius:999px;border:1px solid #4d3016;background:rgba(250,179,70,.06);color:#faebd0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.84rem;font-weight:500;line-height:1.3;overflow-wrap:anywhere;transition:color .22s ease,transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,background-color .22s ease}
 .skill-card[data-reveal="pending"] .skill-tag{opacity:0;transform:scale(.72)}
 .skill-card[data-reveal="visible"] .skill-tag{animation:skillTagPopIn .38s cubic-bezier(.34,1.56,.64,1) calc(var(--card-delay,0s) + .42s + var(--tag-i,0) * .065s) backwards}
 .skill-tag-dot{width:6px;height:6px;border-radius:50%;background:#fab346;flex:none}
 .skill-card:hover,.skill-card:active{transform:translateY(-5px);border-color:#fab346;box-shadow:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35)}
-.skill-tag:hover,.skill-tag:active{transform:scale(1.06);border-color:#fab346;background:rgba(250,179,70,.12)}
+.skill-card:hover .skill-card-title,.skill-card:active .skill-card-title{color:#fab346}
+.skill-tag:hover,.skill-tag:active{color:#fab346;transform:scale(1.06);border-color:#fab346;background:rgba(250,179,70,.12)}
 @keyframes skillCardZoomIn{
   0%{opacity:0;transform:scale(.6)}
   100%{opacity:1;transform:scale(1)}
