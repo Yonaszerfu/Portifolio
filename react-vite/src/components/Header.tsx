@@ -86,8 +86,9 @@ export default function Header({
       }
 
       header.classList.remove('nav-collapsed')
-      const firstLink = primaryNav.querySelector('a')
-      const lastLink = primaryNav.querySelector('a:last-child')
+      const firstLink = primaryNav.querySelector('a[data-section]')
+      const navSectionLinks = primaryNav.querySelectorAll('a[data-section]')
+      const lastLink = navSectionLinks.length ? navSectionLinks[navSectionLinks.length - 1] : null
       let overflows =
         primaryNav.scrollWidth > primaryNav.clientWidth + 1 ||
         navEl.scrollWidth > navEl.clientWidth + 1
@@ -322,6 +323,7 @@ export default function Header({
                 <Link
                   key={item.id}
                   to={item.to}
+                  data-section={item.id}
                   className={isActive ? 'active' : undefined}
                   aria-current={isActive ? 'true' : undefined}
                   onTransitionEnd={
@@ -345,6 +347,16 @@ export default function Header({
                 </Link>
               )
             })}
+            <div className="menu-email-row">
+              <a
+                className="menu-email"
+                href="mailto:yonaszerfu5@gmail.com"
+                onClick={() => closeMenu(false)}
+              >
+                <span className="menu-email-dot" aria-hidden="true" />
+                <span>yonaszerfu5@gmail.com</span>
+              </a>
+            </div>
           </div>
           <div ref={actionsRef} className="nav-actions">
             <button id="lang" type="button" aria-label={nav.langAria} onClick={onToggleLang}>

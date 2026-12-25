@@ -1330,7 +1330,7 @@
   var menuFocusTimer=0;
   var prevBodyOverflow='';
   var prevBodyPaddingRight='';
-  var menuNavLinks=primaryNav?Array.prototype.slice.call(primaryNav.querySelectorAll('a')):[];
+  var menuNavLinks=primaryNav?Array.prototype.slice.call(primaryNav.querySelectorAll('a[data-section]')):[];
   var lastMenuLink=menuNavLinks.length?menuNavLinks[menuNavLinks.length-1]:null;
   var reducedMotionQuery=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
 
@@ -1436,7 +1436,7 @@
       return;
     }
     siteHeader.classList.remove('nav-collapsed');
-    var firstLink=primaryNav.querySelector('a');
+    var firstLink=primaryNav.querySelector('a[data-section]');
     var lastLink=menuNavLinks.length?menuNavLinks[menuNavLinks.length-1]:null;
     var overflows=primaryNav.scrollWidth>primaryNav.clientWidth+1||headerNavEl.scrollWidth>headerNavEl.clientWidth+1;
     if(!overflows&&firstLink&&lastLink){
