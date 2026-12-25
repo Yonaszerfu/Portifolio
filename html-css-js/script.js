@@ -658,28 +658,49 @@
 
   var stack=document.getElementById('stack');
   if(stack){
-    if(!motionQuery.matches&&'IntersectionObserver' in window){
-      stack.setAttribute('data-reveal','pending');
+    var skillCards=Array.prototype.slice.call(stack.querySelectorAll('.skill-card'));
+    if(!motionQuery.matches&&'IntersectionObserver' in window&&skillCards.length){
+      var revealedCount=0;
+      skillCards.forEach(function(card,idx){
+        card.setAttribute('data-card-idx',String(idx));
+        card.setAttribute('data-reveal','pending');
+      });
       var skillObs=new IntersectionObserver(function(entries){
-        for(var k=0;k<entries.length;k++){
-          if(entries[k].isIntersecting){
-            stack.setAttribute('data-reveal','visible');
-            skillObs.disconnect();
-            break;
+        var batch=[];
+        entries.forEach(function(entry){
+          if(entry.isIntersecting&&entry.target.getAttribute('data-reveal')!=='visible'){
+            batch.push(entry.target);
           }
-        }
-      },{threshold:0.2});
-      skillObs.observe(stack);
+        });
+        if(!batch.length){return;}
+        batch.sort(function(a,b){
+          return Number(a.getAttribute('data-card-idx'))-Number(b.getAttribute('data-card-idx'));
+        });
+        batch.forEach(function(card,order){
+          card.style.setProperty('--card-delay',(order*0.2).toFixed(1)+'s');
+          card.setAttribute('data-reveal','visible');
+          skillObs.unobserve(card);
+          revealedCount++;
+        });
+        if(revealedCount>=skillCards.length){skillObs.disconnect();}
+      },{threshold:0.15});
+      skillCards.forEach(function(card){skillObs.observe(card);});
       if(motionQuery.addEventListener){
         motionQuery.addEventListener('change',function(){
           if(motionQuery.matches){
-            stack.setAttribute('data-reveal','visible');
+            skillCards.forEach(function(card){
+              card.style.setProperty('--card-delay','0s');
+              card.setAttribute('data-reveal','visible');
+            });
             skillObs.disconnect();
           }
         });
       }
     }else{
-      stack.setAttribute('data-reveal','visible');
+      skillCards.forEach(function(card){
+        card.style.setProperty('--card-delay','0s');
+        card.setAttribute('data-reveal','visible');
+      });
     }
   }
 
@@ -1942,15 +1963,6 @@
         }
       });
     }
-    document.querySelectorAll('.skill-item').forEach(function(item){
-      var sName=item.querySelector('.skill-name');
-      var sPct=item.querySelector('.skill-pct');
-      var sTrack=item.querySelector('.skill-track');
-      if(sName&&sPct&&sTrack){
-        sTrack.setAttribute('aria-label',sName.textContent+' '+sPct.textContent);
-      }
-    });
-
     if(validateContactForm&&document.querySelector('[aria-invalid="true"]')){
       validateContactForm();
     }

@@ -98,20 +98,19 @@ export interface WorkContent {
   items: ServiceTranslationItem[]
 }
 
-export type SkillCategory = 'Frontend' | 'Backend' | 'Design' | 'ፍሮንትኤንድ' | 'ባክኤንድ' | 'ዲዛይን'
-
-export interface SkillItem {
-  name: string
-  level: number
-}
+export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Design' | 'ፍሮንትኤንድ' | 'ባክኤንድ' | 'ዳታቤዝ' | 'ዲዛይን'
 
 export interface SkillGroup {
+  icon: string
   title: SkillCategory
-  items: SkillItem[]
+  label: string
+  tags: string[]
 }
 
 export interface SkillsContent {
   heading: string
+  subheading: string
+  intro: string
   groups: SkillGroup[]
 }
 

@@ -8,36 +8,75 @@ interface SkillsProps {
 }
 
 export default function Skills({ skills }: SkillsProps) {
-  const [visible, setVisible] = useState<boolean>(() => (
+  const count = skills.groups.length
+  const getInstantReveal = () =>
     typeof window !== 'undefined' &&
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window))
-  ))
-  const sectionRef = useRef<HTMLElement | null>(null)
+
+  const [revealed, setRevealed] = useState<boolean[]>(() => {
+    const instant = getInstantReveal()
+    return Array.from({ length: count }, () => instant)
+  })
+  const [delays, setDelays] = useState<number[]>(() => Array.from({ length: count }, () => 0))
+  const cardRefs = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
-    const el = sectionRef.current
-    if (!el || visible) return
-
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motionQuery.matches || !('IntersectionObserver' in window)) {
-      setVisible(true)
+      setRevealed(Array.from({ length: count }, () => true))
+      setDelays(Array.from({ length: count }, () => 0))
       return
     }
 
+    const done = new Set<number>()
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true)
+        const newlyVisible: number[] = []
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const idxAttr = (entry.target as HTMLElement).dataset.cardIdx
+          const idx = idxAttr ? Number(idxAttr) : -1
+          if (idx >= 0 && !done.has(idx)) {
+            newlyVisible.push(idx)
+          }
+        })
+
+        if (newlyVisible.length === 0) return
+        newlyVisible.sort((a, b) => a - b)
+
+        setDelays((prev) => {
+          const next = [...prev]
+          newlyVisible.forEach((cardIdx, order) => {
+            next[cardIdx] = order * 0.2
+          })
+          return next
+        })
+        setRevealed((prev) => {
+          const next = [...prev]
+          newlyVisible.forEach((cardIdx) => {
+            next[cardIdx] = true
+            done.add(cardIdx)
+            const el = cardRefs.current[cardIdx]
+            if (el) observer.unobserve(el)
+          })
+          return next
+        })
+
+        if (done.size >= count) {
           observer.disconnect()
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     )
-    observer.observe(el)
+
+    cardRefs.current.forEach((el) => {
+      if (el) observer.observe(el)
+    })
 
     const onMotionChange = () => {
       if (motionQuery.matches) {
-        setVisible(true)
+        setRevealed(Array.from({ length: count }, () => true))
+        setDelays(Array.from({ length: count }, () => 0))
         observer.disconnect()
       }
     }
@@ -47,44 +86,64 @@ export default function Skills({ skills }: SkillsProps) {
       observer.disconnect()
       motionQuery.removeEventListener('change', onMotionChange)
     }
-  }, [visible])
+  }, [count])
 
   return (
-    <section id="stack" ref={sectionRef} data-reveal={visible ? 'visible' : 'pending'}>
+    <section id="stack" aria-labelledby="stack-heading">
       <FadeIn className="wrap">
-        <h2 className="section-heading">
+        <h2 id="stack-heading" className="section-heading">
           <SectionHeadingIcon icon="skills.png" alt="Skills icon" />
           <span>{skills.heading}</span>
         </h2>
-        <div className="skills-grid">
-          {skills.groups.map((group) => (
-            <article className="skill-card" key={group.title}>
-              <h3>{group.title}</h3>
-              <ul className="skill-list">
-                {group.items.map((skill, idx) => {
-                  const style: CSSVarStyle = { '--level': `${skill.level}%`, '--i': idx }
-                  return (
-                    <li className="skill-item" key={skill.name} style={style}>
-                      <div className="skill-head">
-                        <span className="skill-name">{skill.name}</span>
-                        <span className="skill-pct">{skill.level}%</span>
-                      </div>
-                      <div
-                        className="skill-track"
-                        role="progressbar"
-                        aria-valuenow={skill.level}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`${skill.name} ${skill.level}%`}
-                      >
-                        <span className="skill-fill" />
-                      </div>
-                    </li>
-                  )
-                })}
-              </ul>
-            </article>
-          ))}
+
+        <div className="stack-box">
+          <div className="stack-header">
+            <div className="stack-title-row">
+              <h3 className="stack-subheading">{skills.subheading}</h3>
+              <span className="stack-dot" aria-hidden="true" />
+            </div>
+            <p className="stack-intro">{skills.intro}</p>
+          </div>
+
+          <div className="skills-grid">
+            {skills.groups.map((group, idx) => {
+              const isVisible = revealed[idx] ?? false
+              const cardStyle: CSSVarStyle = { '--card-delay': `${(delays[idx] ?? 0).toFixed(1)}s` }
+              return (
+                <article
+                  key={idx}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el
+                  }}
+                  data-card-idx={idx}
+                  data-reveal={isVisible ? 'visible' : 'pending'}
+                  className="skill-card"
+                  style={cardStyle}
+                >
+                  <div className="skill-card-head">
+                    <span className="skill-card-icon" aria-hidden="true">
+                      {group.icon}
+                    </span>
+                    <div className="skill-card-titles">
+                      <h4 className="skill-card-title">{group.title}</h4>
+                      <p className="skill-card-label">{group.label}</p>
+                    </div>
+                  </div>
+                  <ul className="skill-tags">
+                    {group.tags.map((tag, tagIdx) => {
+                      const tagStyle: CSSVarStyle = { '--tag-i': tagIdx }
+                      return (
+                        <li className="skill-tag" key={tag} style={tagStyle}>
+                          <span className="skill-tag-dot" aria-hidden="true" />
+                          <span>{tag}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </article>
+              )
+            })}
+          </div>
         </div>
       </FadeIn>
     </section>
