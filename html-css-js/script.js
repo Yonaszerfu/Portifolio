@@ -702,6 +702,49 @@
         card.setAttribute('data-reveal','visible');
       });
     }
+
+    var activeTapEls=[];
+    var tapReleaseTimer=0;
+    var tapStart=null;
+    var clearSkillTap=function(immediate){
+      if(tapReleaseTimer){clearTimeout(tapReleaseTimer);tapReleaseTimer=0;}
+      var els=activeTapEls.slice();
+      activeTapEls=[];
+      if(!els.length){return;}
+      if(immediate){
+        els.forEach(function(el){el.classList.remove('is-tapped');});
+      }else{
+        tapReleaseTimer=setTimeout(function(){
+          tapReleaseTimer=0;
+          els.forEach(function(el){el.classList.remove('is-tapped');});
+        },220);
+      }
+    };
+    stack.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&!(window.matchMedia&&window.matchMedia('(hover: none)').matches)){return;}
+      var card=e.target&&e.target.closest?e.target.closest('.skill-card'):null;
+      var tag=e.target&&e.target.closest?e.target.closest('.skill-tag'):null;
+      if(!card&&!tag){return;}
+      clearSkillTap(true);
+      tapStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+      if(card){card.classList.add('is-tapped');activeTapEls.push(card);}
+      if(tag){tag.classList.add('is-tapped');activeTapEls.push(tag);}
+    });
+    stack.addEventListener('pointermove',function(e){
+      if(!tapStart||tapStart.id!==e.pointerId){return;}
+      if(Math.hypot(e.clientX-tapStart.x,e.clientY-tapStart.y)>10){
+        tapStart=null;
+        clearSkillTap(true);
+      }
+    });
+    stack.addEventListener('pointerup',function(){
+      tapStart=null;
+      clearSkillTap(false);
+    });
+    stack.addEventListener('pointercancel',function(){
+      tapStart=null;
+      clearSkillTap(true);
+    });
   }
 
   var processSection=document.getElementById('process');

@@ -511,8 +511,12 @@ html[lang="am"] .edu-badge{letter-spacing:0}
 }
 
 .stack-box{padding:32px;border:1px solid var(--surface-border);border-radius:24px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 36px -18px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:24px;transition:border-color .25s ease,box-shadow .25s ease}
-.stack-box:hover,.stack-box:active{border-color:color-mix(in srgb,var(--accent) 55%,var(--surface-border))}
-.stack-box:hover .stack-subheading,.stack-box:active .stack-subheading{color:var(--accent)}
+.stack-box:active{border-color:color-mix(in srgb,var(--accent) 55%,var(--surface-border))}
+.stack-box:active .stack-subheading{color:var(--accent)}
+@media (hover: hover){
+  .stack-box:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--surface-border))}
+  .stack-box:hover .stack-subheading{color:var(--accent)}
+}
 .stack-header{margin:0}
 .stack-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:0 0 10px}
 .stack-subheading{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.22;color:var(--ink);min-width:0;overflow-wrap:break-word;transition:color .22s ease}
@@ -536,9 +540,14 @@ html[lang="am"] .skill-card-title{letter-spacing:0}
 .skill-card[data-reveal="pending"] .skill-tag{opacity:0;transform:scale(.72)}
 .skill-card[data-reveal="visible"] .skill-tag{animation:skillTagPopIn .38s cubic-bezier(.34,1.56,.64,1) calc(var(--card-delay,0s) + .42s + var(--tag-i,0) * .065s) backwards}
 .skill-tag-dot{width:6px;height:6px;border-radius:50%;background:#fab346;flex:none}
-.skill-card:hover,.skill-card:active{transform:translateY(-5px);border-color:#fab346;box-shadow:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35)}
-.skill-card:hover .skill-card-title,.skill-card:active .skill-card-title{color:#fab346}
-.skill-tag:hover,.skill-tag:active{color:#fab346;transform:scale(1.06);border-color:#fab346;background:rgba(250,179,70,.12)}
+.skill-card:active,.skill-card.is-tapped{transform:translateY(-5px);border-color:#fab346;box-shadow:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35)}
+.skill-card:active .skill-card-title,.skill-card.is-tapped .skill-card-title{color:#fab346}
+.skill-tag:active,.skill-tag.is-tapped{color:#fab346;transform:scale(1.06);border-color:#fab346;background:rgba(250,179,70,.12)}
+@media (hover: hover){
+  .skill-card:hover{transform:translateY(-5px);border-color:#fab346;box-shadow:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35)}
+  .skill-card:hover .skill-card-title{color:#fab346}
+  .skill-tag:hover{color:#fab346;transform:scale(1.06);border-color:#fab346;background:rgba(250,179,70,.12)}
+}
 @keyframes skillCardZoomIn{
   0%{opacity:0;transform:scale(.6)}
   100%{opacity:1;transform:scale(1)}
@@ -920,7 +929,7 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   #site-header .nav-menu > a,:where(#site-header.menu-open) .nav-menu > a,:where(#site-header.menu-open.menu-links-ready) .nav-menu > a,#site-header .menu-email-row,:where(#site-header.menu-open) .menu-email-row{opacity:1;transform:none;transition:color .2s ease,background-color .2s ease;transition-delay:0s}
   .nav-menu > a::before,.nav-menu > a::after{transition:opacity .2s ease}
   .courses-icon,.section-heading-icon{transition:none}
-  .section-heading:hover .section-heading-icon,.btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu > a:hover,.nav-menu > a:focus-visible,.nav-menu > a:active,.uni-card:hover,.courses-card:hover,.courses-card:hover .courses-icon,.course-row:hover,.course-row:focus-visible,.course-row:active,.skill-card:hover,.skill-card:active,.skill-tag:hover,.skill-tag:active,.process-card:hover,.process-card:focus-visible,.process-card:active,#work .services-tile:hover,#work .services-tile:focus-visible,#work .services-tile:active,.project-card:hover .project-img,.project-card:focus-within .project-img,.project-card.is-open .project-img,.project-action-btn:hover,.project-action-btn:focus-visible,.edu-body:hover,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
+  .section-heading:hover .section-heading-icon,.btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu > a:hover,.nav-menu > a:focus-visible,.nav-menu > a:active,.uni-card:hover,.courses-card:hover,.courses-card:hover .courses-icon,.course-row:hover,.course-row:focus-visible,.course-row:active,.skill-card:hover,.skill-card:active,.skill-card.is-tapped,.skill-tag:hover,.skill-tag:active,.skill-tag.is-tapped,.process-card:hover,.process-card:focus-visible,.process-card:active,#work .services-tile:hover,#work .services-tile:focus-visible,#work .services-tile:active,.project-card:hover .project-img,.project-card:focus-within .project-img,.project-card.is-open .project-img,.project-action-btn:hover,.project-action-btn:focus-visible,.edu-body:hover,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
   .nav-menu > a:hover::after,.nav-menu > a:focus-visible::after,.nav-menu > a:active::after,.nav-menu > a.active::after,.nav-menu > a[aria-current="true"]::after,.nav-menu > a[aria-current="page"]::after{transform:translateY(-50%)}
   @media (min-width:900px){
     #site-header:not(.nav-collapsed) .nav-menu > a::after{transition:none}
