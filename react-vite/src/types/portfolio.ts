@@ -20,6 +20,7 @@ export interface NavContent {
   experience: string
   skills: string
   services: string
+  more: string
   projects: string
   certifications: string
   testimonials: string

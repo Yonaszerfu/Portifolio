@@ -1514,9 +1514,44 @@
       var logoLink=e.target.closest?e.target.closest('a.logo'):null;
       setMenuOpen(false,!logoLink);
     });
+    var navMoreEl=document.getElementById('nav-more');
+    var navMoreBtn=document.getElementById('nav-more-toggle');
+    var navMoreMenu=document.getElementById('nav-more-menu');
+    var moreOpen=false;
+    var setMoreOpen=function(open,restoreFocus){
+      if(!navMoreEl||!navMoreBtn){return;}
+      var nextOpen=Boolean(open);
+      if(nextOpen===moreOpen){return;}
+      moreOpen=nextOpen;
+      navMoreEl.classList.toggle('is-open',moreOpen);
+      navMoreBtn.setAttribute('aria-expanded',moreOpen?'true':'false');
+      if(!moreOpen&&restoreFocus){
+        try{navMoreBtn.focus({preventScroll:true});}catch(e){navMoreBtn.focus();}
+      }
+    };
+    if(navMoreBtn&&navMoreEl){
+      navMoreBtn.addEventListener('click',function(e){
+        e.stopPropagation();
+        setMoreOpen(!moreOpen,false);
+      });
+      if(navMoreMenu){
+        navMoreMenu.querySelectorAll('a[data-section]').forEach(function(link){
+          link.addEventListener('click',function(){
+            setMoreOpen(false,false);
+          });
+        });
+      }
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&moreOpen){setMoreOpen(false,true);}
+      });
+      document.addEventListener('click',function(e){
+        if(moreOpen&&!navMoreEl.contains(e.target)){setMoreOpen(false,false);}
+      });
+    }
     var desktopNavQuery=window.matchMedia('(min-width: 900px)');
     var onDesktopNavChange=function(e){
       if(e.matches&&menuOpen){setMenuOpen(false,false);}
+      if(!e.matches&&moreOpen){setMoreOpen(false,false);}
     };
     if(desktopNavQuery.addEventListener){
       desktopNavQuery.addEventListener('change',onDesktopNavChange);
@@ -1525,12 +1560,14 @@
     }
     window.addEventListener('resize',function(){
       if(menuOpen&&window.innerWidth>=900&&!siteHeader.classList.contains('nav-collapsed')){setMenuOpen(false,false);}
+      if(moreOpen&&window.innerWidth<900){setMoreOpen(false,false);}
     },{passive:true});
   }
 
   var headerNavEl=siteHeader?siteHeader.querySelector('nav'):null;
   var headerLogoEl=siteHeader?siteHeader.querySelector('.logo'):null;
   var headerActionsEl=siteHeader?siteHeader.querySelector('.nav-actions'):null;
+  var navMoreWrap=document.getElementById('nav-more');
   var syncNavLayout=function(){
     if(!siteHeader||!primaryNav||!headerNavEl||!headerLogoEl||!headerActionsEl){return;}
     if(window.innerWidth<900){
@@ -1539,18 +1576,19 @@
     }
     siteHeader.classList.remove('nav-collapsed');
     var firstLink=primaryNav.querySelector('a[data-section]');
-    var lastLink=menuNavLinks.length?menuNavLinks[menuNavLinks.length-1]:null;
+    var lastEl=navMoreWrap||(menuNavLinks.length?menuNavLinks[menuNavLinks.length-1]:null);
     var overflows=primaryNav.scrollWidth>primaryNav.clientWidth+1||headerNavEl.scrollWidth>headerNavEl.clientWidth+1;
-    if(!overflows&&firstLink&&lastLink){
+    if(!overflows&&firstLink&&lastEl){
       var logoRect=headerLogoEl.getBoundingClientRect();
       var actionsRect=headerActionsEl.getBoundingClientRect();
       var firstRect=firstLink.getBoundingClientRect();
-      var lastRect=lastLink.getBoundingClientRect();
+      var lastRect=lastEl.getBoundingClientRect();
       if(firstRect.left<logoRect.right+8||lastRect.right>actionsRect.left-8||firstRect.height>44){
         overflows=true;
       }
     }
     siteHeader.classList.toggle('nav-collapsed',overflows);
+    if(overflows&&typeof setMoreOpen==='function'){setMoreOpen(false,false);}
     if(!overflows&&menuOpen){setMenuOpen(false,false);}
   };
   var navLayoutRaf=0;
@@ -1594,6 +1632,10 @@
       if(isMatch){link.setAttribute('aria-current','true');}
       else{link.removeAttribute('aria-current');}
     });
+    if(navMoreBtn){
+      var inMore=resolvedId==='projects'||resolvedId==='certifications'||resolvedId==='testimonials'||resolvedId==='contact';
+      navMoreBtn.classList.toggle('active',inMore);
+    }
   }
   window.__portfolioSyncNav=setActiveNav;
   if(navLinks.length){

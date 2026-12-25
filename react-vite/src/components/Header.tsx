@@ -37,6 +37,8 @@ export default function Header({
   const menuRef = useRef<HTMLDivElement | null>(null)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
   const overlayRef = useRef<HTMLDivElement | null>(null)
+  const moreRef = useRef<HTMLDivElement | null>(null)
+  const moreToggleRef = useRef<HTMLButtonElement | null>(null)
   const restoreFocusRef = useRef<boolean>(false)
   const menuOpenRef = useRef<boolean>(menuOpen)
   menuOpenRef.current = menuOpen
@@ -46,25 +48,57 @@ export default function Header({
   })
   const [linksReady, setLinksReady] = useState<boolean>(false)
   const [navCollapsed, setNavCollapsed] = useState<boolean>(false)
+  const [moreOpen, setMoreOpen] = useState<boolean>(false)
   const location = useLocation()
 
-  const navLinks: NavLinkItem[] = [
+  const primaryNavLinks: NavLinkItem[] = [
     { id: 'top', to: '/#top', label: nav.home },
     { id: 'about', to: '/#about', label: nav.about },
     { id: 'education', to: '/#education', label: nav.education },
     { id: 'stack', to: '/#stack', label: nav.skills },
     { id: 'work', to: '/#work', label: nav.services },
+  ]
+  const moreNavLinks: NavLinkItem[] = [
     { id: 'projects', to: '/#projects', label: nav.projects },
     { id: 'certifications', to: '/#certifications', label: nav.certifications },
     { id: 'testimonials', to: '/#testimonials', label: nav.testimonials },
     { id: 'contact', to: '/#contact', label: nav.contact },
   ]
+  const isMoreActive = moreNavLinks.some((item) => item.id === activeSection)
 
-  // Close mobile menu when route or hash changes
+  // Close mobile menu and More dropdown when route or hash changes
   useEffect(() => {
     restoreFocusRef.current = false
+    setMoreOpen(false)
     onMenuOpenChange(false)
   }, [location.pathname, location.hash, onMenuOpenChange])
+
+  // Close More dropdown on Escape or outside click
+  useEffect(() => {
+    if (!moreOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMoreOpen(false)
+        try {
+          moreToggleRef.current?.focus({ preventScroll: true })
+        } catch {
+          moreToggleRef.current?.focus()
+        }
+      }
+    }
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as Node | null
+      if (target && !moreRef.current?.contains(target)) {
+        setMoreOpen(false)
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('click', onDocClick)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('click', onDocClick)
+    }
+  }, [moreOpen])
 
   // Switch to hamburger menu if desktop links cannot fit on one line
   useEffect(() => {
@@ -86,18 +120,17 @@ export default function Header({
       }
 
       header.classList.remove('nav-collapsed')
-      const firstLink = primaryNav.querySelector('a[data-section]')
-      const navSectionLinks = primaryNav.querySelectorAll('a[data-section]')
-      const lastLink = navSectionLinks.length ? navSectionLinks[navSectionLinks.length - 1] : null
+      const firstLink = primaryNav.querySelector(':scope > a[data-section]')
+      const lastEl = moreRef.current ?? primaryNav.querySelector(':scope > a[data-section]:last-of-type')
       let overflows =
         primaryNav.scrollWidth > primaryNav.clientWidth + 1 ||
         navEl.scrollWidth > navEl.clientWidth + 1
 
-      if (!overflows && firstLink && lastLink) {
+      if (!overflows && firstLink && lastEl) {
         const logoRect = logoEl.getBoundingClientRect()
         const actionsRect = actionsEl.getBoundingClientRect()
         const firstRect = firstLink.getBoundingClientRect()
-        const lastRect = lastLink.getBoundingClientRect()
+        const lastRect = lastEl.getBoundingClientRect()
         if (
           firstRect.left < logoRect.right + 8 ||
           lastRect.right > actionsRect.left - 8 ||
@@ -109,6 +142,9 @@ export default function Header({
 
       header.classList.toggle('nav-collapsed', overflows)
       setNavCollapsed(overflows)
+      if (overflows) {
+        setMoreOpen(false)
+      }
       if (!overflows && menuOpenRef.current) {
         restoreFocusRef.current = false
         onMenuOpenChange(false)
@@ -316,9 +352,8 @@ export default function Header({
             <span>{nav.logo}</span>
           </Link>
           <div id="primary-nav" ref={menuRef} className="links nav-menu" tabIndex={-1}>
-            {navLinks.map((item, idx) => {
+            {primaryNavLinks.map((item) => {
               const isActive = activeSection === item.id
-              const isLast = idx === navLinks.length - 1
               return (
                 <Link
                   key={item.id}
@@ -326,16 +361,8 @@ export default function Header({
                   data-section={item.id}
                   className={isActive ? 'active' : undefined}
                   aria-current={isActive ? 'true' : undefined}
-                  onTransitionEnd={
-                    isLast
-                      ? (e) => {
-                          if (e.target === e.currentTarget && e.propertyName === 'opacity' && menuOpen) {
-                            setLinksReady(true)
-                          }
-                        }
-                      : undefined
-                  }
                   onClick={() => {
+                    setMoreOpen(false)
                     onActiveSectionChange(item.id)
                     document.body.style.overflow = prevOverflowRef.current.overflow
                     document.body.style.paddingRight = prevOverflowRef.current.paddingRight
@@ -347,6 +374,67 @@ export default function Header({
                 </Link>
               )
             })}
+            <div ref={moreRef} id="nav-more" className={`nav-more${moreOpen ? ' is-open' : ''}`}>
+              <button
+                ref={moreToggleRef}
+                id="nav-more-toggle"
+                className={`nav-more-btn${isMoreActive ? ' active' : ''}`}
+                type="button"
+                aria-expanded={moreOpen}
+                aria-controls="nav-more-menu"
+                onClick={() => setMoreOpen((prev) => !prev)}
+              >
+                <span>{nav.more}</span>
+                <svg
+                  className="nav-more-chevron"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div id="nav-more-menu" className="nav-more-menu">
+                {moreNavLinks.map((item, idx) => {
+                  const isActive = activeSection === item.id
+                  const isLast = idx === moreNavLinks.length - 1
+                  return (
+                    <Link
+                      key={item.id}
+                      to={item.to}
+                      data-section={item.id}
+                      className={isActive ? 'active' : undefined}
+                      aria-current={isActive ? 'true' : undefined}
+                      onTransitionEnd={
+                        isLast
+                          ? (e) => {
+                              if (e.target === e.currentTarget && e.propertyName === 'opacity' && menuOpen) {
+                                setLinksReady(true)
+                              }
+                            }
+                          : undefined
+                      }
+                      onClick={() => {
+                        setMoreOpen(false)
+                        onActiveSectionChange(item.id)
+                        document.body.style.overflow = prevOverflowRef.current.overflow
+                        document.body.style.paddingRight = prevOverflowRef.current.paddingRight
+                        closeMenu(false)
+                        scrollToSectionOnHome(item.id)
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
             <div className="menu-email-row">
               <a
                 className="menu-email"
