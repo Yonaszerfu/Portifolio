@@ -550,6 +550,44 @@
       },{threshold:0.2});
       uniObserver.observe(uniSection);
     }
+
+    var uniCardEl=document.getElementById('university-card');
+    if(uniCardEl){
+      var uniTapTimer=0;
+      var uniTapStart=null;
+      var clearUniTap=function(immediate){
+        if(uniTapTimer){clearTimeout(uniTapTimer);uniTapTimer=0;}
+        if(immediate){
+          uniCardEl.classList.remove('is-tapped');
+        }else{
+          uniTapTimer=setTimeout(function(){
+            uniTapTimer=0;
+            uniCardEl.classList.remove('is-tapped');
+          },220);
+        }
+      };
+      uniCardEl.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse'&&!(window.matchMedia&&window.matchMedia('(hover: none)').matches)){return;}
+        clearUniTap(true);
+        uniTapStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+        uniCardEl.classList.add('is-tapped');
+      });
+      uniCardEl.addEventListener('pointermove',function(e){
+        if(!uniTapStart||uniTapStart.id!==e.pointerId){return;}
+        if(Math.hypot(e.clientX-uniTapStart.x,e.clientY-uniTapStart.y)>10){
+          uniTapStart=null;
+          clearUniTap(true);
+        }
+      });
+      uniCardEl.addEventListener('pointerup',function(){
+        uniTapStart=null;
+        clearUniTap(false);
+      });
+      uniCardEl.addEventListener('pointercancel',function(){
+        uniTapStart=null;
+        clearUniTap(true);
+      });
+    }
   }
 
   var coursesCard=document.getElementById('courses-card');

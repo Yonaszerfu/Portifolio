@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import FadeIn from './FadeIn'
 import ProgressBar from './ProgressBar'
 import CoursesCard from './CoursesCard'
@@ -42,7 +42,60 @@ export default function UniversityCard({ university, courses, lang }: University
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       !('IntersectionObserver' in window))
   )
+  const [cardTapped, setCardTapped] = useState<boolean>(false)
   const sectionRef = useRef<HTMLElement | null>(null)
+  const tapTimerRef = useRef<number>(0)
+  const tapStartRef = useRef<{ x: number; y: number; id: number } | null>(null)
+
+  const clearUniTap = (immediate: boolean) => {
+    if (tapTimerRef.current) {
+      window.clearTimeout(tapTimerRef.current)
+      tapTimerRef.current = 0
+    }
+    if (immediate) {
+      setCardTapped(false)
+    } else {
+      tapTimerRef.current = window.setTimeout(() => {
+        tapTimerRef.current = 0
+        setCardTapped(false)
+      }, 220)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (tapTimerRef.current) window.clearTimeout(tapTimerRef.current)
+    }
+  }, [])
+
+  const onUniPointerDown = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'mouse' && !window.matchMedia('(hover: none)').matches) return
+    if (tapTimerRef.current) {
+      window.clearTimeout(tapTimerRef.current)
+      tapTimerRef.current = 0
+    }
+    tapStartRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
+    setCardTapped(true)
+  }
+
+  const onUniPointerMove = (e: PointerEvent<HTMLElement>) => {
+    const start = tapStartRef.current
+    if (!start || start.id !== e.pointerId) return
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) {
+      tapStartRef.current = null
+      clearUniTap(true)
+    }
+  }
+
+  const onUniPointerUp = () => {
+    tapStartRef.current = null
+    clearUniTap(false)
+  }
+
+  const onUniPointerCancel = () => {
+    tapStartRef.current = null
+    clearUniTap(true)
+  }
 
   useEffect(() => {
     const el = sectionRef.current
@@ -87,7 +140,13 @@ export default function UniversityCard({ university, courses, lang }: University
           <span>{university.heading}</span>
         </h2>
         <div className="uni-grid">
-          <article className="uni-card">
+          <article
+            className={`uni-card${cardTapped ? ' is-tapped' : ''}`}
+            onPointerDown={onUniPointerDown}
+            onPointerMove={onUniPointerMove}
+            onPointerUp={onUniPointerUp}
+            onPointerCancel={onUniPointerCancel}
+          >
           <div className="uni-header">
             <div className="uni-head-icon-wrap" aria-hidden="true">
               <img
