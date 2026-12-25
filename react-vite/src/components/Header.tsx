@@ -73,9 +73,16 @@ export default function Header({
     onMenuOpenChange(false)
   }, [location.pathname, location.hash, onMenuOpenChange])
 
-  // Close More dropdown on Escape or outside click
+  // Close More dropdown on Escape, outside click, or automatically after 3 seconds
   useEffect(() => {
     if (!moreOpen) return
+    const autoCloseTimer = window.setTimeout(() => {
+      const activeEl = document.activeElement
+      if (activeEl instanceof HTMLElement && moreRef.current?.contains(activeEl)) {
+        activeEl.blur()
+      }
+      setMoreOpen(false)
+    }, 3000)
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMoreOpen(false)
@@ -95,6 +102,7 @@ export default function Header({
     document.addEventListener('keydown', onKeyDown)
     document.addEventListener('click', onDocClick)
     return () => {
+      window.clearTimeout(autoCloseTimer)
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('click', onDocClick)
     }

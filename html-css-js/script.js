@@ -1518,14 +1518,30 @@
     var navMoreBtn=document.getElementById('nav-more-toggle');
     var navMoreMenu=document.getElementById('nav-more-menu');
     var moreOpen=false;
+    var moreAutoCloseTimer=0;
+    var clearMoreAutoClose=function(){
+      if(moreAutoCloseTimer){
+        window.clearTimeout(moreAutoCloseTimer);
+        moreAutoCloseTimer=0;
+      }
+    };
     var setMoreOpen=function(open,restoreFocus){
       if(!navMoreEl||!navMoreBtn){return;}
       var nextOpen=Boolean(open);
       if(nextOpen===moreOpen){return;}
       moreOpen=nextOpen;
+      clearMoreAutoClose();
       navMoreEl.classList.toggle('is-open',moreOpen);
       navMoreBtn.setAttribute('aria-expanded',moreOpen?'true':'false');
-      if(!moreOpen&&restoreFocus){
+      if(moreOpen){
+        moreAutoCloseTimer=window.setTimeout(function(){
+          moreAutoCloseTimer=0;
+          if(document.activeElement&&navMoreEl.contains(document.activeElement)&&typeof document.activeElement.blur==='function'){
+            document.activeElement.blur();
+          }
+          setMoreOpen(false,false);
+        },3000);
+      }else if(restoreFocus){
         try{navMoreBtn.focus({preventScroll:true});}catch(e){navMoreBtn.focus();}
       }
     };
