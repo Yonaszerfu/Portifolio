@@ -134,23 +134,47 @@
     }
   ];
 
-  // Services tiles — edit, add, or remove { name, offer } items below to update the Services grid
+  // Services cards — edit, add, or remove { icon, title, description } items below to update the Services grid
   var SERVICES_DATA=[
     {
-      name:'Full-stack product build',
-      offer:'From idea to working product: the interface, the back end, the database and putting it online.'
+      icon:'layers',
+      title:'Full-Stack Development',
+      description:'I build end-to-end web applications, from responsive user interfaces to APIs, servers and databases, for reliable, scalable products.'
     },
     {
-      name:'Mobile apps',
-      offer:'Mobile applications for Android, built from the design to a working app.'
+      icon:'phone',
+      title:'Mobile Apps',
+      description:'I build native or cross-platform iOS and Android applications with smooth navigation, offline support and device-level integrations.'
     },
     {
-      name:'AI integration',
-      offer:'Adding smart features to applications, such as chatbots and automation.'
+      icon:'brain',
+      title:'AI Integration',
+      description:'I add chatbots, automation workflows and applied ML features into existing products, with proper evaluation, latency control and smart features that save time.'
     },
     {
-      name:'Graphic design',
-      offer:'Logos, posters and social media visuals with a consistent look.'
+      icon:'palette',
+      title:'Graphic Design',
+      description:'I design visual identities, UI assets, marketing materials and clear design systems that communicate brand value consistently.'
+    },
+    {
+      icon:'cart',
+      title:'E-commerce',
+      description:'I design and build storefronts with catalog management, checkout flows, payment gateways and order tracking.'
+    },
+    {
+      icon:'pencil',
+      title:'Product Design',
+      description:'I design intuitive, user-centered interfaces and flows focused on clarity, usability and real user needs.'
+    },
+    {
+      icon:'git-branch',
+      title:'Version Control',
+      description:'I manage codebases with Git workflows, branching strategies, code reviews and CI/CD hooks to keep releases predictable and collaborative.'
+    },
+    {
+      icon:'languages',
+      title:'Communication',
+      description:'Helping technical teams and diverse stakeholders understand each other by translating complex ideas clearly in English, Amharic, Somali and Oromo.'
     }
   ];
 
@@ -758,27 +782,95 @@
     }
   }
 
+  var SERVICE_ICONS={
+    layers:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+    brain:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>',
+    palette:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+    cart:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>',
+    pencil:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>',
+    'git-branch':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>',
+    languages:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>'
+  };
+
   var workSection=document.getElementById('work');
   if(workSection){
-    var servicesListEl=document.getElementById('services-grid-list');
-    if(servicesListEl&&SERVICES_DATA.length){
-      servicesListEl.textContent='';
+    var servicesGridEl=document.getElementById('services-grid-list');
+    if(servicesGridEl&&SERVICES_DATA.length){
+      servicesGridEl.textContent='';
       SERVICES_DATA.forEach(function(item,idx){
-        var li=document.createElement('li');
-        li.className='services-tile';
-        li.tabIndex=0;
-        li.style.setProperty('--i',String(idx));
+        var card=document.createElement('article');
+        card.className='skill-card service-card';
+        card.style.setProperty('--i',String(idx));
 
-        var h3=document.createElement('h3');
-        h3.textContent=item.name;
+        var head=document.createElement('div');
+        head.className='skill-card-head';
 
-        var p=document.createElement('p');
-        p.className='services-offer';
-        p.textContent=item.offer;
+        var iconWrap=document.createElement('span');
+        iconWrap.className='skill-card-icon service-card-icon';
+        iconWrap.setAttribute('aria-hidden','true');
+        iconWrap.innerHTML=SERVICE_ICONS[item.icon]||SERVICE_ICONS.layers;
 
-        li.appendChild(h3);
-        li.appendChild(p);
-        servicesListEl.appendChild(li);
+        var titlesWrap=document.createElement('div');
+        titlesWrap.className='skill-card-titles';
+
+        var titleEl=document.createElement('h4');
+        titleEl.className='skill-card-title service-card-title';
+        titleEl.textContent=item.title;
+
+        titlesWrap.appendChild(titleEl);
+        head.appendChild(iconWrap);
+        head.appendChild(titlesWrap);
+
+        var descEl=document.createElement('p');
+        descEl.className='service-card-desc';
+        descEl.textContent=item.description;
+
+        card.appendChild(head);
+        card.appendChild(descEl);
+        servicesGridEl.appendChild(card);
+      });
+
+      var activeServiceCard=null;
+      var serviceTapTimer=0;
+      var serviceTapStart=null;
+      var clearServiceTap=function(immediate){
+        if(serviceTapTimer){clearTimeout(serviceTapTimer);serviceTapTimer=0;}
+        var el=activeServiceCard;
+        activeServiceCard=null;
+        if(!el){return;}
+        if(immediate){
+          el.classList.remove('is-tapped');
+        }else{
+          serviceTapTimer=setTimeout(function(){
+            serviceTapTimer=0;
+            el.classList.remove('is-tapped');
+          },220);
+        }
+      };
+      servicesGridEl.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse'&&!(window.matchMedia&&window.matchMedia('(hover: none)').matches)){return;}
+        var card=e.target&&e.target.closest?e.target.closest('.service-card'):null;
+        if(!card){return;}
+        clearServiceTap(true);
+        serviceTapStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+        activeServiceCard=card;
+        card.classList.add('is-tapped');
+      });
+      servicesGridEl.addEventListener('pointermove',function(e){
+        if(!serviceTapStart||serviceTapStart.id!==e.pointerId){return;}
+        if(Math.hypot(e.clientX-serviceTapStart.x,e.clientY-serviceTapStart.y)>10){
+          serviceTapStart=null;
+          clearServiceTap(true);
+        }
+      });
+      servicesGridEl.addEventListener('pointerup',function(){
+        serviceTapStart=null;
+        clearServiceTap(false);
+      });
+      servicesGridEl.addEventListener('pointercancel',function(){
+        serviceTapStart=null;
+        clearServiceTap(true);
       });
     }
     if(!motionQuery.matches&&'IntersectionObserver' in window){

@@ -81,19 +81,26 @@ export interface CoursesContent {
   names: Record<string, string>
 }
 
-export interface ServiceItem {
-  name: string
-  offer: string
-}
+export type ServiceIconName =
+  | 'layers'
+  | 'phone'
+  | 'brain'
+  | 'palette'
+  | 'cart'
+  | 'pencil'
+  | 'git-branch'
+  | 'languages'
 
-export interface ServiceTranslationItem {
-  name: string
-  offer: string
+export interface ServiceItem {
+  icon: ServiceIconName
+  title: string
+  description: string
 }
 
 export interface WorkContent {
   heading: string
-  items: ServiceTranslationItem[]
+  subheading: string
+  items: ServiceItem[]
 }
 
 export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Design'

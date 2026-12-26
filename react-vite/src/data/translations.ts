@@ -87,22 +87,55 @@ const translations: TranslationContent = {
     },
     work: {
       heading: 'Services',
+      subheading: 'Solutions That Make a Difference and Excellence in Every Service',
       items: [
         {
-          name: 'Full-stack product build',
-          offer: 'From idea to working product: the interface, the back end, the database and putting it online.',
+          icon: 'layers',
+          title: 'Full-Stack Development',
+          description:
+            'I build end-to-end web applications, from responsive user interfaces to APIs, servers and databases, for reliable, scalable products.',
         },
         {
-          name: 'Mobile apps',
-          offer: 'Mobile applications for Android, built from the design to a working app.',
+          icon: 'phone',
+          title: 'Mobile Apps',
+          description:
+            'I build native or cross-platform iOS and Android applications with smooth navigation, offline support and device-level integrations.',
         },
         {
-          name: 'AI integration',
-          offer: 'Adding smart features to applications, such as chatbots and automation.',
+          icon: 'brain',
+          title: 'AI Integration',
+          description:
+            'I add chatbots, automation workflows and applied ML features into existing products, with proper evaluation, latency control and smart features that save time.',
         },
         {
-          name: 'Graphic design',
-          offer: 'Logos, posters and social media visuals with a consistent look.',
+          icon: 'palette',
+          title: 'Graphic Design',
+          description:
+            'I design visual identities, UI assets, marketing materials and clear design systems that communicate brand value consistently.',
+        },
+        {
+          icon: 'cart',
+          title: 'E-commerce',
+          description:
+            'I design and build storefronts with catalog management, checkout flows, payment gateways and order tracking.',
+        },
+        {
+          icon: 'pencil',
+          title: 'Product Design',
+          description:
+            'I design intuitive, user-centered interfaces and flows focused on clarity, usability and real user needs.',
+        },
+        {
+          icon: 'git-branch',
+          title: 'Version Control',
+          description:
+            'I manage codebases with Git workflows, branching strategies, code reviews and CI/CD hooks to keep releases predictable and collaborative.',
+        },
+        {
+          icon: 'languages',
+          title: 'Communication',
+          description:
+            'Helping technical teams and diverse stakeholders understand each other by translating complex ideas clearly in English, Amharic, Somali and Oromo.',
         },
       ],
     },
