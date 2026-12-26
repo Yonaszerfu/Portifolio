@@ -73,7 +73,6 @@ export default function CoursesCard({ courses }: CoursesCardProps) {
           <h3 id="courses-heading" className="courses-title">
             {courses.title}
           </h3>
-          <span className="courses-dot" aria-hidden="true" />
         </div>
         <p className="courses-desc">{courses.description}</p>
       </div>

@@ -502,7 +502,6 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
   .courses-card:hover .courses-icon{transform:scale(1.08) rotate(-4deg)}
 }
 .courses-title{font-family:var(--display);font-weight:800;font-size:clamp(1.32rem,2.4vw,1.5rem);line-height:1.18;margin:0;color:var(--ink);min-width:0;overflow-wrap:break-word}
-.courses-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:auto;flex:none}
 .courses-desc{margin:10px 0 0;color:var(--muted);color:color-mix(in srgb,var(--ink) 26%,var(--muted));font-size:1rem;line-height:1.55}
 .courses-list{list-style:none;padding:0;margin:0;flex:1;display:grid;gap:12px;align-content:space-between}
 .course-row{min-height:52px;padding:10px 14px 10px 20px;border-radius:999px;border:1px solid var(--surface-border);background:color-mix(in srgb,var(--surface) 60%,transparent);display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;cursor:default;transition:opacity .42s ease,transform .22s ease,border-color .22s ease,background-color .22s ease,box-shadow .22s ease}
@@ -557,7 +556,6 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .stack-header{margin:0}
 .stack-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:0 0 10px}
 .stack-subheading{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.22;color:var(--ink);min-width:0;overflow-wrap:break-word;transition:color .22s ease}
-.stack-dot{width:9px;height:9px;border-radius:50%;background:var(--skill-accent);flex:none}
 .stack-intro{margin:0;max-width:68ch;font-family:var(--body);font-size:clamp(.98rem,1.4vw,1.04rem);line-height:1.6;color:var(--muted)}
 .skills-grid{display:grid;grid-template-columns:1fr;gap:20px}
 @media (min-width:801px){
@@ -862,7 +860,7 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
 .nf-card p{color:var(--muted);margin:0 0 28px;max-width:48ch}
 
 /* === UNIFIED HOVER / FOCUS / ACTIVE GOLD ACCENT === */
-:is(.info-card,.edu-item,.edu-body,.courses-card,.course-row,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-github-btn):not(.project-github-btn *):not(.btn.primary):not(.btn.primary *):not(.status-dot):not(.scroll-nav-status):not(.courses-dot):not(.project-title):not(.project-desc):not(.project-tags):not(.project-more){
+:is(.info-card,.edu-item,.edu-body,.courses-card,.course-row,.process-card,.project-card,.detail-card,.quote-card,.nf-card,.footer-inner) :is(h2,h3,h4,p,blockquote,figcaption,span,a,li,dt,dd,td,th,small,strong):not(.course-grade):not(.edu-badge):not(.project-badge):not(.project-github-btn):not(.project-github-btn *):not(.btn.primary):not(.btn.primary *):not(.status-dot):not(.scroll-nav-status):not(.project-title):not(.project-desc):not(.project-tags):not(.project-more){
   transition:color .2s ease;
 }
 .scroll-nav-tooltip,.footer-inner{transition:opacity .18s ease,transform .18s ease,color .2s ease}

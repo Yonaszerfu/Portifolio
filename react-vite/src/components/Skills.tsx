@@ -168,7 +168,6 @@ export default function Skills({ skills }: SkillsProps) {
           <div className="stack-header">
             <div className="stack-title-row">
               <h3 className="stack-subheading">{skills.subheading}</h3>
-              <span className="stack-dot" aria-hidden="true" />
             </div>
             <p className="stack-intro">{skills.intro}</p>
           </div>
