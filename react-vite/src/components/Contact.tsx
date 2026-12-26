@@ -1,8 +1,8 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useState, type ChangeEvent, type FormEvent } from 'react'
 import FadeIn from './FadeIn'
 import SocialLinks from './SocialLinks'
 import { FORMSPREE_ID } from '../data/site'
-import type { ContactContent, Language } from '../types/portfolio'
+import type { ContactContent } from '../types/portfolio'
 
 interface FormValues {
   name: string
@@ -19,18 +19,12 @@ interface FormState {
 
 interface ContactProps {
   contact: ContactContent
-  lang: Language
 }
 
-export default function Contact({ contact, lang }: ContactProps) {
+export default function Contact({ contact }: ContactProps) {
   const [formValues, setFormValues] = useState<FormValues>({ name: '', email: '', message: '' })
   const [formErrors, setFormErrors] = useState<FormErrors>({})
   const [formState, setFormState] = useState<FormState>({ status: 'idle', message: '' })
-
-  useEffect(() => {
-    setFormErrors({})
-    setFormState((prev) => (prev.status === 'submitting' ? prev : { status: 'idle', message: '' }))
-  }, [lang])
 
   const validate = (values: FormValues): FormErrors => {
     const next: FormErrors = {}

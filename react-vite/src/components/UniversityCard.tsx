@@ -3,7 +3,7 @@ import FadeIn from './FadeIn'
 import ProgressBar from './ProgressBar'
 import CoursesCard from './CoursesCard'
 import SectionHeadingIcon from './SectionHeadingIcon'
-import type { CoursesContent, Language, UniversityContent } from '../types/portfolio'
+import type { CoursesContent, UniversityContent } from '../types/portfolio'
 
 export interface UniversityCardData {
   university: string
@@ -33,10 +33,9 @@ const UNIVERSITY_DATA: UniversityCardData = {
 interface UniversityCardProps {
   university: UniversityContent
   courses: CoursesContent
-  lang: Language
 }
 
-export default function UniversityCard({ university, courses, lang }: UniversityCardProps) {
+export default function UniversityCard({ university, courses }: UniversityCardProps) {
   const [hasEntered, setHasEntered] = useState<boolean>(() =>
     typeof window !== 'undefined' &&
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -121,16 +120,13 @@ export default function UniversityCard({ university, courses, lang }: University
     return () => observer.disconnect()
   }, [hasEntered])
 
-  const useEnglishData = lang === 'en'
-  const titleText = useEnglishData ? UNIVERSITY_DATA.university : university.university
-  const subtitleText = useEnglishData
-    ? `${UNIVERSITY_DATA.institute} | ${UNIVERSITY_DATA.school}`
-    : university.subtitle
-  const degreeText = useEnglishData ? UNIVERSITY_DATA.degree : university.degree
-  const focusText = useEnglishData ? UNIVERSITY_DATA.focus : university.focus
-  const statusText = useEnglishData ? UNIVERSITY_DATA.status : university.status
-  const graduationText = useEnglishData ? UNIVERSITY_DATA.graduation : university.graduation
-  const gpaText = useEnglishData ? UNIVERSITY_DATA.gpa : university.gpa
+  const titleText = UNIVERSITY_DATA.university
+  const subtitleText = `${UNIVERSITY_DATA.institute} | ${UNIVERSITY_DATA.school}`
+  const degreeText = UNIVERSITY_DATA.degree
+  const focusText = UNIVERSITY_DATA.focus
+  const statusText = UNIVERSITY_DATA.status
+  const graduationText = UNIVERSITY_DATA.graduation
+  const gpaText = UNIVERSITY_DATA.gpa
 
   return (
     <section id="university" ref={sectionRef} aria-labelledby="university-heading">

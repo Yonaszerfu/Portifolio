@@ -11,7 +11,7 @@ import IntroLoader from './components/IntroLoader'
 import HomePage from './pages/HomePage'
 import ProjectsPage from './pages/ProjectsPage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
-import type { Language, ThemeMode } from './types/portfolio'
+import type { ThemeMode } from './types/portfolio'
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -20,13 +20,6 @@ export default function App() {
       if (saved === 'light' || saved === 'dark') return saved
     } catch {}
     return 'dark'
-  })
-  const [lang, setLang] = useState<Language>(() => {
-    try {
-      const saved = localStorage.getItem('lang')
-      if (saved === 'en' || saved === 'am') return saved
-    } catch {}
-    return 'en'
   })
   const [introPhase, setIntroPhase] = useState<'active' | 'leaving' | 'done'>(() =>
     typeof document !== 'undefined' && document.documentElement.getAttribute('data-intro') === 'active'
@@ -41,7 +34,7 @@ export default function App() {
   const heroIntroTimerRef = useRef<number>(0)
 
   const location = useLocation()
-  const t = translations[lang]
+  const t = translations
 
   const finishHeroIntroNow = useCallback(() => {
     if (heroIntroTimerRef.current) {
@@ -212,7 +205,7 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    document.documentElement.setAttribute('lang', lang)
+    document.documentElement.setAttribute('lang', 'en')
     const { pathname } = location
     if (pathname === '/') {
       document.title = t.meta.title
@@ -227,7 +220,7 @@ export default function App() {
     }
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) metaDesc.setAttribute('content', t.meta.description)
-  }, [lang, t, location])
+  }, [t, location])
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -255,15 +248,6 @@ export default function App() {
     })
   }
 
-  const toggleLang = () => {
-    const next: Language = lang === 'en' ? 'am' : 'en'
-    finishHeroIntroNow()
-    try {
-      localStorage.setItem('lang', next)
-    } catch {}
-    setLang(next)
-  }
-
   return (
     <MotionConfig reducedMotion="user">
       {introPhase !== 'done' && (
@@ -277,7 +261,6 @@ export default function App() {
         onActiveSectionChange={handleActiveSectionChange}
         menuOpen={menuOpen}
         onMenuOpenChange={setMenuOpen}
-        onToggleLang={toggleLang}
         onToggleTheme={toggleTheme}
       />
 
@@ -288,7 +271,6 @@ export default function App() {
             element={
               <HomePage
                 t={t}
-                lang={lang}
                 heroAnimated={heroAnimated}
                 introDone={introPhase === 'done'}
               />

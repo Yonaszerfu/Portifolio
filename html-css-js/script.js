@@ -46,31 +46,22 @@
     {
       date:'',
       school:'St. Joseph Catholic School',
-      schoolAm:'ቅዱስ ዮሴፍ ካቶሊክ ትምህርት ቤት',
       title:'Primary and secondary education',
-      titleAm:'የመጀመሪያና የሁለተኛ ደረጃ ትምህርት',
       detail:'',
-      detailAm:'',
       current:false
     },
     {
       date:'',
       school:'Rasmi Private School',
-      schoolAm:'ራስሚ የግል ትምህርት ቤት',
       title:'Studied English and Somali, building strong skills in speaking, reading, and writing in both languages.',
-      titleAm:'እንግሊዝኛ እና ሶማሊኛ በመማር በሁለቱም ቋንቋዎች የመናገር፣ የማንበብ እና የመጻፍ ጠንካራ ክህሎት ገንብቻለሁ።',
       detail:'',
-      detailAm:'',
       current:false
     },
     {
       date:'',
       school:'Dire Dawa University',
-      schoolAm:'ድሬዳዋ ዩኒቨርሲቲ',
       title:'Pursuing a BSc in Information Technology',
-      titleAm:'በኢንፎርሜሽን ቴክኖሎጂ የBSc ዲግሪ በመከታተል ላይ',
       detail:'School of Computer',
-      detailAm:'የኮምፒውተር ትምህርት ቤት',
       current:true
     }
   ];
@@ -166,11 +157,8 @@
   // Latest Projects data — add one object per project below:
   // {
   //   title: 'Project Title',
-  //   titleAm: 'የፕሮጀክት ርዕስ',
   //   category: 'Web App',
-  //   categoryAm: 'የዌብ መተግበሪያ',
   //   description: 'Short summary shown on hover.',
-  //   descriptionAm: 'በሆቨር ጊዜ የሚታይ አጭር መግለጫ።',
   //   tags: ['HTML', 'CSS', 'JS'],
   //   image: 'images/projects/project-1.jpg',
   //   liveUrl: 'https://...', // leave '' to hide live button
@@ -179,11 +167,8 @@
   var PROJECTS_DATA=[
     {
       title:'Movie Watch List',
-      titleAm:'የፊልም መመልከቻ ዝርዝር',
       category:'App',
-      categoryAm:'መተግበሪያ',
       description:'A movie and series tracking app that helps users discover titles and keep a personal list of what to watch. Users can browse new and trending releases, search for any title, and see details such as ratings, posters and trailers.',
-      descriptionAm:'ተጠቃሚዎች ፊልሞችንና ተከታታይ ድራማዎችን እንዲያገኙ እና የሚመለከቷቸውን የግል ዝርዝር እንዲይዙ የሚረዳ መተግበሪያ ነው። አዳዲስና ተወዳጅ ርዕሶችን መፈለግ፣ ደረጃዎችን፣ ፖስተሮችን እና ትሬይለሮችን ማየት ያስችላል።',
       tags:['UI/UX','Android Studio','Streaming UI'],
       image:'images/projects/project-1.jpg',
       liveUrl:'',
@@ -191,11 +176,8 @@
     },
     {
       title:'Creative Portfolio',
-      titleAm:'የፈጠራ ፖርትፎሊዮ',
       category:'UI/UX Design',
-      categoryAm:'UI/UX ዲዛይን',
       description:'Understanding the needs of clients and users, researching the audience and competitors, and planning the structure with user flows, sitemaps and wireframes. Building clickable prototypes to test ideas and collect feedback, and handing over accurate design files and assets to developers.',
-      descriptionAm:'የደንበኞችንና የተጠቃሚዎችን ፍላጎት በመረዳት፣ ታዳሚውንና ተፎካካሪዎችን በመመርመር በUser Flow፣ Sitemap እና Wireframe መዋቅር ማዘጋጀት፣ ክሊክ የሚደረጉ ፕሮቶታይፖችን መገንባትና ትክክለኛ የዲዛይን ፋይሎችን ማስረከብ።',
       tags:['Figma','Wireframes','Prototyping'],
       image:'images/projects/project-2.jpg',
       liveUrl:'',
@@ -203,11 +185,8 @@
     },
     {
       title:'HMS (Hospital Management System)',
-      titleAm:'የሆስፒታል አስተዳደር ሲስተም (HMS)',
       category:'Windows Desktop App',
-      categoryAm:'የWindows ዴስክቶፕ መተግበሪያ',
       description:'A system that digitizes a hospital’s daily work in one platform. It handles patient registration and records, doctor and staff management, appointment booking, billing, pharmacy and lab details, and reports.',
-      descriptionAm:'የሆስፒታል ዕለታዊ ሥራዎችን በአንድ መድረክ ዲጂታል የሚያደርግ ሲስተም ነው። የታካሚ ምዝገባና መዝገብ፣ የሐኪምና ሠራተኛ አስተዳደር፣ ቀጠሮ፣ ክፍያ፣ ፋርማሲ፣ ላቦራቶሪ እና ሪፖርቶችን ያስተናግዳል።',
       tags:['C#','ASP.NET','PostgreSQL'],
       image:'images/projects/project-3.jpg',
       liveUrl:'',
@@ -215,11 +194,8 @@
     },
     {
       title:'Daily Bible Verse Telegram Bot',
-      titleAm:'ዕለታዊ የመጽሐፍ ቅዱስ ጥቅስ Telegram ቦት',
       category:'Telegram Bot',
-      categoryAm:'የTelegram ቦት',
       description:'A Telegram bot that automatically sends daily Bible verses, short and easy to memorize, so people can carry them through the day.',
-      descriptionAm:'ሰዎች ቀኑን ሙሉ እንዲያስታውሷቸው አጫጭርና ለማስታወስ ቀላል የሆኑ ዕለታዊ የመጽሐፍ ቅዱስ ጥቅሶችን በራስ-ሰር የሚልክ የTelegram ቦት ነው።',
       tags:['Telegram Bot','Automation','Mini App'],
       image:'images/projects/telegram-bot.jpg',
       liveUrl:'',
@@ -227,11 +203,8 @@
     },
     {
       title:'Emerta Public Library Website',
-      titleAm:'የእመርታ ሕዝብ ቤተ-መጻሕፍት ድረ-ገጽ',
       category:'Website',
-      categoryAm:'ድረ-ገጽ',
       description:'A website for Emerta Library, a public library in Dire Dawa drawn from PM Abiy Ahmed’s book “Medemer,” with the aim of promoting a reading culture and improving public access to knowledge.',
-      descriptionAm:'በድሬዳዋ ከተማ የሚገኘውና ከጠቅላይ ሚኒስትር ዐቢይ አሕመድ "መደመር" መጽሐፍ የተነሳው የእመርታ ሕዝብ ቤተ-መጻሕፍት የንባብ ባህልን ለማሳደግና የሕዝብን የዕውቀት ተደራሽነት ለማሻሻል የተዘጋጀ ድረ-ገጽ ነው።',
       tags:['HTML','JS','Node.js','MySQL'],
       image:'images/projects/emerta-library.jpg',
       liveUrl:'',
@@ -239,13 +212,9 @@
     },
     {
       title:'Payment System',
-      titleAm:'የክፍያ ሲስተም',
       category:'Web & Mobile App',
-      categoryAm:'የዌብ እና የሞባይል መተግበሪያ',
       badge:'Coming Soon',
-      badgeAm:'በቅርቡ',
       description:'An upcoming web and mobile app payment system for secure online payments in Ethiopian birr (ETB), with checkout, transaction tracking, and digital receipts.',
-      descriptionAm:'በኢትዮጵያ ብር (ETB) ደህንነቱ የተጠበቀ የኦንላይን ክፍያ፣ ቼክአውት፣ የግብይት ክትትል እና ዲጂታል ደረሰኝ የሚያቀርብ የዌብ እና የሞባይል የክፍያ ሲስተም ነው።',
       tags:['React','Java','PostgreSQL','REST API'],
       image:'images/projects/payment-system.jpg',
       liveUrl:'',
@@ -253,55 +222,38 @@
     }
   ];
 
-  // About info cards — edit, add, or remove { icon, label, labelAm, title, titleAm, description, descriptionAm } items below
+  // About info cards — edit, add, or remove { icon, label, title, description } items below
   var INFO_CARDS_DATA=[
     {
       icon:'location.png',
       label:'LOCATION',
-      labelAm:'አድራሻ',
       title:'Dire Dawa',
-      titleAm:'ድሬዳዋ',
-      description:'Ethiopia',
-      descriptionAm:'ኢትዮጵያ'
+      description:'Ethiopia'
     },
     {
       icon:'language.png',
       label:'LANGUAGES',
-      labelAm:'ቋንቋዎች',
       title:'English · Amharic',
-      titleAm:'እንግሊዝኛ · አማርኛ',
-      description:'Af-Somali · Oromifa',
-      descriptionAm:'Af-Somali · Oromifa'
+      description:'Af-Somali · Oromifa'
     },
     {
       icon:'graduation-hat.png',
       label:'EDUCATION',
-      labelAm:'ትምህርት',
       title:'Dire Dawa University',
-      titleAm:'ድሬዳዋ ዩኒቨርሲቲ',
-      description:'BSc in Information Technology',
-      descriptionAm:'በኢንፎርሜሽን ቴክኖሎጂ BSc ዲግሪ'
+      description:'BSc in Information Technology'
     },
     {
       icon:'status.png',
       label:'STATUS',
-      labelAm:'ሁኔታ',
       title:'Open to Work',
-      titleAm:'ለሥራ ዝግጁ',
-      description:'Freelance & full-time · Remote',
-      descriptionAm:'ፍሪላንስ እና የሙሉ ጊዜ · የርቀት ሥራ'
+      description:'Freelance & full-time · Remote'
     }
   ];
 
-  var root=document.documentElement,btn=document.getElementById('theme'),langBtn=document.getElementById('lang');
+  var root=document.documentElement,btn=document.getElementById('theme');
   var introLoader=document.getElementById('intro-loader');
   var introActive=Boolean(introLoader&&root.hasAttribute('data-intro'));
-  var dictMap=window.PORTFOLIO_TRANSLATIONS||{};
-  var currentLang='en';
-  try{
-    var savedLang=localStorage.getItem('lang');
-    if(savedLang==='en'||savedLang==='am'){currentLang=savedLang;}
-  }catch(e){}
+  root.setAttribute('lang','en');
 
   btn.setAttribute('aria-pressed',root.getAttribute('data-theme')==='light'?'false':'true');
   btn.addEventListener('click',function(){
@@ -348,11 +300,9 @@
 
   var aboutSection=document.getElementById('about');
   var infoCardsList=document.getElementById('info-cards');
-  var infoCardNodes=[];
   if(aboutSection&&infoCardsList&&INFO_CARDS_DATA.length){
     infoCardsList.textContent='';
     INFO_CARDS_DATA.forEach(function(item,idx){
-      var am=currentLang==='am';
       var li=document.createElement('li');
       li.className='info-card';
       li.tabIndex=0;
@@ -369,22 +319,21 @@
 
       var labelEl=document.createElement('span');
       labelEl.className='info-card-label';
-      labelEl.textContent=(am&&item.labelAm)||item.label;
+      labelEl.textContent=item.label;
 
       var titleEl=document.createElement('h3');
       titleEl.className='info-card-title';
-      titleEl.textContent=(am&&item.titleAm)||item.title;
+      titleEl.textContent=item.title;
 
       var descEl=document.createElement('p');
       descEl.className='info-card-desc';
-      descEl.textContent=(am&&item.descriptionAm)||item.description;
+      descEl.textContent=item.description;
 
       li.appendChild(icon);
       li.appendChild(labelEl);
       li.appendChild(titleEl);
       li.appendChild(descEl);
       infoCardsList.appendChild(li);
-      infoCardNodes.push({labelEl:labelEl,titleEl:titleEl,descEl:descEl,base:item});
     });
 
     var infoMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -412,9 +361,7 @@
 
   var eduSection=document.getElementById('education');
   var eduList=document.getElementById('edu-list');
-  var eduNodes=[];
   if(eduSection&&eduList&&EDUCATION_DATA.length){
-    var initEduAm=currentLang==='am';
     eduList.textContent='';
     EDUCATION_DATA.forEach(function(item,idx){
       var li=document.createElement('li');
@@ -434,15 +381,14 @@
       body.className='edu-body';
       var school=document.createElement('h3');
       school.className='edu-school';
-      school.textContent=(initEduAm&&item.schoolAm)||item.school;
-      var badge=null;
+      school.textContent=item.school;
       if(item.current){
         var bodyHead=document.createElement('div');
         bodyHead.className='edu-body-head';
         bodyHead.appendChild(school);
-        badge=document.createElement('span');
+        var badge=document.createElement('span');
         badge.className='edu-badge';
-        badge.textContent=initEduAm?'አሁን':'Present';
+        badge.textContent='Present';
         bodyHead.appendChild(badge);
         body.appendChild(bodyHead);
       }else{
@@ -451,21 +397,19 @@
 
       var title=document.createElement('p');
       title.className='edu-title';
-      title.textContent=(initEduAm&&item.titleAm)||item.title;
+      title.textContent=item.title;
       body.appendChild(title);
 
-      var detail=null;
       if(item.detail){
-        detail=document.createElement('p');
+        var detail=document.createElement('p');
         detail.className='edu-detail';
-        detail.textContent=(initEduAm&&item.detailAm)||item.detail;
+        detail.textContent=item.detail;
         body.appendChild(detail);
       }
 
       li.appendChild(dateCol);
       li.appendChild(body);
       eduList.appendChild(li);
-      eduNodes.push({base:item,schoolEl:school,titleEl:title,detailEl:detail,badgeEl:badge});
     });
 
     var eduMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -488,16 +432,6 @@
   var uniFill=document.getElementById('uni-progress-fill');
   var uniPctEl=document.getElementById('uni-progress-pct');
   var uniTargetPct=Math.max(0,Math.min(100,Number(UNIVERSITY_DATA.progress)||0));
-
-  if(dictMap.en&&dictMap.en.university){
-    dictMap.en.university.university=UNIVERSITY_DATA.university;
-    dictMap.en.university.subtitle=UNIVERSITY_DATA.institute+' | '+UNIVERSITY_DATA.school;
-    dictMap.en.university.degree=UNIVERSITY_DATA.degree;
-    dictMap.en.university.focus=UNIVERSITY_DATA.focus;
-    dictMap.en.university.status=UNIVERSITY_DATA.status;
-    dictMap.en.university.graduation=UNIVERSITY_DATA.graduation;
-    dictMap.en.university.gpa=UNIVERSITY_DATA.gpa;
-  }
 
   if(uniSection&&uniTrack&&uniFill&&uniPctEl){
     uniTrack.setAttribute('aria-valuenow',String(uniTargetPct));
@@ -592,12 +526,8 @@
 
   var coursesCard=document.getElementById('courses-card');
   var coursesList=document.getElementById('courses-list');
-  var courseRowNodes=[];
   if(coursesCard&&coursesList&&COURSES_DATA.length){
     coursesList.textContent='';
-    var initCoursesDict=(dictMap[currentLang]&&dictMap[currentLang].courses)||(dictMap.en&&dictMap.en.courses)||{};
-    var initNames=initCoursesDict.names||{};
-    var initGradePrefix=initCoursesDict.gradeSrPrefix||'Grade';
     COURSES_DATA.forEach(function(item,idx){
       var li=document.createElement('li');
       li.className='course-row';
@@ -606,14 +536,14 @@
 
       var nameSpan=document.createElement('span');
       nameSpan.className='course-name';
-      nameSpan.textContent=initNames[item.name]||item.name;
+      nameSpan.textContent=item.name;
 
       var gradePill=document.createElement('span');
       gradePill.className='course-grade';
 
       var srGrade=document.createElement('span');
       srGrade.className='sr-only';
-      srGrade.textContent=initGradePrefix+' '+item.grade;
+      srGrade.textContent='Grade '+item.grade;
 
       var visGrade=document.createElement('span');
       visGrade.setAttribute('aria-hidden','true');
@@ -624,7 +554,6 @@
       li.appendChild(nameSpan);
       li.appendChild(gradePill);
       coursesList.appendChild(li);
-      courseRowNodes.push({nameEl:nameSpan,srEl:srGrade,name:item.name,grade:item.grade});
     });
 
     var coursesMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -787,29 +716,24 @@
 
   var processSection=document.getElementById('process');
   var processCardsList=document.getElementById('process-cards');
-  var processCardNodes=[];
   if(processSection){
-    var initProcessDict=(dictMap[currentLang]&&dictMap[currentLang].process)||{};
-    var initProcessCards=initProcessDict.cards||[];
     if(processCardsList&&PROCESS_CARDS.length){
       processCardsList.textContent='';
       PROCESS_CARDS.forEach(function(item,idx){
-        var tr=currentLang==='am'?initProcessCards[idx]:null;
         var li=document.createElement('li');
         li.className='process-card';
         li.tabIndex=0;
         li.style.setProperty('--i',String(idx));
 
         var h3=document.createElement('h3');
-        h3.textContent=(tr&&tr.title)||item.title;
+        h3.textContent=item.title;
 
         var p=document.createElement('p');
-        p.textContent=(tr&&tr.text)||item.text;
+        p.textContent=item.text;
 
         li.appendChild(h3);
         li.appendChild(p);
         processCardsList.appendChild(li);
-        processCardNodes.push({h3:h3,p:p,base:item});
       });
     }
     if(!motionQuery.matches&&'IntersectionObserver' in window){
@@ -835,31 +759,26 @@
   }
 
   var workSection=document.getElementById('work');
-  var serviceTileNodes=[];
   if(workSection){
     var servicesListEl=document.getElementById('services-grid-list');
-    var initWorkDict=(dictMap[currentLang]&&dictMap[currentLang].work)||{};
-    var initWorkItems=initWorkDict.items||[];
     if(servicesListEl&&SERVICES_DATA.length){
       servicesListEl.textContent='';
       SERVICES_DATA.forEach(function(item,idx){
-        var tr=currentLang==='am'?initWorkItems[idx]:null;
         var li=document.createElement('li');
         li.className='services-tile';
         li.tabIndex=0;
         li.style.setProperty('--i',String(idx));
 
         var h3=document.createElement('h3');
-        h3.textContent=(tr&&tr.name)||item.name;
+        h3.textContent=item.name;
 
         var p=document.createElement('p');
         p.className='services-offer';
-        p.textContent=(tr&&tr.offer)||item.offer;
+        p.textContent=item.offer;
 
         li.appendChild(h3);
         li.appendChild(p);
         servicesListEl.appendChild(li);
-        serviceTileNodes.push({h3:h3,p:p,base:item});
       });
     }
     if(!motionQuery.matches&&'IntersectionObserver' in window){
@@ -890,15 +809,6 @@
   var PROJECT_LIVE_SVG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
   var PROJECT_CODE_SVG='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.36 6.84 9.71.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>';
 
-  function getLocalizedProject(item,lang){
-    var am=lang==='am';
-    return {
-      title:(am&&item.titleAm)||item.title||'',
-      category:(am&&item.categoryAm)||item.category||'',
-      badge:(am&&item.badgeAm)||item.badge||'',
-      description:(am&&item.descriptionAm)||item.description||''
-    };
-  }
   function closeProjectCards(exceptCard){
     projectCardNodes.forEach(function(node){
       if(node.card!==exceptCard&&node.card.classList.contains('is-open')){
@@ -907,14 +817,11 @@
     });
   }
   if(projectsSection&&projectsGrid){
-    var initPDict=(dictMap[currentLang]&&dictMap[currentLang].projects)||{};
-    var initLiveLabel=initPDict.viewLiveAria||'View live';
-    var initGithubLabel=initPDict.githubLabel||'GitHub';
     var touchHoverQuery=window.matchMedia('(hover: none)');
 
     projectsGrid.textContent='';
     PROJECTS_DATA.forEach(function(item,idx){
-      var loc=getLocalizedProject(item,currentLang);
+      var titleText=item.title||'';
       var card=document.createElement('article');
       card.className='project-card';
       card.tabIndex=0;
@@ -923,15 +830,14 @@
       var img=document.createElement('img');
       img.className='project-img';
       img.src=item.image||'';
-      img.alt=loc.title;
+      img.alt=titleText;
       img.loading='lazy';
       card.appendChild(img);
 
-      var badgeEl=null;
-      if(item.badge||item.badgeAm){
-        badgeEl=document.createElement('span');
+      if(item.badge){
+        var badgeEl=document.createElement('span');
         badgeEl.className='project-badge';
-        badgeEl.textContent=loc.badge;
+        badgeEl.textContent=item.badge;
         card.appendChild(badgeEl);
       }
 
@@ -940,7 +846,7 @@
       mobileBar.setAttribute('aria-hidden','true');
       var mobileTitle=document.createElement('span');
       mobileTitle.className='project-mobile-title';
-      mobileTitle.textContent=loc.title;
+      mobileTitle.textContent=titleText;
       mobileBar.appendChild(mobileTitle);
       card.appendChild(mobileBar);
 
@@ -951,24 +857,22 @@
       var titleEl=document.createElement('h3');
       titleEl.className='project-title';
       titleEl.style.setProperty('--item-i',String(itemIdx++));
-      titleEl.textContent=loc.title;
+      titleEl.textContent=titleText;
       overlay.appendChild(titleEl);
 
-      var catEl=null;
-      if(item.category||item.categoryAm){
-        catEl=document.createElement('span');
+      if(item.category){
+        var catEl=document.createElement('span');
         catEl.className='project-cat';
         catEl.style.setProperty('--item-i',String(itemIdx++));
-        catEl.textContent=loc.category;
+        catEl.textContent=item.category;
         overlay.appendChild(catEl);
       }
 
-      var descEl=null;
-      if(item.description||item.descriptionAm){
-        descEl=document.createElement('p');
+      if(item.description){
+        var descEl=document.createElement('p');
         descEl.className='project-desc';
         descEl.style.setProperty('--item-i',String(itemIdx++));
-        descEl.textContent=loc.description;
+        descEl.textContent=item.description;
         overlay.appendChild(descEl);
       }
 
@@ -985,34 +889,33 @@
       }
 
       var githubUrl=item.github||'';
-      var liveBtn=null,codeBtn=null,codeBtnText=null;
       if(item.liveUrl||githubUrl){
         var actions=document.createElement('div');
         actions.className='project-actions';
         actions.style.setProperty('--item-i',String(itemIdx++));
         if(item.liveUrl){
-          liveBtn=document.createElement('a');
+          var liveBtn=document.createElement('a');
           liveBtn.className='project-action-btn';
           liveBtn.href=item.liveUrl;
           liveBtn.target='_blank';
           liveBtn.rel='noopener noreferrer';
-          liveBtn.setAttribute('aria-label',initLiveLabel+': '+loc.title);
-          liveBtn.title=initLiveLabel;
+          liveBtn.setAttribute('aria-label','View live: '+titleText);
+          liveBtn.title='View live';
           liveBtn.innerHTML=PROJECT_LIVE_SVG;
           liveBtn.addEventListener('click',function(e){e.stopPropagation();});
           actions.appendChild(liveBtn);
         }
         if(githubUrl){
-          codeBtn=document.createElement('a');
+          var codeBtn=document.createElement('a');
           codeBtn.className='project-action-btn project-github-btn';
           codeBtn.href=githubUrl;
           codeBtn.target='_blank';
           codeBtn.rel='noopener noreferrer';
-          codeBtn.setAttribute('aria-label','View '+loc.title+' on GitHub');
-          codeBtn.title='View '+loc.title+' on GitHub';
+          codeBtn.setAttribute('aria-label','View '+titleText+' on GitHub');
+          codeBtn.title='View '+titleText+' on GitHub';
           codeBtn.innerHTML=PROJECT_CODE_SVG;
-          codeBtnText=document.createElement('span');
-          codeBtnText.textContent=initGithubLabel;
+          var codeBtnText=document.createElement('span');
+          codeBtnText.textContent='GitHub';
           codeBtn.appendChild(codeBtnText);
           codeBtn.addEventListener('click',function(e){e.stopPropagation();});
           actions.appendChild(codeBtn);
@@ -1058,19 +961,7 @@
       });
 
       projectsGrid.appendChild(card);
-      projectCardNodes.push({
-        base:item,
-        card:card,
-        img:img,
-        badgeEl:badgeEl,
-        mobileTitle:mobileTitle,
-        titleEl:titleEl,
-        catEl:catEl,
-        descEl:descEl,
-        liveBtn:liveBtn,
-        codeBtn:codeBtn,
-        codeBtnText:codeBtnText
-      });
+      projectCardNodes.push({card:card});
     });
 
     if(projectCardNodes.length){
@@ -1105,21 +996,15 @@
   }
 
   var certSection=document.getElementById('certifications');
-  var certNodes=[];
   if(certSection){
     var certTrack=document.getElementById('cert-track');
-    var initCertDict=(dictMap[currentLang]&&dictMap[currentLang].certifications)||{};
-    var initCertItems=initCertDict.items||[];
     if(certTrack&&CERTIFICATIONS_DATA.length){
       certTrack.textContent='';
       for(var copyIdx=0;copyIdx<2;copyIdx++){
         var ul=document.createElement('ul');
         ul.className='cert-group';
         if(copyIdx===1){ul.setAttribute('aria-hidden','true');}
-        CERTIFICATIONS_DATA.forEach(function(item,idx){
-          var tr=currentLang==='am'?initCertItems[idx]:null;
-          var courseText=(tr&&tr.course)||item.course;
-
+        CERTIFICATIONS_DATA.forEach(function(item){
           var li=document.createElement('li');
           li.className='cert-card';
 
@@ -1132,13 +1017,12 @@
 
           var courseEl=document.createElement('h3');
           courseEl.className='cert-course';
-          courseEl.textContent=courseText;
+          courseEl.textContent=item.course;
 
           meta.appendChild(provEl);
           meta.appendChild(courseEl);
           li.appendChild(meta);
           ul.appendChild(li);
-          certNodes.push({courseEl:courseEl,idx:idx,base:item});
         });
         certTrack.appendChild(ul);
       }
@@ -1146,7 +1030,6 @@
   }
 
   var testimonialsSection=document.getElementById('testimonials');
-  var testimonialNodes=[];
   var testimonialDots=[];
   if(testimonialsSection){
     var testimonialsShell=testimonialsSection.querySelector('.testimonials-shell');
@@ -1155,8 +1038,6 @@
     var sliderStatus=document.getElementById('slider-status');
     var prevTestBtn=document.getElementById('test-prev');
     var nextTestBtn=document.getElementById('test-next');
-    var initTDict=(dictMap[currentLang]&&dictMap[currentLang].testimonials)||{};
-    var initTItems=initTDict.items||[];
     var activeSlide=0;
     var SWIPE_THRESHOLD=45;
     var cardEls=[];
@@ -1195,11 +1076,6 @@
       sliderStack.textContent='';
       if(sliderDots){sliderDots.textContent='';}
       TESTIMONIALS_DATA.forEach(function(item,idx){
-        var tr=currentLang==='am'?initTItems[idx]:null;
-        var quoteText=(tr&&tr.quote)||item.quote;
-        var nameText=(tr&&tr.name)||item.name;
-        var roleText=(tr&&tr.role)||item.role;
-
         var figure=document.createElement('figure');
         figure.className='quote-card';
         figure.setAttribute('data-stack-pos',String(idx));
@@ -1207,16 +1083,16 @@
         figure.tabIndex=idx===0?0:-1;
 
         var bq=document.createElement('blockquote');
-        bq.textContent='“'+quoteText+'”';
+        bq.textContent='“'+item.quote+'”';
 
         var cap=document.createElement('figcaption');
         var authorEl=document.createElement('span');
         authorEl.className='quote-author';
-        authorEl.textContent=nameText;
+        authorEl.textContent=item.name;
 
         var roleEl=document.createElement('span');
         roleEl.className='quote-role';
-        roleEl.textContent=roleText;
+        roleEl.textContent=item.role;
 
         cap.appendChild(authorEl);
         cap.appendChild(roleEl);
@@ -1228,14 +1104,13 @@
         });
         sliderStack.appendChild(figure);
         cardEls.push(figure);
-        testimonialNodes.push({bq:bq,authorEl:authorEl,roleEl:roleEl,base:item});
 
         if(sliderDots){
           var dot=document.createElement('button');
           dot.className='slider-dot'+(idx===0?' is-active':'');
           dot.type='button';
           dot.setAttribute('aria-pressed',idx===0?'true':'false');
-          dot.setAttribute('aria-label',(initTDict.dotLabel||'Testimonial')+' '+(idx+1));
+          dot.setAttribute('aria-label','Testimonial '+(idx+1));
           dot.addEventListener('click',function(){goSlide(idx);});
           sliderDots.appendChild(dot);
           testimonialDots.push(dot);
@@ -1327,14 +1202,19 @@
     }
   }
 
-  var getDict=function(){
-    return dictMap[currentLang]||dictMap.en;
+  var CONTACT_MESSAGES={
+    submit:'Send message',
+    sending:'Sending...',
+    errName:'Please enter your name (at least 2 characters).',
+    errEmail:'Please enter a valid email address.',
+    errMessage:'Please enter a message (at least 10 characters).',
+    errForm:'Please fix the highlighted fields before sending.',
+    success:'Thanks! Your message has been sent.',
+    errSend:'Something went wrong. Please try again or email me at yonaszerfu5@gmail.com'
   };
 
   var contactForm=document.getElementById('contact-form');
   var validateContactForm=null;
-  var formStatusKey='';
-  var syncContactStatusLang=null;
   if(contactForm){
     var nameInput=document.getElementById('cf-name');
     var emailInput=document.getElementById('cf-email');
@@ -1351,22 +1231,16 @@
       else{input.removeAttribute('aria-invalid');}
     };
 
-    syncContactStatusLang=function(d){
-      if(!formStatus||!formStatusKey||!d||!d.contact){return;}
-      formStatus.textContent=d.contact[formStatusKey]||'';
-    };
-
     validateContactForm=function(){
-      var c=getDict().contact;
       var ok=true;
       if(nameInput.value.trim().length<2){
-        setErr(nameInput,nameErr,c.errName);ok=false;
+        setErr(nameInput,nameErr,CONTACT_MESSAGES.errName);ok=false;
       }else{setErr(nameInput,nameErr,'');}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim())){
-        setErr(emailInput,emailErr,c.errEmail);ok=false;
+        setErr(emailInput,emailErr,CONTACT_MESSAGES.errEmail);ok=false;
       }else{setErr(emailInput,emailErr,'');}
       if(msgInput.value.trim().length<10){
-        setErr(msgInput,msgErr,c.errMessage);ok=false;
+        setErr(msgInput,msgErr,CONTACT_MESSAGES.errMessage);ok=false;
       }else{setErr(msgInput,msgErr,'');}
       return ok;
     };
@@ -1379,17 +1253,14 @@
 
     contactForm.addEventListener('submit',function(e){
       e.preventDefault();
-      var c=getDict().contact;
       if(!validateContactForm()){
-        formStatusKey='errForm';
         formStatus.setAttribute('data-state','error');
-        formStatus.textContent=c.errForm;
+        formStatus.textContent=CONTACT_MESSAGES.errForm;
         return;
       }
       var action=contactForm.getAttribute('action')||'https://formspree.io/f/myejzwdg';
       submitBtn.disabled=true;
-      submitBtn.textContent=c.sending;
-      formStatusKey='';
+      submitBtn.textContent=CONTACT_MESSAGES.sending;
       formStatus.removeAttribute('data-state');
       formStatus.textContent='';
 
@@ -1403,16 +1274,14 @@
         setErr(nameInput,nameErr,'');
         setErr(emailInput,emailErr,'');
         setErr(msgInput,msgErr,'');
-        formStatusKey='success';
         formStatus.setAttribute('data-state','success');
-        formStatus.textContent=getDict().contact.success;
+        formStatus.textContent=CONTACT_MESSAGES.success;
       }).catch(function(){
-        formStatusKey='errSend';
         formStatus.setAttribute('data-state','error');
-        formStatus.textContent=getDict().contact.errSend;
+        formStatus.textContent=CONTACT_MESSAGES.errSend;
       }).finally(function(){
         submitBtn.disabled=false;
-        submitBtn.innerHTML='<span data-i18n="contact.submit">'+getDict().contact.submit+'</span> <span class="btn-arrow" aria-hidden="true">→</span>';
+        submitBtn.innerHTML='<span>'+CONTACT_MESSAGES.submit+'</span> <span class="btn-arrow" aria-hidden="true">→</span>';
       });
     });
   }
@@ -1459,10 +1328,7 @@
     siteHeader.setAttribute('data-menu',menuOpen?'open':'closed');
     root.classList.toggle('is-menu-open',menuOpen);
     menuToggle.setAttribute('aria-expanded',menuOpen?'true':'false');
-    var d=getDict();
-    var openLabel=(d&&d.nav&&d.nav.menuOpenAria)||'Open menu';
-    var closeLabel=(d&&d.nav&&d.nav.menuCloseAria)||'Close menu';
-    menuToggle.setAttribute('aria-label',menuOpen?closeLabel:openLabel);
+    menuToggle.setAttribute('aria-label',menuOpen?'Close menu':'Open menu');
 
     if(menuOpen){
       prevBodyOverflow=document.body.style.overflow;
@@ -1619,7 +1485,6 @@
   if(siteHeader&&primaryNav){
     syncNavLayout();
     window.addEventListener('resize',scheduleNavLayout,{passive:true});
-    window.addEventListener('lang:change',scheduleNavLayout);
     if(document.fonts&&document.fonts.ready){
       document.fonts.ready.then(scheduleNavLayout,function(){});
     }
@@ -1976,155 +1841,9 @@
     }
   }
 
-  function lookup(obj,path){
-    var parts=path.split('.');
-    var cur=obj;
-    for(var p=0;p<parts.length;p++){
-      if(cur==null){return undefined;}
-      cur=cur[parts[p]];
-    }
-    return cur;
-  }
-
-  function applyLanguage(lang){
-    var d=dictMap[lang]||dictMap.en;
-    if(!d){return;}
-    currentLang=lang;
-    root.setAttribute('lang',lang);
-    var is404=document.body&&document.body.getAttribute('data-page')==='404';
-    document.title=is404?d.notFound.title:d.meta.title;
-    var metaDesc=document.querySelector('meta[name="description"]');
-    if(metaDesc){metaDesc.setAttribute('content',d.meta.description);}
-
-    document.querySelectorAll('[data-i18n]').forEach(function(node){
-      var val=lookup(d,node.getAttribute('data-i18n'));
-      if(typeof val==='string'){node.textContent=val;}
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(node){
-      var val=lookup(d,node.getAttribute('data-i18n-placeholder'));
-      if(typeof val==='string'){node.setAttribute('placeholder',val);}
-    });
-    document.querySelectorAll('[data-i18n-aria-label]').forEach(function(node){
-      var val=lookup(d,node.getAttribute('data-i18n-aria-label'));
-      if(typeof val==='string'){node.setAttribute('aria-label',val);}
-    });
-    if(courseRowNodes.length&&d.courses){
-      var courseNames=d.courses.names||{};
-      var gradePrefix=d.courses.gradeSrPrefix||'Grade';
-      courseRowNodes.forEach(function(node){
-        node.nameEl.textContent=courseNames[node.name]||node.name;
-        node.srEl.textContent=gradePrefix+' '+node.grade;
-      });
-    }
-    if(langBtn){
-      langBtn.textContent=d.nav.langLabel;
-      langBtn.setAttribute('aria-label',d.nav.langAria);
-    }
-    if(menuToggle&&d.nav){
-      menuToggle.setAttribute('aria-label',menuOpen?d.nav.menuCloseAria:d.nav.menuOpenAria);
-    }
-    if(eduNodes.length){
-      var isEduAm=lang==='am';
-      eduNodes.forEach(function(node){
-        node.schoolEl.textContent=(isEduAm&&node.base.schoolAm)||node.base.school;
-        node.titleEl.textContent=(isEduAm&&node.base.titleAm)||node.base.title;
-        if(node.detailEl){node.detailEl.textContent=(isEduAm&&node.base.detailAm)||node.base.detail;}
-        if(node.badgeEl){node.badgeEl.textContent=isEduAm?'አሁን':'Present';}
-      });
-    }
-    if(infoCardNodes.length){
-      infoCardNodes.forEach(function(node){
-        var am=lang==='am';
-        node.labelEl.textContent=(am&&node.base.labelAm)||node.base.label;
-        node.titleEl.textContent=(am&&node.base.titleAm)||node.base.title;
-        node.descEl.textContent=(am&&node.base.descriptionAm)||node.base.description;
-      });
-    }
-    if(certNodes.length){
-      var cItems=(d.certifications&&d.certifications.items)||[];
-      certNodes.forEach(function(node){
-        var tr=lang==='am'?cItems[node.idx]:null;
-        node.courseEl.textContent=(tr&&tr.course)||node.base.course;
-      });
-    }
-    if(testimonialNodes.length){
-      var tItems=(d.testimonials&&d.testimonials.items)||[];
-      var tDotLabel=(d.testimonials&&d.testimonials.dotLabel)||'Testimonial';
-      testimonialNodes.forEach(function(node,idx){
-        var tr=lang==='am'?tItems[idx]:null;
-        var quoteText=(tr&&tr.quote)||node.base.quote;
-        var nameText=(tr&&tr.name)||node.base.name;
-        var roleText=(tr&&tr.role)||node.base.role;
-        node.bq.textContent='“'+quoteText+'”';
-        if(node.authorEl){node.authorEl.textContent=nameText;}
-        node.roleEl.textContent=roleText;
-      });
-      testimonialDots.forEach(function(dot,idx){
-        dot.setAttribute('aria-label',tDotLabel+' '+(idx+1));
-      });
-    }
-    if(processCardNodes.length){
-      var pCards=(d.process&&d.process.cards)||[];
-      processCardNodes.forEach(function(node,idx){
-        var tr=lang==='am'?pCards[idx]:null;
-        node.h3.textContent=(tr&&tr.title)||node.base.title;
-        node.p.textContent=(tr&&tr.text)||node.base.text;
-      });
-    }
-    if(serviceTileNodes.length){
-      var wItems=(d.work&&d.work.items)||[];
-      serviceTileNodes.forEach(function(node,idx){
-        var tr=lang==='am'?wItems[idx]:null;
-        node.h3.textContent=(tr&&tr.name)||node.base.name;
-        node.p.textContent=(tr&&tr.offer)||node.base.offer;
-      });
-    }
-    if(projectCardNodes.length){
-      var pDict=d.projects||{};
-      var liveLabel=pDict.viewLiveAria||'View live';
-      var githubLabel=pDict.githubLabel||'GitHub';
-      projectCardNodes.forEach(function(node){
-        var loc=getLocalizedProject(node.base,lang);
-        node.img.alt=loc.title;
-        if(node.badgeEl){node.badgeEl.textContent=loc.badge;}
-        node.mobileTitle.textContent=loc.title;
-        node.titleEl.textContent=loc.title;
-        if(node.catEl){node.catEl.textContent=loc.category;}
-        if(node.descEl){node.descEl.textContent=loc.description;}
-        if(node.liveBtn){
-          node.liveBtn.setAttribute('aria-label',liveLabel+': '+loc.title);
-          node.liveBtn.title=liveLabel;
-        }
-        if(node.codeBtn){
-          node.codeBtn.setAttribute('aria-label','View '+loc.title+' on GitHub');
-          node.codeBtn.title='View '+loc.title+' on GitHub';
-          if(node.codeBtnText){node.codeBtnText.textContent=githubLabel;}
-        }
-      });
-    }
-    if(validateContactForm&&document.querySelector('[aria-invalid="true"]')){
-      validateContactForm();
-    }
-    if(syncContactStatusLang){
-      syncContactStatusLang(d);
-    }
-    renderHeroNameLetters(d.hero.name);
-    setRoleList(d.hero.roles);
-    resetStatusBadge(d.hero.statusWords);
-    window.dispatchEvent(new CustomEvent('lang:change',{detail:{lang:lang,dict:d}}));
-  }
-
-  if(langBtn){
-    langBtn.addEventListener('click',function(){
-      var next=currentLang==='en'?'am':'en';
-      try{localStorage.setItem('lang',next);}catch(e){}
-      finishHeroIntroNow();
-      applyLanguage(next);
-    });
-  }
-
-  applyLanguage(currentLang);
-  root.removeAttribute('data-i18n-pending');
+  renderHeroNameLetters('Yonas Zerfu');
+  setRoleList(roleList);
+  resetStatusBadge(statusWords);
   if(!introActive){
     if(motionQuery.matches){
       finishHeroIntroNow();

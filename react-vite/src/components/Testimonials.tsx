@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import SectionHeadingIcon from './SectionHeadingIcon'
-import type { CSSVarStyle, Language, TestimonialsContent } from '../types/portfolio'
+import type { CSSVarStyle, TestimonialsContent } from '../types/portfolio'
 
 export interface TestimonialEntry {
   quote: string
@@ -34,10 +34,9 @@ const SWIPE_THRESHOLD = 45
 
 interface TestimonialsProps {
   testimonials: TestimonialsContent
-  lang: Language
 }
 
-export default function Testimonials({ testimonials, lang }: TestimonialsProps) {
+export default function Testimonials({ testimonials }: TestimonialsProps) {
   const [slide, setSlide] = useState<number>(0)
   const [dragX, setDragX] = useState<number>(0)
   const [isDragging, setIsDragging] = useState<boolean>(false)
@@ -210,10 +209,6 @@ export default function Testimonials({ testimonials, lang }: TestimonialsProps) 
             onLostPointerCapture={finishDrag}
           >
             {items.map((item, idx) => {
-              const tr = lang === 'am' ? testimonials.items[idx] : undefined
-              const quoteText = tr?.quote || item.quote
-              const nameText = tr?.name || item.name
-              const roleText = tr?.role || item.role
               const pos = (idx - slide + items.length) % items.length
               const isFront = pos === 0
               const stackStyle: CSSVarStyle | undefined = isFront
@@ -233,10 +228,10 @@ export default function Testimonials({ testimonials, lang }: TestimonialsProps) 
                   tabIndex={isFront ? 0 : -1}
                   onClick={!isFront ? () => goSlide(idx) : undefined}
                 >
-                  <blockquote>“{quoteText}”</blockquote>
+                  <blockquote>“{item.quote}”</blockquote>
                   <figcaption>
-                    <span className="quote-author">{nameText}</span>
-                    <span className="quote-role">{roleText}</span>
+                    <span className="quote-author">{item.name}</span>
+                    <span className="quote-role">{item.role}</span>
                   </figcaption>
                 </figure>
               )

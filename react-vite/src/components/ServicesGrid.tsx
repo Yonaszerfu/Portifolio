@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import SectionHeadingIcon from './SectionHeadingIcon'
-import type { CSSVarStyle, Language, ServiceItem, WorkContent } from '../types/portfolio'
+import type { CSSVarStyle, ServiceItem, WorkContent } from '../types/portfolio'
 
 // Services tiles — edit, add, or remove { name, offer } items below to update the Services grid
 const SERVICES_DATA: ServiceItem[] = [
@@ -24,10 +24,9 @@ const SERVICES_DATA: ServiceItem[] = [
 
 interface ServicesGridProps {
   work: WorkContent
-  lang: Language
 }
 
-export default function ServicesGrid({ work, lang }: ServicesGridProps) {
+export default function ServicesGrid({ work }: ServicesGridProps) {
   const [visible, setVisible] = useState<boolean>(() =>
     typeof window !== 'undefined' &&
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -86,9 +85,6 @@ export default function ServicesGrid({ work, lang }: ServicesGridProps) {
         <div className="services-card" role="group" aria-label={work.heading}>
           <ul className="services-grid-list">
             {SERVICES_DATA.map((item, idx) => {
-              const tr = lang === 'am' ? work.items[idx] : undefined
-              const name = tr?.name || item.name
-              const offer = tr?.offer || item.offer
               const tileStyle: CSSVarStyle = { '--i': idx }
 
               return (
@@ -98,8 +94,8 @@ export default function ServicesGrid({ work, lang }: ServicesGridProps) {
                   tabIndex={0}
                   style={tileStyle}
                 >
-                  <h3>{name}</h3>
-                  <p className="services-offer">{offer}</p>
+                  <h3>{item.name}</h3>
+                  <p className="services-offer">{item.offer}</p>
                 </li>
               )
             })}

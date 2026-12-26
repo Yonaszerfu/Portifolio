@@ -15,7 +15,6 @@ interface HeaderProps {
   onActiveSectionChange: (id: string) => void
   menuOpen: boolean
   onMenuOpenChange: (open: boolean) => void
-  onToggleLang: () => void
   onToggleTheme: () => void
 }
 
@@ -26,7 +25,6 @@ export default function Header({
   onActiveSectionChange,
   menuOpen,
   onMenuOpenChange,
-  onToggleLang,
   onToggleTheme,
 }: HeaderProps) {
   const headerRef = useRef<HTMLElement | null>(null)
@@ -455,9 +453,6 @@ export default function Header({
             </div>
           </div>
           <div ref={actionsRef} className="nav-actions">
-            <button id="lang" type="button" aria-label={nav.langAria} onClick={onToggleLang}>
-              {nav.langLabel}
-            </button>
             <button
               id="theme"
               type="button"

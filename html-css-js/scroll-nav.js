@@ -49,15 +49,6 @@
   };
 
   var motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var dictMap=window.PORTFOLIO_TRANSLATIONS||{};
-  var getLang=function(){
-    var l=document.documentElement.getAttribute('lang');
-    return l==='am'?'am':'en';
-  };
-  var getScrollDict=function(lang){
-    var d=dictMap[lang]||dictMap.en||{};
-    return d.scrollNav||{};
-  };
 
   var activeSections=SCROLL_NAV_SECTIONS.map(function(item){
     var target=item.id==='top'
@@ -256,26 +247,18 @@
   }
   syncMenuState();
 
-  var applyLabels=function(lang){
-    var sDict=getScrollDict(lang);
-    var secLabels=sDict.sections||{};
-    navEl.setAttribute('aria-label',sDict.aria||'Page sections');
-    topBtn.setAttribute('aria-label',sDict.backTopAria||'Back to top');
-    var availText=sDict.available||'Available';
-    statusDot.title=availText;
-    statusSr.textContent=availText;
+  var applyLabels=function(){
+    navEl.setAttribute('aria-label','Page sections');
+    topBtn.setAttribute('aria-label','Back to top');
+    statusDot.title='Available';
+    statusSr.textContent='Available';
     itemRefs.forEach(function(item){
-      var text=secLabels[item.id]||item.baseLabel;
-      item.link.setAttribute('aria-label',text);
-      item.tooltip.textContent=text;
+      item.link.setAttribute('aria-label',item.baseLabel);
+      item.tooltip.textContent=item.baseLabel;
     });
   };
 
-  window.addEventListener('lang:change',function(e){
-    applyLabels((e.detail&&e.detail.lang)||getLang());
-  });
-
-  applyLabels(getLang());
+  applyLabels();
   setActiveSection('top');
   updateScrollState();
 })();

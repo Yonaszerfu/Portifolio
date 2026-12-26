@@ -1,5 +1,5 @@
 import SectionHeadingIcon from './SectionHeadingIcon'
-import type { CertificationItem, CertificationsContent, Language } from '../types/portfolio'
+import type { CertificationItem, CertificationsContent } from '../types/portfolio'
 
 // Certifications data — add, remove, or edit certificates here
 const CERTIFICATIONS_DATA: CertificationItem[] = [
@@ -12,10 +12,9 @@ const CERTIFICATIONS_DATA: CertificationItem[] = [
 
 interface CertificationsProps {
   certifications: CertificationsContent
-  lang: Language
 }
 
-export default function Certifications({ certifications, lang }: CertificationsProps) {
+export default function Certifications({ certifications }: CertificationsProps) {
   return (
     <section id="certifications" aria-labelledby="certifications-heading">
       <div className="wrap">
@@ -32,22 +31,17 @@ export default function Certifications({ certifications, lang }: CertificationsP
                 className="cert-group"
                 aria-hidden={copyIdx === 1 || undefined}
               >
-                {CERTIFICATIONS_DATA.map((item, idx) => {
-                  const tr = lang === 'am' ? certifications.items[idx] : undefined
-                  const courseText = tr?.course || item.course
-
-                  return (
-                    <li
-                      key={`${copyIdx}-${idx}`}
-                      className="cert-card"
-                    >
-                      <div className="cert-meta">
-                        <span className="cert-provider">{item.provider}</span>
-                        <h3 className="cert-course">{courseText}</h3>
-                      </div>
-                    </li>
-                  )
-                })}
+                {CERTIFICATIONS_DATA.map((item, idx) => (
+                  <li
+                    key={`${copyIdx}-${idx}`}
+                    className="cert-card"
+                  >
+                    <div className="cert-meta">
+                      <span className="cert-provider">{item.provider}</span>
+                      <h3 className="cert-course">{item.course}</h3>
+                    </div>
+                  </li>
+                ))}
               </ul>
             ))}
           </div>

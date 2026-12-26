@@ -1,14 +1,13 @@
 import FadeIn from './FadeIn'
 import InfoCards from './InfoCards'
 import SectionHeadingIcon from './SectionHeadingIcon'
-import type { AboutContent, Language } from '../types/portfolio'
+import type { AboutContent } from '../types/portfolio'
 
 interface AboutProps {
   about: AboutContent
-  lang?: Language
 }
 
-export default function About({ about, lang = 'en' }: AboutProps) {
+export default function About({ about }: AboutProps) {
   return (
     <section id="about" aria-labelledby="about-heading">
       <FadeIn className="wrap about">
@@ -19,7 +18,7 @@ export default function About({ about, lang = 'en' }: AboutProps) {
         <div className="about-body">
           <p>{about.p1}</p>
         </div>
-        <InfoCards lang={lang} />
+        <InfoCards />
       </FadeIn>
     </section>
   )

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSVarStyle, Language, ProcessCardItem, ProcessContent } from '../types/portfolio'
+import type { CSSVarStyle, ProcessCardItem, ProcessContent } from '../types/portfolio'
 
 // Stack & Process cards — add, remove, or edit card titles and descriptions here
 const PROCESS_CARDS: ProcessCardItem[] = [
@@ -19,10 +19,9 @@ const PROCESS_CARDS: ProcessCardItem[] = [
 
 interface ProcessSectionProps {
   process: ProcessContent
-  lang: Language
 }
 
-export default function ProcessSection({ process, lang }: ProcessSectionProps) {
+export default function ProcessSection({ process }: ProcessSectionProps) {
   const [visible, setVisible] = useState<boolean>(() =>
     typeof window !== 'undefined' &&
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -82,12 +81,11 @@ export default function ProcessSection({ process, lang }: ProcessSectionProps) {
         <div className="process-content">
           <ul className="process-cards">
             {PROCESS_CARDS.map((card, idx) => {
-              const tr = lang === 'am' ? process.cards[idx] : undefined
               const style: CSSVarStyle = { '--i': idx }
               return (
                 <li className="process-card" key={card.title} tabIndex={0} style={style}>
-                  <h3>{tr?.title || card.title}</h3>
-                  <p>{tr?.text || card.text}</p>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
                 </li>
               )
             })}

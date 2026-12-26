@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSVarStyle, Language } from '../types/portfolio'
+import type { CSSVarStyle } from '../types/portfolio'
 
 export interface InfoCardItem {
   icon: string
   label: string
-  labelAm: string
   title: string
-  titleAm: string
   description: string
-  descriptionAm: string
 }
 
 // About info cards — edit, add, or remove items below to update the 2x2 grid in About
@@ -16,46 +13,30 @@ export const INFO_CARDS: InfoCardItem[] = [
   {
     icon: 'location.png',
     label: 'LOCATION',
-    labelAm: 'አድራሻ',
     title: 'Dire Dawa',
-    titleAm: 'ድሬዳዋ',
     description: 'Ethiopia',
-    descriptionAm: 'ኢትዮጵያ',
   },
   {
     icon: 'language.png',
     label: 'LANGUAGES',
-    labelAm: 'ቋንቋዎች',
     title: 'English · Amharic',
-    titleAm: 'እንግሊዝኛ · አማርኛ',
     description: 'Af-Somali · Oromifa',
-    descriptionAm: 'Af-Somali · Oromifa',
   },
   {
     icon: 'graduation-hat.png',
     label: 'EDUCATION',
-    labelAm: 'ትምህርት',
     title: 'Dire Dawa University',
-    titleAm: 'ድሬዳዋ ዩኒቨርሲቲ',
     description: 'BSc in Information Technology',
-    descriptionAm: 'በኢንፎርሜሽን ቴክኖሎጂ BSc ዲግሪ',
   },
   {
     icon: 'status.png',
     label: 'STATUS',
-    labelAm: 'ሁኔታ',
     title: 'Open to Work',
-    titleAm: 'ለሥራ ዝግጁ',
     description: 'Freelance & full-time · Remote',
-    descriptionAm: 'ፍሪላንስ እና የሙሉ ጊዜ · የርቀት ሥራ',
   },
 ]
 
-interface InfoCardsProps {
-  lang?: Language
-}
-
-export default function InfoCards({ lang = 'en' }: InfoCardsProps) {
+export default function InfoCards() {
   const listRef = useRef<HTMLUListElement | null>(null)
   const [revealed, setRevealed] = useState(false)
   const [hiddenIcons, setHiddenIcons] = useState<Record<number, boolean>>({})
@@ -94,8 +75,6 @@ export default function InfoCards({ lang = 'en' }: InfoCardsProps) {
     }
   }, [])
 
-  const isAm = lang === 'am'
-
   return (
     <ul
       ref={listRef}
@@ -104,9 +83,6 @@ export default function InfoCards({ lang = 'en' }: InfoCardsProps) {
       data-reveal={revealed ? 'visible' : 'pending'}
     >
       {INFO_CARDS.map((item, idx) => {
-        const label = isAm ? item.labelAm : item.label
-        const title = isAm ? item.titleAm : item.title
-        const description = isAm ? item.descriptionAm : item.description
         const itemStyle: CSSVarStyle = { '--i': idx }
 
         return (
@@ -128,9 +104,9 @@ export default function InfoCards({ lang = 'en' }: InfoCardsProps) {
                 setHiddenIcons((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
               }
             />
-            <span className="info-card-label">{label}</span>
-            <h3 className="info-card-title">{title}</h3>
-            <p className="info-card-desc">{description}</p>
+            <span className="info-card-label">{item.label}</span>
+            <h3 className="info-card-title">{item.title}</h3>
+            <p className="info-card-desc">{item.description}</p>
           </li>
         )
       })}

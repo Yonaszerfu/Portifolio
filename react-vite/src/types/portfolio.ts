@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react'
 
 export type ThemeMode = 'light' | 'dark'
-export type Language = 'en' | 'am'
 
 export type CSSVarStyle = CSSProperties & Record<`--${string}`, string | number>
 
@@ -28,8 +27,6 @@ export interface NavContent {
   themeAria: string
   menuOpenAria: string
   menuCloseAria: string
-  langLabel: string
-  langAria: string
 }
 
 export interface HeroContent {
@@ -99,7 +96,7 @@ export interface WorkContent {
   items: ServiceTranslationItem[]
 }
 
-export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Design' | 'ፍሮንትኤንድ' | 'ባክኤንድ' | 'ዳታቤዝ' | 'ዲዛይን'
+export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Design'
 
 export interface SkillGroup {
   icon: string
@@ -249,8 +246,6 @@ export interface TranslationContent {
   intro: IntroContent
   scrollNav: ScrollNavContent
 }
-
-export type TranslationsMap = Record<Language, TranslationContent>
 
 export type SocialIconName = 'telegram' | 'github' | 'email' | 'phone' | 'linkedin'
 
