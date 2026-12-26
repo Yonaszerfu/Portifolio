@@ -872,6 +872,7 @@
       SERVICES_DATA.forEach(function(item,idx){
         var card=document.createElement('article');
         card.className='skill-card service-card';
+        card.tabIndex=0;
         card.style.setProperty('--i',String(idx));
 
         var head=document.createElement('div');

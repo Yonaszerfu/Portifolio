@@ -258,6 +258,7 @@ export default function ServicesGrid({ work }: ServicesGridProps) {
                 <article
                   key={item.title}
                   data-card-idx={idx}
+                  tabIndex={0}
                   className={`skill-card service-card${tappedCard === idx ? ' is-tapped' : ''}`}
                   style={cardStyle}
                 >
