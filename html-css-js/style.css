@@ -578,30 +578,35 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 @media (min-width:801px){
   .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 }
-.skill-card{min-width:0;padding:24px;border:1px solid var(--skill-card-border);border-radius:18px;background:var(--skill-card-bg);box-shadow:var(--skill-card-shadow);display:flex;flex-direction:column;gap:18px;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .28s ease}
-.skill-card[data-reveal="pending"]{opacity:0;transform:scale(.6)}
-.skill-card[data-reveal="visible"]{animation:skillCardZoomIn .7s cubic-bezier(.22,1,.36,1) var(--card-delay,0s) backwards}
+.skill-card{min-width:0;padding:24px;border:1px solid var(--skill-card-border);border-radius:18px;background:var(--skill-card-bg);box-shadow:var(--skill-card-shadow);display:flex;flex-direction:column;gap:18px}
+#stack .skill-card{position:relative;overflow:hidden;transition:opacity .55s cubic-bezier(.22,1,.36,1) var(--card-delay,0s),transform .55s cubic-bezier(.22,1,.36,1) var(--card-delay,0s),border-color .25s ease}
+#stack .skill-card .skill-card-head,#stack .skill-tags{position:relative;z-index:1}
+#stack .skill-card::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-65%;width:55%;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 0%,color-mix(in srgb,var(--skill-accent) 16%,transparent) 45%,color-mix(in srgb,var(--skill-accent) 26%,transparent) 50%,color-mix(in srgb,var(--skill-accent) 16%,transparent) 55%,transparent 100%);opacity:0;transform:translateX(0) skewX(-18deg);animation:serviceCardSweep 8s ease-in-out calc(var(--skill-i,0) * 1.2s) infinite}
+#stack .skill-card[data-reveal="pending"]{opacity:0;transform:translateY(22px)}
+#stack .skill-card[data-reveal="visible"]{opacity:1;transform:translateY(0)}
 .skill-card-head{display:flex;align-items:center;gap:14px;min-width:0}
 .skill-card-icon{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--skill-card-border);background:var(--skill-icon-bg);color:var(--skill-accent);font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:1.12rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+#stack .skill-card-icon{animation:serviceIconFloat 3s ease-in-out calc(var(--skill-i,0) * 0.25s) infinite}
+.skill-card-glyph{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#stack:not([data-in-view="true"]) .skill-card-icon,#stack:not([data-in-view="true"]) .skill-card::after{animation-play-state:paused}
 .skill-card-titles{min-width:0;flex:1 1 auto}
 .skill-card-title{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:clamp(1.12rem,1.7vw,1.26rem);line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:var(--skill-title);overflow-wrap:break-word;transition:color .22s ease}
+#stack .skill-card-title{transition:none}
 .skill-card-label{margin:0;font-family:var(--body);font-size:.92rem;line-height:1.42;color:var(--skill-desc);overflow-wrap:break-word}
 .skill-tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
 .skill-tag{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 13px;border-radius:999px;border:1px solid var(--skill-card-border);background:var(--skill-tag-bg);color:var(--skill-title);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.85rem;font-weight:500;line-height:1.3;overflow-wrap:anywhere;transition:color .22s ease,transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,background-color .22s ease}
 .skill-card[data-reveal="pending"] .skill-tag{opacity:0;transform:scale(.72)}
-.skill-card[data-reveal="visible"] .skill-tag{animation:skillTagPopIn .38s cubic-bezier(.34,1.56,.64,1) calc(var(--card-delay,0s) + .42s + var(--tag-i,0) * .065s) backwards}
+.skill-card[data-reveal="visible"] .skill-tag{animation:skillTagPopIn .38s cubic-bezier(.34,1.56,.64,1) calc(var(--card-delay,0s) + .35s + var(--tag-i,0) * .065s) backwards}
 .skill-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--skill-accent);flex:none}
-.skill-card:active,.skill-card.is-tapped{transform:translateY(-5px);border-color:var(--skill-accent);box-shadow:var(--skill-card-shadow-hover)}
-.skill-card:active .skill-card-title,.skill-card.is-tapped .skill-card-title{color:var(--skill-accent)}
+#stack .skill-card:active,#stack .skill-card.is-tapped{transform:translateY(-5px);border-color:var(--skill-accent);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease;transition-delay:0ms}
+#stack .skill-card:active .skill-card-title,#stack .skill-card.is-tapped .skill-card-title{color:var(--skill-accent)}
+#stack .skill-card:active .skill-card-glyph,#stack .skill-card.is-tapped .skill-card-glyph{animation:serviceIconSpin .65s cubic-bezier(.22,1,.36,1) 1}
 .skill-tag:active,.skill-tag.is-tapped{color:var(--skill-accent);transform:scale(1.06);border-color:var(--skill-accent);background:var(--skill-tag-bg-hover)}
 @media (hover: hover){
-  .skill-card:hover{transform:translateY(-5px);border-color:var(--skill-accent);box-shadow:var(--skill-card-shadow-hover)}
-  .skill-card:hover .skill-card-title{color:var(--skill-accent)}
+  #stack .skill-card:hover{transform:translateY(-5px);border-color:var(--skill-accent);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease;transition-delay:0ms}
+  #stack .skill-card:hover .skill-card-title{color:var(--skill-accent)}
+  #stack .skill-card:hover .skill-card-glyph{animation:serviceIconSpin .65s cubic-bezier(.22,1,.36,1) 1}
   .skill-tag:hover{color:var(--skill-accent);transform:scale(1.06);border-color:var(--skill-accent);background:var(--skill-tag-bg-hover)}
-}
-@keyframes skillCardZoomIn{
-  0%{opacity:0;transform:scale(.6)}
-  100%{opacity:1;transform:scale(1)}
 }
 @keyframes skillTagPopIn{
   0%{opacity:0;transform:scale(.72)}
@@ -944,8 +949,8 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .intro-loader,.intro-inner{transition:opacity .25s ease-out}
   html[data-intro="leaving"] .intro-inner{transform:none;filter:none}
   html[data-intro="active"] #site-header,html[data-hero-intro="pending"] #site-header,html[data-hero-intro="play"] #site-header,html[data-intro="active"] .hero-eyebrow,html[data-hero-intro="pending"] .hero-eyebrow,html[data-hero-intro="play"] .hero-eyebrow,html[data-intro="active"] #hero-name,html[data-hero-intro="pending"] #hero-name,html[data-hero-intro="play"] #hero-name,html[data-intro="active"] .hero-photo-wrap,html[data-hero-intro="pending"] .hero-photo-wrap,html[data-hero-intro="play"] .hero-photo-wrap,html[data-intro="active"] .role,html[data-hero-intro="pending"] .role,html[data-hero-intro="play"] .role,html[data-intro="active"] .lede,html[data-hero-intro="pending"] .lede,html[data-hero-intro="play"] .lede,html[data-intro="active"] .hero-main .social-btn,html[data-hero-intro="pending"] .hero-main .social-btn,html[data-hero-intro="play"] .hero-main .social-btn,html[data-intro="active"] .hero-main .btns,html[data-hero-intro="pending"] .hero-main .btns,html[data-hero-intro="play"] .hero-main .btns,html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .char{opacity:1;transform:none;animation:none}
-  html::after,.hero-aura,.status-dot,.menu-email-dot::after,.scroll-nav-top-ring,.back-to-top,.back-to-top.is-visible,.back-to-top::after,.back-to-top.is-visible::after,.hero-photo-float,.hero-photo-glow,.cert-track,.service-card-icon,.service-card::after,.service-card:hover .service-card-icon svg,.service-card:active .service-card-icon svg,.service-card.is-tapped .service-card-icon svg{animation:none}
-  .service-card::after{display:none}
+  html::after,.hero-aura,.status-dot,.menu-email-dot::after,.scroll-nav-top-ring,.back-to-top,.back-to-top.is-visible,.back-to-top::after,.back-to-top.is-visible::after,.hero-photo-float,.hero-photo-glow,.cert-track,.service-card-icon,.service-card::after,.service-card:hover .service-card-icon svg,.service-card:active .service-card-icon svg,.service-card.is-tapped .service-card-icon svg,#stack .skill-card-icon,#stack .skill-card::after,#stack .skill-card:hover .skill-card-glyph,#stack .skill-card:active .skill-card-glyph,#stack .skill-card.is-tapped .skill-card-glyph{animation:none}
+  .service-card::after,#stack .skill-card::after{display:none}
   .menu-email-dot::after{opacity:0;transform:none}
   .cert-track{width:auto;will-change:auto}
   .cert-group[aria-hidden="true"]{display:none}
@@ -964,19 +969,19 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .hero-glow{opacity:.28;transition:none}
   .btn,.btn-arrow,.social-btn,.links a,.logo,.logo::after,.logo-icon,#theme,.menu-btn,.menu-icon span,.nav-menu,.project-card,.project-img,.project-overlay,.project-overlay > *,.project-action-btn,.project-badge,.project-mobile-bar,.edu-item,.edu-item::before,.edu-body,.edu-badge,.course-row,.slider-track,.quote-author::after,.field input,.field textarea,.hero-photo,.scroll-nav-progress,.scroll-nav-item,.scroll-nav-tooltip,.scroll-nav-top{transition:color .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
   body::before,#site-header,.header-progress{transition:none}
-  .info-card,.uni-card,.courses-card,.course-row,.skill-card,.skill-tag,.slider,.quote-card,.slider-btn,.process-card,.scroll-nav-link{transition:border-color .2s ease,color .2s ease,background-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
-  .service-card{transition:border-color .2s ease;transition-delay:0ms}
+  .info-card,.uni-card,.courses-card,.course-row,.skill-tag,.slider,.quote-card,.slider-btn,.process-card,.scroll-nav-link{transition:border-color .2s ease,color .2s ease,background-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
+  .service-card,#stack .skill-card{transition:border-color .2s ease;transition-delay:0ms}
   .quote-card:not([data-stack-pos="0"]) blockquote,.quote-card:not([data-stack-pos="0"]) figcaption,.quote-card[data-stack-pos="0"] blockquote,.quote-card[data-stack-pos="0"] figcaption{transition:none}
   .scroll-nav-icon{transition:opacity .15s ease}
   .slider-dot::after{transition:border-color .25s ease,background-color .25s ease}
-  .skill-card,.skill-card[data-reveal="pending"],.skill-card[data-reveal="visible"],.skill-tag,.skill-card[data-reveal="pending"] .skill-tag,.skill-card[data-reveal="visible"] .skill-tag{opacity:1;transform:none;animation:none}
+  #stack .skill-card,#stack .skill-card[data-reveal="pending"],#stack .skill-card[data-reveal="visible"],.skill-tag,.skill-card[data-reveal="pending"] .skill-tag,.skill-card[data-reveal="visible"] .skill-tag{opacity:1;transform:none;animation:none}
   .nav-menu a[data-section]{transition:color .2s ease,background-color .2s ease}
   .menu-overlay,#site-header.menu-open + .menu-overlay,.menu-icon span,.nav-menu,#site-header.menu-open .nav-menu,header[data-menu="open"] .nav-menu{transition:none;transition-delay:0s}
   .nav-menu,#site-header.menu-open .nav-menu,header[data-menu="open"] .nav-menu{transform:none}
   #site-header .nav-menu a[data-section],:where(#site-header.menu-open) .nav-menu a[data-section],:where(#site-header.menu-open.menu-links-ready) .nav-menu a[data-section],#site-header .menu-email-row,:where(#site-header.menu-open) .menu-email-row{opacity:1;transform:none;transition:color .2s ease,background-color .2s ease;transition-delay:0s}
   .nav-menu a[data-section]::before,.nav-menu a[data-section]::after{transition:opacity .2s ease}
   .courses-icon,.section-heading-icon{transition:none}
-  .section-heading:hover .section-heading-icon,.btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu a[data-section]:hover,.nav-menu a[data-section]:focus-visible,.nav-menu a[data-section]:active,.uni-card:hover,.uni-card:active,.uni-card.is-tapped,.courses-card:hover,.courses-card:hover .courses-icon,.course-row:hover,.course-row:focus-visible,.course-row:active,.skill-card:hover,.skill-card:active,.skill-card.is-tapped,.skill-tag:hover,.skill-tag:active,.skill-tag.is-tapped,.process-card:hover,.process-card:focus-visible,.process-card:active,#work .service-card:hover,#work .service-card:active,#work .service-card.is-tapped,.project-card:hover .project-img,.project-card:focus-within .project-img,.project-card.is-open .project-img,.project-action-btn:hover,.project-action-btn:focus-visible,.edu-body:hover,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
+  .section-heading:hover .section-heading-icon,.btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu a[data-section]:hover,.nav-menu a[data-section]:focus-visible,.nav-menu a[data-section]:active,.uni-card:hover,.uni-card:active,.uni-card.is-tapped,.courses-card:hover,.courses-card:hover .courses-icon,.course-row:hover,.course-row:focus-visible,.course-row:active,#stack .skill-card:hover,#stack .skill-card:active,#stack .skill-card.is-tapped,.skill-tag:hover,.skill-tag:active,.skill-tag.is-tapped,.process-card:hover,.process-card:focus-visible,.process-card:active,#work .service-card:hover,#work .service-card:active,#work .service-card.is-tapped,.project-card:hover .project-img,.project-card:focus-within .project-img,.project-card.is-open .project-img,.project-action-btn:hover,.project-action-btn:focus-visible,.edu-body:hover,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
   .nav-menu a[data-section]:hover::after,.nav-menu a[data-section]:focus-visible::after,.nav-menu a[data-section]:active::after,.nav-menu a[data-section].active::after,.nav-menu a[data-section][aria-current="true"]::after,.nav-menu a[data-section][aria-current="page"]::after{transform:translateY(-50%)}
   @media (min-width:900px){
     #site-header:not(.nav-collapsed) .nav-menu > a[data-section]::after,#site-header:not(.nav-collapsed) .nav-more-btn::after,#site-header:not(.nav-collapsed) .nav-more-menu,#site-header:not(.nav-collapsed) .nav-more-chevron{transition:none}

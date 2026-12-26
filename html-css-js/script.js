@@ -650,6 +650,22 @@
   var stack=document.getElementById('stack');
   if(stack){
     var skillCards=Array.prototype.slice.call(stack.querySelectorAll('.skill-card'));
+    skillCards.forEach(function(card,idx){
+      card.style.setProperty('--skill-i',String(idx));
+    });
+    if('IntersectionObserver' in window){
+      stack.setAttribute('data-in-view','false');
+      var stackLoopObs=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.target===stack){
+            stack.setAttribute('data-in-view',entry.isIntersecting?'true':'false');
+          }
+        });
+      },{threshold:0.05});
+      stackLoopObs.observe(stack);
+    }else{
+      stack.setAttribute('data-in-view','true');
+    }
     if(!motionQuery.matches&&'IntersectionObserver' in window&&skillCards.length){
       var revealedCount=0;
       skillCards.forEach(function(card,idx){
@@ -668,7 +684,7 @@
           return Number(a.getAttribute('data-card-idx'))-Number(b.getAttribute('data-card-idx'));
         });
         batch.forEach(function(card,order){
-          card.style.setProperty('--card-delay',(order*0.2).toFixed(1)+'s');
+          card.style.setProperty('--card-delay',(order*0.14).toFixed(2)+'s');
           card.setAttribute('data-reveal','visible');
           skillObs.unobserve(card);
           revealedCount++;

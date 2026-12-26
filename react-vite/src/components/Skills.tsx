@@ -17,9 +17,13 @@ export default function Skills({ skills }: SkillsProps) {
     const instant = getInstantReveal()
     return Array.from({ length: count }, () => instant)
   })
+  const [inView, setInView] = useState<boolean>(() =>
+    typeof window !== 'undefined' && !('IntersectionObserver' in window)
+  )
   const [delays, setDelays] = useState<number[]>(() => Array.from({ length: count }, () => 0))
   const [tappedCard, setTappedCard] = useState<number | null>(null)
   const [tappedTag, setTappedTag] = useState<string | null>(null)
+  const sectionRef = useRef<HTMLElement | null>(null)
   const cardRefs = useRef<(HTMLElement | null)[]>([])
   const tapTimerRef = useRef<number>(0)
   const tapStartRef = useRef<{ x: number; y: number; id: number } | null>(null)
@@ -108,7 +112,7 @@ export default function Skills({ skills }: SkillsProps) {
         setDelays((prev) => {
           const next = [...prev]
           newlyVisible.forEach((cardIdx, order) => {
-            next[cardIdx] = order * 0.2
+            next[cardIdx] = order * 0.14
           })
           return next
         })
@@ -149,9 +153,33 @@ export default function Skills({ skills }: SkillsProps) {
     }
   }, [count])
 
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || !('IntersectionObserver' in window)) {
+      setInView(true)
+      return
+    }
+
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === el) {
+            setInView(entry.isIntersecting)
+          }
+        })
+      },
+      { threshold: 0.05 }
+    )
+    viewObserver.observe(el)
+
+    return () => viewObserver.disconnect()
+  }, [])
+
   return (
     <section
       id="stack"
+      ref={sectionRef}
+      data-in-view={inView ? 'true' : 'false'}
       aria-labelledby="stack-heading"
       onPointerDown={onStackPointerDown}
       onPointerMove={onStackPointerMove}
@@ -175,7 +203,10 @@ export default function Skills({ skills }: SkillsProps) {
           <div className="skills-grid">
             {skills.groups.map((group, idx) => {
               const isVisible = revealed[idx] ?? false
-              const cardStyle: CSSVarStyle = { '--card-delay': `${(delays[idx] ?? 0).toFixed(1)}s` }
+              const cardStyle: CSSVarStyle = {
+                '--card-delay': `${(delays[idx] ?? 0).toFixed(2)}s`,
+                '--skill-i': idx,
+              }
               return (
                 <article
                   key={idx}
@@ -189,7 +220,7 @@ export default function Skills({ skills }: SkillsProps) {
                 >
                   <div className="skill-card-head">
                     <span className="skill-card-icon" aria-hidden="true">
-                      {group.icon}
+                      <span className="skill-card-glyph">{group.icon}</span>
                     </span>
                     <div className="skill-card-titles">
                       <h4 className="skill-card-title">{group.title}</h4>
