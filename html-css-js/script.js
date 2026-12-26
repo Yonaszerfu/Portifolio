@@ -775,6 +775,61 @@
         li.appendChild(p);
         processCardsList.appendChild(li);
       });
+
+      var activeProcessCard=null;
+      var processTapTimer=0;
+      var processTapStart=null;
+      var clearProcessTap=function(immediate){
+        if(processTapTimer){clearTimeout(processTapTimer);processTapTimer=0;}
+        var el=activeProcessCard;
+        activeProcessCard=null;
+        if(!el){return;}
+        if(immediate){
+          el.classList.remove('is-tapped');
+        }else{
+          processTapTimer=setTimeout(function(){
+            processTapTimer=0;
+            el.classList.remove('is-tapped');
+          },220);
+        }
+      };
+      processCardsList.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse'&&!(window.matchMedia&&window.matchMedia('(hover: none)').matches)){return;}
+        var card=e.target&&e.target.closest?e.target.closest('.process-card'):null;
+        if(!card){return;}
+        clearProcessTap(true);
+        processTapStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+        activeProcessCard=card;
+        card.classList.add('is-tapped');
+      });
+      processCardsList.addEventListener('pointermove',function(e){
+        if(!processTapStart||processTapStart.id!==e.pointerId){return;}
+        if(Math.hypot(e.clientX-processTapStart.x,e.clientY-processTapStart.y)>10){
+          processTapStart=null;
+          clearProcessTap(true);
+        }
+      });
+      processCardsList.addEventListener('pointerup',function(){
+        processTapStart=null;
+        clearProcessTap(false);
+      });
+      processCardsList.addEventListener('pointercancel',function(){
+        processTapStart=null;
+        clearProcessTap(true);
+      });
+    }
+    if('IntersectionObserver' in window){
+      processSection.setAttribute('data-in-view','false');
+      var processLoopObs=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.target===processSection){
+            processSection.setAttribute('data-in-view',entry.isIntersecting?'true':'false');
+          }
+        });
+      },{threshold:0.05});
+      processLoopObs.observe(processSection);
+    }else{
+      processSection.setAttribute('data-in-view','true');
     }
     if(!motionQuery.matches&&'IntersectionObserver' in window){
       processSection.setAttribute('data-reveal','pending');

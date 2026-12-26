@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { CSSVarStyle, ProcessCardItem, ProcessContent } from '../types/portfolio'
 
 // Stack & Process cards — add, remove, or edit card titles and descriptions here
@@ -27,7 +27,84 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       !('IntersectionObserver' in window))
   )
+  const [inView, setInView] = useState<boolean>(() =>
+    typeof window !== 'undefined' && !('IntersectionObserver' in window)
+  )
+  const [tappedCard, setTappedCard] = useState<number | null>(null)
   const sectionRef = useRef<HTMLElement | null>(null)
+  const tapTimerRef = useRef<number>(0)
+  const tapStartRef = useRef<{ x: number; y: number; id: number } | null>(null)
+
+  const clearTap = (immediate: boolean) => {
+    if (tapTimerRef.current) {
+      window.clearTimeout(tapTimerRef.current)
+      tapTimerRef.current = 0
+    }
+    if (immediate) {
+      setTappedCard(null)
+    } else {
+      tapTimerRef.current = window.setTimeout(() => {
+        tapTimerRef.current = 0
+        setTappedCard(null)
+      }, 220)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (tapTimerRef.current) window.clearTimeout(tapTimerRef.current)
+    }
+  }, [])
+
+  const onListPointerDown = (e: PointerEvent<HTMLUListElement>) => {
+    if (e.pointerType === 'mouse' && !window.matchMedia('(hover: none)').matches) return
+    const cardEl = (e.target as HTMLElement | null)?.closest('.process-card') as HTMLElement | null
+    if (!cardEl) return
+    clearTap(true)
+    tapStartRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
+    setTappedCard(Number(cardEl.dataset.cardIdx))
+  }
+
+  const onListPointerMove = (e: PointerEvent<HTMLUListElement>) => {
+    const start = tapStartRef.current
+    if (!start || start.id !== e.pointerId) return
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) {
+      tapStartRef.current = null
+      clearTap(true)
+    }
+  }
+
+  const onListPointerUp = () => {
+    tapStartRef.current = null
+    clearTap(false)
+  }
+
+  const onListPointerCancel = () => {
+    tapStartRef.current = null
+    clearTap(true)
+  }
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || !('IntersectionObserver' in window)) {
+      setInView(true)
+      return
+    }
+
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === el) {
+            setInView(entry.isIntersecting)
+          }
+        })
+      },
+      { threshold: 0.05 }
+    )
+    viewObserver.observe(el)
+
+    return () => viewObserver.disconnect()
+  }, [])
 
   useEffect(() => {
     const el = sectionRef.current
@@ -69,6 +146,7 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
       id="process"
       ref={sectionRef}
       data-reveal={visible ? 'visible' : 'pending'}
+      data-in-view={inView ? 'true' : 'false'}
       aria-labelledby="process-heading"
     >
       <div className="wrap process-layout">
@@ -79,11 +157,23 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
         </div>
 
         <div className="process-content">
-          <ul className="process-cards">
+          <ul
+            className="process-cards"
+            onPointerDown={onListPointerDown}
+            onPointerMove={onListPointerMove}
+            onPointerUp={onListPointerUp}
+            onPointerCancel={onListPointerCancel}
+          >
             {PROCESS_CARDS.map((card, idx) => {
               const style: CSSVarStyle = { '--i': idx }
               return (
-                <li className="process-card" key={card.title} tabIndex={0} style={style}>
+                <li
+                  className={`process-card${tappedCard === idx ? ' is-tapped' : ''}`}
+                  data-card-idx={idx}
+                  key={card.title}
+                  tabIndex={0}
+                  style={style}
+                >
                   <h3>{card.title}</h3>
                   <p>{card.text}</p>
                 </li>
