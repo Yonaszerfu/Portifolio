@@ -74,13 +74,6 @@ export interface UniversityContent {
   gpa: string
 }
 
-export interface CoursesContent {
-  title: string
-  description: string
-  gradeSrPrefix: string
-  names: Record<string, string>
-}
-
 export type ServiceIconName =
   | 'layers'
   | 'phone'
@@ -241,7 +234,6 @@ export interface TranslationContent {
   about: AboutContent
   education: EducationContent
   university: UniversityContent
-  courses: CoursesContent
   work: WorkContent
   skills: SkillsContent
   process: ProcessContent

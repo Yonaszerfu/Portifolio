@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import FadeIn from './FadeIn'
 import ProgressBar from './ProgressBar'
-import CoursesCard from './CoursesCard'
 import SectionHeadingIcon from './SectionHeadingIcon'
-import type { CoursesContent, UniversityContent } from '../types/portfolio'
+import type { UniversityContent } from '../types/portfolio'
 
 export interface UniversityCardData {
   university: string
@@ -32,10 +31,9 @@ const UNIVERSITY_DATA: UniversityCardData = {
 
 interface UniversityCardProps {
   university: UniversityContent
-  courses: CoursesContent
 }
 
-export default function UniversityCard({ university, courses }: UniversityCardProps) {
+export default function UniversityCard({ university }: UniversityCardProps) {
   const [hasEntered, setHasEntered] = useState<boolean>(() =>
     typeof window !== 'undefined' &&
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -209,7 +207,6 @@ export default function UniversityCard({ university, courses }: UniversityCardPr
             </div>
           </div>
         </article>
-        <CoursesCard courses={courses} />
         </div>
       </FadeIn>
     </section>

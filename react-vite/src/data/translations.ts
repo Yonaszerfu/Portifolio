@@ -71,20 +71,6 @@ const translations: TranslationContent = {
       graduation: 'Expected Graduation: July 2027',
       gpa: 'GPA: Excellent Standing',
     },
-    courses: {
-      title: 'Key Courses Completed',
-      description: 'Courses completed with great distinctions. High achievements in practical coding and engineering projects.',
-      gradeSrPrefix: 'Grade',
-      names: {
-        'Internet Programming': 'Internet Programming',
-        'Object Oriented Programming': 'Object Oriented Programming',
-        'Java Programming': 'Java Programming',
-        'Advanced Database System': 'Advanced Database System',
-        'Mobile/Web Development': 'Mobile/Web Development',
-        'Data Structure&Algorithm': 'Data Structure&Algorithm',
-        'Operating System': 'Operating System',
-      },
-    },
     work: {
       heading: 'Services',
       panelHeading: 'Professional Services & Qualities',

@@ -79,17 +79,6 @@
     gpa:'GPA: Excellent Standing'
   };
 
-  // Key Courses Completed data — add, remove, or edit course names and grades here
-  var COURSES_DATA=[
-    {name:'Internet Programming',grade:'A'},
-    {name:'Object Oriented Programming',grade:'A-'},
-    {name:'Java Programming',grade:'B+'},
-    {name:'Advanced Database System',grade:'A'},
-    {name:'Mobile/Web Development',grade:'A-'},
-    {name:'Data Structure&Algorithm',grade:'B'},
-    {name:'Operating System',grade:'B+'}
-  ];
-
   // Testimonials data — edit, reorder, or add testimonials here (each item has quote, name, and role)
   var TESTIMONIALS_DATA=[
     {
@@ -545,53 +534,6 @@
         uniTapStart=null;
         clearUniTap(true);
       });
-    }
-  }
-
-  var coursesCard=document.getElementById('courses-card');
-  var coursesList=document.getElementById('courses-list');
-  if(coursesCard&&coursesList&&COURSES_DATA.length){
-    coursesList.textContent='';
-    COURSES_DATA.forEach(function(item,idx){
-      var li=document.createElement('li');
-      li.className='course-row';
-      li.setAttribute('tabindex','0');
-      li.style.transitionDelay=(idx*70)+'ms';
-
-      var nameSpan=document.createElement('span');
-      nameSpan.className='course-name';
-      nameSpan.textContent=item.name;
-
-      var gradePill=document.createElement('span');
-      gradePill.className='course-grade';
-
-      var srGrade=document.createElement('span');
-      srGrade.className='sr-only';
-      srGrade.textContent='Grade '+item.grade;
-
-      var visGrade=document.createElement('span');
-      visGrade.setAttribute('aria-hidden','true');
-      visGrade.textContent=item.grade;
-
-      gradePill.appendChild(srGrade);
-      gradePill.appendChild(visGrade);
-      li.appendChild(nameSpan);
-      li.appendChild(gradePill);
-      coursesList.appendChild(li);
-    });
-
-    var coursesMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
-    if(coursesMotionQuery.matches||!('IntersectionObserver' in window)){
-      coursesCard.setAttribute('data-reveal','visible');
-    }else{
-      coursesCard.setAttribute('data-reveal','pending');
-      var coursesObserver=new IntersectionObserver(function(entries){
-        if(entries.some(function(entry){return entry.isIntersecting;})){
-          coursesCard.setAttribute('data-reveal','visible');
-          coursesObserver.disconnect();
-        }
-      },{threshold:0.15});
-      coursesObserver.observe(coursesCard);
     }
   }
 

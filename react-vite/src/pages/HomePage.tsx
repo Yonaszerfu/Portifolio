@@ -23,7 +23,7 @@ export default function HomePage({ t, heroAnimated = false, introDone = true }: 
       <Hero hero={t.hero} heroAnimated={heroAnimated} typingActive={introDone} />
       <About about={t.about} />
       <Education heading={t.education.heading} />
-      <UniversityCard university={t.university} courses={t.courses} />
+      <UniversityCard university={t.university} />
       <Skills skills={t.skills} />
       <ServicesGrid work={t.work} />
       <ProcessSection process={t.process} />
