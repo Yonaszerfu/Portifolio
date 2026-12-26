@@ -99,6 +99,7 @@ export interface ServiceItem {
 
 export interface WorkContent {
   heading: string
+  panelHeading: string
   subheading: string
   items: ServiceItem[]
 }

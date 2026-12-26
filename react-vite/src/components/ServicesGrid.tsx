@@ -239,10 +239,11 @@ export default function ServicesGrid({ work }: ServicesGridProps) {
           <div className="stack-header">
             <div className="stack-title-row">
               <h3 id="services-panel-heading" className="stack-subheading">
-                {work.subheading}
+                {work.panelHeading}
               </h3>
               <span className="stack-dot" aria-hidden="true" />
             </div>
+            <p className="services-panel-sub">{work.subheading}</p>
           </div>
 
           <div

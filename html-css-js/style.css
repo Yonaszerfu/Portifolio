@@ -532,7 +532,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .courses-card[data-reveal="pending"] .course-row{opacity:0;transform:translateY(12px)}
 .courses-card[data-reveal="visible"] .course-row{opacity:1;transform:translateY(0)}
 
-.services-panel .stack-title-row{margin:0}
+.services-panel-sub{margin:0;max-width:68ch;font-family:var(--body);font-weight:400;font-size:1rem;line-height:1.55;color:var(--muted);overflow-wrap:break-word}
 .service-card{position:relative;overflow:hidden;box-shadow:var(--skill-card-shadow);transition:opacity .55s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 90ms),transform .55s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 90ms),border-color .25s ease}
 .service-card .skill-card-head,.service-card-desc{position:relative;z-index:1}
 .service-card::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-65%;width:55%;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 0%,color-mix(in srgb,var(--skill-accent) 16%,transparent) 45%,color-mix(in srgb,var(--skill-accent) 26%,transparent) 50%,color-mix(in srgb,var(--skill-accent) 16%,transparent) 55%,transparent 100%);opacity:0;transform:translateX(0) skewX(-18deg);animation:serviceCardSweep 8s ease-in-out calc(var(--i,0) * 0.7s) infinite}
@@ -883,6 +883,7 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .edu-body{padding:16px 18px}
   .uni-card,.courses-card{padding:24px 20px;border-radius:16px}
   .stack-box{padding:24px 20px;border-radius:20px;gap:20px}
+  .services-panel-sub{font-size:.875rem}
   .uni-header{gap:12px}
   .uni-head-icon-wrap{width:46px;height:46px;border-radius:14px}
   .uni-head-icon{width:28px;height:28px}

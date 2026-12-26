@@ -87,6 +87,7 @@ const translations: TranslationContent = {
     },
     work: {
       heading: 'Services',
+      panelHeading: 'Professional Services & Qualities',
       subheading: 'Solutions That Make a Difference and Excellence in Every Service',
       items: [
         {
