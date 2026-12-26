@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import FadeIn from './FadeIn'
-import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CSSVarStyle, SkillsContent } from '../types/portfolio'
 
 interface SkillsProps {
@@ -188,7 +187,6 @@ export default function Skills({ skills }: SkillsProps) {
     >
       <FadeIn className="wrap">
         <h2 id="stack-heading" className="section-heading">
-          <SectionHeadingIcon icon="skills.png" alt="Skills icon" />
           <span>{skills.heading}</span>
         </h2>
 

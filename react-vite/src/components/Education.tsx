@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import SectionHeadingIcon from './SectionHeadingIcon'
 
 export interface EducationEntry {
   date: string
@@ -79,7 +78,6 @@ export default function Education({ heading = 'Academic Background' }: Education
     >
       <div className="wrap">
         <h2 id="education-heading" className="edu-heading section-heading">
-          <SectionHeadingIcon icon="academic-background.png" alt="Academic Background icon" />
           <span>{heading}</span>
         </h2>
         <ol className="edu-list">

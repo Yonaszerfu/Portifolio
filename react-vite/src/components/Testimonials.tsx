@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CSSVarStyle, TestimonialsContent } from '../types/portfolio'
 
 export interface TestimonialEntry {
@@ -167,7 +166,6 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       <div className="wrap testimonials-shell" onKeyDown={onKeyDown}>
         <div className="testimonials-head">
           <h2 id="testimonials-heading" className="section-heading">
-            <SectionHeadingIcon icon="testimonials.png" alt="Testimonials icon" />
             <span>{testimonials.heading}</span>
           </h2>
           <div className="slider-controls">

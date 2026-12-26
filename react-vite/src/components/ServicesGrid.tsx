@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CSSVarStyle, ServiceIconName, WorkContent } from '../types/portfolio'
 
 function ServiceIcon({ name }: { name: ServiceIconName }) {
@@ -227,7 +226,6 @@ export default function ServicesGrid({ work }: ServicesGridProps) {
     >
       <div className="wrap">
         <h2 id="work-heading" className="section-heading">
-          <SectionHeadingIcon icon="services.png" alt="Services icon" />
           <span>{work.heading}</span>
         </h2>
 

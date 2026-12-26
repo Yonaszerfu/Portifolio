@@ -1,4 +1,3 @@
-import SectionHeadingIcon from './SectionHeadingIcon'
 import type { CertificationItem, CertificationsContent } from '../types/portfolio'
 
 // Certifications data — add, remove, or edit certificates here
@@ -19,7 +18,6 @@ export default function Certifications({ certifications }: CertificationsProps) 
     <section id="certifications" aria-labelledby="certifications-heading">
       <div className="wrap">
         <h2 id="certifications-heading" className="section-heading">
-          <SectionHeadingIcon icon="certifications.png" alt="Certifications icon" />
           <span>{certifications.heading}</span>
         </h2>
 
