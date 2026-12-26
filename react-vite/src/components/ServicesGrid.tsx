@@ -103,6 +103,9 @@ export default function ServicesGrid({ work }: ServicesGridProps) {
     (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       !('IntersectionObserver' in window))
   )
+  const [inView, setInView] = useState<boolean>(() =>
+    typeof window !== 'undefined' && !('IntersectionObserver' in window)
+  )
   const [tappedCard, setTappedCard] = useState<number | null>(null)
   const sectionRef = useRef<HTMLElement | null>(null)
   const tapTimerRef = useRef<number>(0)
@@ -159,6 +162,28 @@ export default function ServicesGrid({ work }: ServicesGridProps) {
 
   useEffect(() => {
     const el = sectionRef.current
+    if (!el || !('IntersectionObserver' in window)) {
+      setInView(true)
+      return
+    }
+
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === el) {
+            setInView(entry.isIntersecting)
+          }
+        })
+      },
+      { threshold: 0.05 }
+    )
+    viewObserver.observe(el)
+
+    return () => viewObserver.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const el = sectionRef.current
     if (!el || visible) return
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -197,6 +222,7 @@ export default function ServicesGrid({ work }: ServicesGridProps) {
       id="work"
       ref={sectionRef}
       data-reveal={visible ? 'visible' : 'pending'}
+      data-in-view={inView ? 'true' : 'false'}
       aria-labelledby="work-heading"
     >
       <div className="wrap">

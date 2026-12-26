@@ -873,6 +873,19 @@
         clearServiceTap(true);
       });
     }
+    if('IntersectionObserver' in window){
+      workSection.setAttribute('data-in-view','false');
+      var workLoopObs=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.target===workSection){
+            workSection.setAttribute('data-in-view',entry.isIntersecting?'true':'false');
+          }
+        });
+      },{threshold:0.05});
+      workLoopObs.observe(workSection);
+    }else{
+      workSection.setAttribute('data-in-view','true');
+    }
     if(!motionQuery.matches&&'IntersectionObserver' in window){
       workSection.setAttribute('data-reveal','pending');
       var workObs=new IntersectionObserver(function(entries){
