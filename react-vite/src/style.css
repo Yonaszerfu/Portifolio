@@ -36,6 +36,16 @@
   --error-border:rgba(248,113,113,.45);
   --online:#22c55e;
   --online-glow:rgba(34,197,94,.6);
+  --skill-card-bg:#1e0e04;
+  --skill-card-border:#4d3016;
+  --skill-card-shadow:inset 0 1px 0 rgba(250,179,70,.08),0 14px 34px -20px rgba(0,0,0,.6);
+  --skill-card-shadow-hover:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35);
+  --skill-title:#faebd0;
+  --skill-desc:#dab487;
+  --skill-accent:#fab346;
+  --skill-icon-bg:rgba(250,179,70,.08);
+  --skill-tag-bg:rgba(250,179,70,.06);
+  --skill-tag-bg-hover:rgba(250,179,70,.12);
   --display:'Bricolage Grotesque','Noto Sans Ethiopic','Segoe UI',system-ui,sans-serif;
   --body:'Figtree','Noto Sans Ethiopic','Segoe UI',system-ui,sans-serif;
   --menu-panel-duration: 0.8s;
@@ -79,6 +89,16 @@
     --error-border:rgba(248,113,113,.45);
     --online:#22c55e;
     --online-glow:rgba(34,197,94,.6);
+    --skill-card-bg:#1e0e04;
+    --skill-card-border:#4d3016;
+    --skill-card-shadow:inset 0 1px 0 rgba(250,179,70,.08),0 14px 34px -20px rgba(0,0,0,.6);
+    --skill-card-shadow-hover:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35);
+    --skill-title:#faebd0;
+    --skill-desc:#dab487;
+    --skill-accent:#fab346;
+    --skill-icon-bg:rgba(250,179,70,.08);
+    --skill-tag-bg:rgba(250,179,70,.06);
+    --skill-tag-bg-hover:rgba(250,179,70,.12);
     color-scheme:dark;
   }
 }
@@ -112,6 +132,16 @@
   --error-border:rgba(185,28,28,.36);
   --online:#22c55e;
   --online-glow:rgba(34,197,94,.6);
+  --skill-card-bg:#fffdfa;
+  --skill-card-border:#eccfae;
+  --skill-card-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 26px -18px rgba(122,74,34,.18);
+  --skill-card-shadow-hover:inset 0 1px 0 rgba(255,255,255,.95),0 16px 32px -18px rgba(163,77,8,.22);
+  --skill-title:#2a1606;
+  --skill-desc:#7a4a22;
+  --skill-accent:#a34d08;
+  --skill-icon-bg:#fbefe0;
+  --skill-tag-bg:#fbefe0;
+  --skill-tag-bg-hover:#f5e3cc;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -517,33 +547,33 @@ html[lang="am"] .edu-badge{letter-spacing:0}
 .stack-header{margin:0}
 .stack-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:0 0 10px}
 .stack-subheading{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.22;color:var(--ink);min-width:0;overflow-wrap:break-word;transition:color .22s ease}
-.stack-dot{width:9px;height:9px;border-radius:50%;background:#fab346;flex:none}
+.stack-dot{width:9px;height:9px;border-radius:50%;background:var(--skill-accent);flex:none}
 .stack-intro{margin:0;max-width:68ch;font-family:var(--body);font-size:clamp(.98rem,1.4vw,1.04rem);line-height:1.6;color:var(--muted)}
 .skills-grid{display:grid;grid-template-columns:1fr;gap:20px}
 @media (min-width:801px){
   .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 }
-.skill-card{min-width:0;padding:24px;border:1px solid #4d3016;border-radius:18px;background:#1e0e04;box-shadow:inset 0 1px 0 rgba(250,179,70,.08),0 14px 34px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:18px;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .28s ease}
+.skill-card{min-width:0;padding:24px;border:1px solid var(--skill-card-border);border-radius:18px;background:var(--skill-card-bg);box-shadow:var(--skill-card-shadow);display:flex;flex-direction:column;gap:18px;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .28s ease}
 .skill-card[data-reveal="pending"]{opacity:0;transform:scale(.6)}
 .skill-card[data-reveal="visible"]{animation:skillCardZoomIn .7s cubic-bezier(.22,1,.36,1) var(--card-delay,0s) backwards}
 .skill-card-head{display:flex;align-items:center;gap:14px;min-width:0}
-.skill-card-icon{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid #4d3016;background:rgba(250,179,70,.08);color:#fab346;font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:1.12rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.skill-card-icon{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--skill-card-border);background:var(--skill-icon-bg);color:var(--skill-accent);font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:1.12rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .skill-card-titles{min-width:0;flex:1 1 auto}
-.skill-card-title{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:clamp(1.12rem,1.7vw,1.26rem);line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:#faebd0;overflow-wrap:break-word;transition:color .22s ease}
+.skill-card-title{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:clamp(1.12rem,1.7vw,1.26rem);line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:var(--skill-title);overflow-wrap:break-word;transition:color .22s ease}
 html[lang="am"] .skill-card-title{letter-spacing:0}
-.skill-card-label{margin:0;font-family:var(--body);font-size:.92rem;line-height:1.42;color:#dab487;overflow-wrap:break-word}
+.skill-card-label{margin:0;font-family:var(--body);font-size:.92rem;line-height:1.42;color:var(--skill-desc);overflow-wrap:break-word}
 .skill-tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
-.skill-tag{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 13px;border-radius:999px;border:1px solid #4d3016;background:rgba(250,179,70,.06);color:#faebd0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.85rem;font-weight:500;line-height:1.3;overflow-wrap:anywhere;transition:color .22s ease,transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,background-color .22s ease}
+.skill-tag{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 13px;border-radius:999px;border:1px solid var(--skill-card-border);background:var(--skill-tag-bg);color:var(--skill-title);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.85rem;font-weight:500;line-height:1.3;overflow-wrap:anywhere;transition:color .22s ease,transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,background-color .22s ease}
 .skill-card[data-reveal="pending"] .skill-tag{opacity:0;transform:scale(.72)}
 .skill-card[data-reveal="visible"] .skill-tag{animation:skillTagPopIn .38s cubic-bezier(.34,1.56,.64,1) calc(var(--card-delay,0s) + .42s + var(--tag-i,0) * .065s) backwards}
-.skill-tag-dot{width:6px;height:6px;border-radius:50%;background:#fab346;flex:none}
-.skill-card:active,.skill-card.is-tapped{transform:translateY(-5px);border-color:#fab346;box-shadow:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35)}
-.skill-card:active .skill-card-title,.skill-card.is-tapped .skill-card-title{color:#fab346}
-.skill-tag:active,.skill-tag.is-tapped{color:#fab346;transform:scale(1.06);border-color:#fab346;background:rgba(250,179,70,.12)}
+.skill-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--skill-accent);flex:none}
+.skill-card:active,.skill-card.is-tapped{transform:translateY(-5px);border-color:var(--skill-accent);box-shadow:var(--skill-card-shadow-hover)}
+.skill-card:active .skill-card-title,.skill-card.is-tapped .skill-card-title{color:var(--skill-accent)}
+.skill-tag:active,.skill-tag.is-tapped{color:var(--skill-accent);transform:scale(1.06);border-color:var(--skill-accent);background:var(--skill-tag-bg-hover)}
 @media (hover: hover){
-  .skill-card:hover{transform:translateY(-5px);border-color:#fab346;box-shadow:inset 0 1px 0 rgba(250,179,70,.16),0 18px 40px -20px rgba(250,179,70,.35)}
-  .skill-card:hover .skill-card-title{color:#fab346}
-  .skill-tag:hover{color:#fab346;transform:scale(1.06);border-color:#fab346;background:rgba(250,179,70,.12)}
+  .skill-card:hover{transform:translateY(-5px);border-color:var(--skill-accent);box-shadow:var(--skill-card-shadow-hover)}
+  .skill-card:hover .skill-card-title{color:var(--skill-accent)}
+  .skill-tag:hover{color:var(--skill-accent);transform:scale(1.06);border-color:var(--skill-accent);background:var(--skill-tag-bg-hover)}
 }
 @keyframes skillCardZoomIn{
   0%{opacity:0;transform:scale(.6)}
