@@ -945,7 +945,7 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
 }
 @media (max-width:520px){
   .testimonials-head{gap:10px;margin-bottom:22px}
-  .testimonials-head h2,.testimonials-head .section-heading{gap:10px;font-size:clamp(1.3rem,5.2vw,1.8rem);white-space:nowrap}
+  .testimonials-head h2,.testimonials-head .section-heading{white-space:nowrap}
   .slider-controls{gap:8px}
   .slider-btn{width:36px;height:36px}
   .cert-group{gap:10px;padding:0 10px 0 0}
