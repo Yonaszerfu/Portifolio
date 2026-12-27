@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import HeadingLastWord from './HeadingLastWord'
 
 export interface EducationEntry {
   date: string
@@ -78,8 +77,8 @@ export default function Education({ heading = 'Academic Background' }: Education
       aria-labelledby="education-heading"
     >
       <div className="wrap">
-        <h2 id="education-heading" className="edu-heading section-heading has-underline-target">
-          <span><HeadingLastWord text={heading} /></span>
+        <h2 id="education-heading" className="edu-heading section-heading">
+          <span>{heading}</span>
         </h2>
         <ol className="edu-list">
           {EDUCATION_DATA.map((item, idx) => (
