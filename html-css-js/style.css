@@ -431,8 +431,8 @@ html[data-intro="active"] .role-wipe::before,html[data-hero-intro="pending"] .ro
 section{padding:72px 0;border-top:1px solid var(--line)}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;margin:0 auto 32px;line-height:1.1;color:var(--accent);text-align:center}
 :is(section > .wrap > h2,.section-heading,.process-heading,#contact h2){position:relative;width:fit-content;max-width:100%;padding-bottom:10px}
-:is(section > .wrap > h2,.section-heading,.process-heading,#contact h2)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:999px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent);transform:scaleX(0);transform-origin:center;transition:transform .65s cubic-bezier(.22,1,.36,1)}
-:is(section > .wrap > h2,.section-heading,.process-heading,#contact h2)[data-title-reveal="visible"]::after{transform:scaleX(1)}
+:is(section > .wrap > h2,.section-heading,.process-heading,#contact h2)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:999px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent);transform:scaleX(0);transform-origin:center;transition:none}
+:is(section > .wrap > h2,.section-heading,.process-heading,#contact h2).is-title-visible::after{transform:scaleX(1);transition:transform .65s cubic-bezier(.22,1,.36,1)}
 .about h2{text-align:center}
 .about-body{max-width:62ch;margin:0;color:var(--muted)}
 .about p{margin:0 0 16px}
@@ -956,7 +956,7 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .info-card,.uni-card,.skill-tag,.slider,.quote-card,.slider-btn,.scroll-nav-link{transition:border-color .2s ease,color .2s ease,background-color .2s ease,box-shadow .2s ease;transition-delay:0ms}
   .service-card,#stack .skill-card,.process-card{transition:border-color .2s ease;transition-delay:0ms}
   .quote-card:not([data-stack-pos="0"]) blockquote,.quote-card:not([data-stack-pos="0"]) figcaption,.quote-card[data-stack-pos="0"] blockquote,.quote-card[data-stack-pos="0"] figcaption{transition:none}
-  :is(section > .wrap > h2,.section-heading,.process-heading,#contact h2)::after{transform:scaleX(1);transition:none}
+  :is(section > .wrap > h2,.section-heading,.process-heading,#contact h2)::after,:is(section > .wrap > h2,.section-heading,.process-heading,#contact h2).is-title-visible::after{transform:scaleX(1);transition:none}
   .scroll-nav-icon{transition:opacity .15s ease}
   .slider-dot::after{transition:border-color .25s ease,background-color .25s ease}
   #stack .skill-card,#stack .skill-card[data-reveal="pending"],#stack .skill-card[data-reveal="visible"],.skill-tag,.skill-card[data-reveal="pending"] .skill-tag,.skill-card[data-reveal="visible"] .skill-tag{opacity:1;transform:none;animation:none}

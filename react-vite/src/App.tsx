@@ -248,18 +248,16 @@ export default function App() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       !('IntersectionObserver' in window)
     ) {
-      titleEls.forEach((el) => el.setAttribute('data-title-reveal', 'visible'))
+      titleEls.forEach((el) => el.classList.add('is-title-visible'))
       return
     }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          entry.target.setAttribute('data-title-reveal', 'visible')
-          observer.unobserve(entry.target)
+          entry.target.classList.toggle('is-title-visible', entry.isIntersecting)
         })
       },
-      { threshold: 0.25 }
+      { threshold: 0 }
     )
     titleEls.forEach((el) => observer.observe(el))
     return () => observer.disconnect()

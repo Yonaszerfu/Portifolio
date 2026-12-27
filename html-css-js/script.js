@@ -2092,16 +2092,14 @@
     var titleEls=document.querySelectorAll('section > .wrap > h2, .section-heading, .process-heading, #contact h2');
     if(!titleEls.length){return;}
     if(motionQuery.matches||!('IntersectionObserver' in window)){
-      titleEls.forEach(function(el){el.setAttribute('data-title-reveal','visible');});
+      titleEls.forEach(function(el){el.classList.add('is-title-visible');});
       return;
     }
     var titleObserver=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if(!entry.isIntersecting){return;}
-        entry.target.setAttribute('data-title-reveal','visible');
-        titleObserver.unobserve(entry.target);
+        entry.target.classList.toggle('is-title-visible',entry.isIntersecting);
       });
-    },{threshold:0.25});
+    },{threshold:0});
     titleEls.forEach(function(el){titleObserver.observe(el);});
   };
   if(root.hasAttribute('data-intro')){
