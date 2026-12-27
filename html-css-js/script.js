@@ -2088,4 +2088,25 @@
     setIntroProgress(0);
     introRaf=requestAnimationFrame(tickIntro);
   }
+  var setupTitleUnderlines=function(){
+    var titleEls=document.querySelectorAll('section > .wrap > h2, .section-heading, .process-heading, #contact h2');
+    if(!titleEls.length){return;}
+    if(motionQuery.matches||!('IntersectionObserver' in window)){
+      titleEls.forEach(function(el){el.setAttribute('data-title-reveal','visible');});
+      return;
+    }
+    var titleObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting){return;}
+        entry.target.setAttribute('data-title-reveal','visible');
+        titleObserver.unobserve(entry.target);
+      });
+    },{threshold:0.25});
+    titleEls.forEach(function(el){titleObserver.observe(el);});
+  };
+  if(root.hasAttribute('data-intro')){
+    window.addEventListener('intro:done',setupTitleUnderlines,{once:true});
+  }else{
+    setupTitleUnderlines();
+  }
 })();

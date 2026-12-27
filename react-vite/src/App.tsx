@@ -238,6 +238,33 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [location.pathname, location.hash])
 
+  useEffect(() => {
+    if (introPhase !== 'done') return
+    const titleEls = document.querySelectorAll<HTMLElement>(
+      'section > .wrap > h2, .section-heading, .process-heading, #contact h2'
+    )
+    if (!titleEls.length) return
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      titleEls.forEach((el) => el.setAttribute('data-title-reveal', 'visible'))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.setAttribute('data-title-reveal', 'visible')
+          observer.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.25 }
+    )
+    titleEls.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [introPhase, location.pathname])
+
   const toggleTheme = () => {
     setTheme((prev) => {
       const next: ThemeMode = prev === 'light' ? 'dark' : 'light'
