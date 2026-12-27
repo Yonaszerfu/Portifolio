@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import HeadingLastWord from './HeadingLastWord'
 import type { CSSVarStyle, ProcessCardItem, ProcessContent } from '../types/portfolio'
 
 // Stack & Process cards — add, remove, or edit card titles and descriptions here
@@ -151,8 +152,8 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
     >
       <div className="wrap process-layout">
         <div className="process-head">
-          <h2 id="process-heading" className="process-heading">
-            {process.heading}
+          <h2 id="process-heading" className="process-heading has-underline-target">
+            <HeadingLastWord text={process.heading} />
           </h2>
         </div>
 

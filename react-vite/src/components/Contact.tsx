@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import FadeIn from './FadeIn'
+import HeadingLastWord from './HeadingLastWord'
 import SocialLinks from './SocialLinks'
 import { FORMSPREE_ID } from '../data/site'
 import type { ContactContent } from '../types/portfolio'
@@ -78,7 +79,9 @@ export default function Contact({ contact }: ContactProps) {
     <section id="contact">
       <FadeIn className="wrap contact-grid">
         <div className="contact-info">
-          <h2>{contact.heading}</h2>
+          <h2 className="has-underline-target">
+            <HeadingLastWord text={contact.heading} />
+          </h2>
           <p>{contact.intro}</p>
           <SocialLinks className="contact-social" showLabels />
         </div>
