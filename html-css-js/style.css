@@ -865,6 +865,10 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .contact-grid{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:768px){
+  .testimonials-head{display:block;margin-bottom:22px}
+  .testimonials-head h2{margin:0 auto}
+  .testimonials-head .slider-controls{display:none}
+  .slider-dot{width:40px;height:40px}
   footer{position:relative;padding-top:80px;padding-bottom:max(40px,calc(24px + env(safe-area-inset-bottom,0px)))}
   .back-to-top{display:inline-flex}
 }

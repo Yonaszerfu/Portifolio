@@ -46,6 +46,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
   )
   const sectionRef = useRef<HTMLElement | null>(null)
   const dragStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null)
+  const isDraggingRef = useRef<boolean>(false)
 
   const items = TESTIMONIALS_DATA
 
@@ -101,6 +102,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
     dragStartRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId }
+    isDraggingRef.current = false
     setIsDragging(false)
     setDragX(0)
   }
@@ -110,12 +112,13 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
     if (!start || start.pointerId !== e.pointerId) return
     const dx = e.clientX - start.x
     const dy = e.clientY - start.y
-    if (!isDragging) {
+    if (!isDraggingRef.current) {
       if (Math.abs(dx) < 8) return
       if (Math.abs(dy) > Math.abs(dx)) {
         dragStartRef.current = null
         return
       }
+      isDraggingRef.current = true
       setIsDragging(true)
       if (e.currentTarget.setPointerCapture) {
         try {
@@ -132,8 +135,9 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
     const start = dragStartRef.current
     if (!start || start.pointerId !== e.pointerId) return
     const dx = e.clientX - start.x
-    const wasDragging = isDragging
+    const wasDragging = isDraggingRef.current
     dragStartRef.current = null
+    isDraggingRef.current = false
     setIsDragging(false)
     setDragX(0)
 
