@@ -54,7 +54,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
 
   useEffect(() => {
     const el = sectionRef.current
-    if (!el) return
+    if (!el || visible) return
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motionQuery.matches || !('IntersectionObserver' in window)) {
@@ -62,18 +62,12 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       return
     }
 
-    setVisible(false)
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            setVisible(false)
-            setSlideReplay(false)
-            setWordResetIdx(null)
-          } else if (entry.intersectionRatio >= 0.2) {
-            setVisible(true)
-          }
-        })
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.2)) {
+          setVisible(true)
+          observer.disconnect()
+        }
       },
       { threshold: [0, 0.2] }
     )
@@ -92,7 +86,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       observer.disconnect()
       motionQuery.removeEventListener('change', onMotionChange)
     }
-  }, [])
+  }, [visible])
 
   useEffect(() => {
     if (wordResetIdx === null) return

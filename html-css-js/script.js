@@ -579,13 +579,10 @@
       resetUniReveal();
       if(!uniObserver){
         uniObserver=new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
-            if(!entry.isIntersecting){
-              resetUniReveal();
-            }else if(entry.intersectionRatio>=0.08){
-              playUniReveal();
-            }
-          });
+          if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=0.08;})){
+            playUniReveal();
+            if(uniObserver){uniObserver.disconnect();uniObserver=null;}
+          }
         },{threshold:[0,0.08]});
         uniObserver.observe(uniSection);
       }
@@ -1654,14 +1651,10 @@
     if(!motionQuery.matches&&'IntersectionObserver' in window){
       testimonialsSection.setAttribute('data-reveal','pending');
       var testObs=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          if(!entry.isIntersecting){
-            testimonialsSection.setAttribute('data-reveal','pending');
-            if(testSliderEl){testSliderEl.classList.remove('is-slide-replay');}
-          }else if(entry.intersectionRatio>=0.2){
-            testimonialsSection.setAttribute('data-reveal','visible');
-          }
-        });
+        if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=0.2;})){
+          testimonialsSection.setAttribute('data-reveal','visible');
+          testObs.disconnect();
+        }
       },{threshold:[0,0.2]});
       testObs.observe(testimonialsSection);
       if(motionQuery.addEventListener){

@@ -99,7 +99,7 @@ export default function UniversityCard({ university }: UniversityCardProps) {
 
   useEffect(() => {
     const el = sectionRef.current
-    if (!el || revealState === 'static') return
+    if (!el || revealState !== 'pending') return
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motionQuery.matches || !('IntersectionObserver' in window)) {
@@ -112,13 +112,13 @@ export default function UniversityCard({ university }: UniversityCardProps) {
       if (observer) return
       observer = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-              setRevealState('pending')
-            } else if (entry.intersectionRatio >= 0.08) {
-              setRevealState('visible')
+          if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.08)) {
+            setRevealState('visible')
+            if (observer) {
+              observer.disconnect()
+              observer = null
             }
-          })
+          }
         },
         { threshold: [0, 0.08] }
       )
@@ -142,7 +142,7 @@ export default function UniversityCard({ university }: UniversityCardProps) {
       if (observer) observer.disconnect()
       motionQuery.removeEventListener('change', onMotionChange)
     }
-  }, [revealState === 'static'])
+  }, [revealState])
 
   const titleText = UNIVERSITY_DATA.university
   const subtitleText = `${UNIVERSITY_DATA.institute} | ${UNIVERSITY_DATA.school}`
