@@ -420,11 +420,11 @@
         var bodyHead=document.createElement('div');
         bodyHead.className='edu-body-head';
         bodyHead.appendChild(school);
+        body.appendChild(bodyHead);
         var badge=document.createElement('span');
         badge.className='edu-badge';
         badge.textContent='Present';
-        bodyHead.appendChild(badge);
-        body.appendChild(bodyHead);
+        body.appendChild(badge);
       }else{
         body.appendChild(school);
       }
@@ -462,29 +462,31 @@
 
     var eduMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
     var eduObserver=null;
+    var eduRevealed=false;
     function setupEduReveal(){
       updateEduOrigins();
       if(eduMotionQuery.matches||!('IntersectionObserver' in window)){
+        eduRevealed=true;
         eduSection.setAttribute('data-reveal','visible');
         return;
       }
+      if(eduRevealed){return;}
       eduSection.setAttribute('data-reveal','pending');
       if(!eduObserver){
         eduObserver=new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
-            if(!entry.isIntersecting){
-              eduSection.setAttribute('data-reveal','pending');
-            }else if(entry.intersectionRatio>=0.08){
-              updateEduOrigins();
-              eduSection.setAttribute('data-reveal','visible');
-            }
-          });
+          if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=0.08;})){
+            eduRevealed=true;
+            updateEduOrigins();
+            eduSection.setAttribute('data-reveal','visible');
+            if(eduObserver){eduObserver.disconnect();eduObserver=null;}
+          }
         },{threshold:[0,0.08]});
         eduObserver.observe(eduSection);
       }
       if(eduMotionQuery.addEventListener){
         eduMotionQuery.addEventListener('change',function(){
           if(eduMotionQuery.matches){
+            eduRevealed=true;
             if(eduObserver){eduObserver.disconnect();eduObserver=null;}
             eduSection.setAttribute('data-reveal','visible');
           }

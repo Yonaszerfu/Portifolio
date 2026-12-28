@@ -74,7 +74,7 @@ export default function Education({ heading = 'Academic Background' }: Education
     updateOrigins()
     window.addEventListener('resize', updateOrigins, { passive: true })
 
-    if (revealState === 'static') {
+    if (revealState !== 'pending') {
       return () => window.removeEventListener('resize', updateOrigins)
     }
 
@@ -86,14 +86,11 @@ export default function Education({ heading = 'Academic Background' }: Education
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            setRevealState('pending')
-          } else if (entry.intersectionRatio >= 0.08) {
-            updateOrigins()
-            setRevealState('visible')
-          }
-        })
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.08)) {
+          updateOrigins()
+          setRevealState('visible')
+          observer.disconnect()
+        }
       },
       { threshold: [0, 0.08] }
     )
@@ -112,7 +109,7 @@ export default function Education({ heading = 'Academic Background' }: Education
       observer.disconnect()
       motionQuery.removeEventListener('change', onMotionChange)
     }
-  }, [revealState === 'static', updateOrigins])
+  }, [revealState, updateOrigins])
 
   return (
     <section
@@ -139,10 +136,12 @@ export default function Education({ heading = 'Academic Background' }: Education
               </div>
               <div className="edu-body">
                 {item.current ? (
-                  <div className="edu-body-head">
-                    <h3 className="edu-school">{item.school}</h3>
+                  <>
+                    <div className="edu-body-head">
+                      <h3 className="edu-school">{item.school}</h3>
+                    </div>
                     <span className="edu-badge">Present</span>
-                  </div>
+                  </>
                 ) : (
                   <h3 className="edu-school">{item.school}</h3>
                 )}
