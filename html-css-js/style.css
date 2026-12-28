@@ -435,7 +435,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .title-underline-target{position:relative;display:inline-block;padding-bottom:10px}
 :where(section > .wrap > h2,.section-heading,.process-heading,#contact h2):not(.has-underline-target)::after,.has-underline-target .title-underline-target::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:999px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent);transform:scaleX(0);transform-origin:center;transition:none}
 :where(section > .wrap > h2,.section-heading,.process-heading,#contact h2).is-title-visible:not(.has-underline-target)::after,.has-underline-target.is-title-visible .title-underline-target::after{transform:scaleX(1);transition:transform .65s cubic-bezier(.22,1,.36,1)}
-.edu-heading::after,#contact h2::after{left:50%;right:auto;width:58%;transform:translateX(-50%) scaleX(0)}
+.edu-heading::after,#contact h2::after,#about-heading::after{left:50%;right:auto;width:58%;transform:translateX(-50%) scaleX(0)}
 .edu-heading.is-title-visible::after,#contact h2.is-title-visible::after{transform:translateX(-50%) scaleX(1)}
 #about{overflow-x:hidden;overflow-x:clip}
 .about h2{text-align:center}
@@ -446,7 +446,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .info-cards{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
 .info-card{min-width:0;height:100%;padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 32px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:flex-start;text-align:left;transition:transform .25s ease,border-color .2s ease,box-shadow .2s ease}
 #about[data-about-reveal="pending"] #about-heading{opacity:0;transform:translateY(-22px);transition:none}
-#about[data-about-reveal="pending"] #about-heading::after{transform:scaleX(0);transition:none}
+#about[data-about-reveal="pending"] #about-heading::after{transform:translateX(-50%) scaleX(0);transition:none}
 #about[data-about-reveal="pending"] .about-body{opacity:0;transform:translateY(22px);transition:none}
 #about[data-about-reveal="pending"] .info-card{opacity:0;transition:none}
 #about[data-about-reveal="pending"] .info-card:nth-child(1){transform:translate3d(-34px,-28px,0) scale(.94)}
@@ -455,7 +455,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 #about[data-about-reveal="pending"] .info-card:nth-child(4){transform:translate3d(34px,28px,0) scale(.94)}
 #about[data-about-reveal="pending"] .info-card-icon{opacity:0;transform:scale(.45) rotate(-28deg);animation:none}
 #about[data-about-reveal="visible"] #about-heading{opacity:1;transform:translateY(0);transition:opacity .62s cubic-bezier(.22,1,.36,1) 0s,transform .62s cubic-bezier(.22,1,.36,1) 0s}
-#about[data-about-reveal="visible"] #about-heading::after{transform:scaleX(1);transition:transform .58s cubic-bezier(.22,1,.36,1) .28s}
+#about[data-about-reveal="visible"] #about-heading::after{transform:translateX(-50%) scaleX(1);transition:transform .58s cubic-bezier(.22,1,.36,1) .28s}
 #about[data-about-reveal="visible"] .about-body{opacity:1;transform:translateY(0);transition:opacity .65s cubic-bezier(.22,1,.36,1) .45s,transform .65s cubic-bezier(.22,1,.36,1) .45s}
 #about[data-about-reveal="visible"] .info-card{opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity .68s cubic-bezier(.22,1,.36,1) calc(.85s + var(--i,0) * .12s),transform .68s cubic-bezier(.22,1,.36,1) calc(.85s + var(--i,0) * .12s),border-color .2s ease 0ms,box-shadow .2s ease 0ms}
 #about[data-about-reveal="visible"] .info-card-icon{animation:infoIconPopSpin .52s cubic-bezier(.22,1,.36,1) calc(1.38s + var(--i,0) * .12s) both}
@@ -1001,5 +1001,5 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   }
   .edu-item:hover::before{transform:translateX(-50%)}
   #about[data-reveal="pending"] .info-card,.info-cards[data-reveal="pending"] .info-card,#about[data-about-reveal="pending"] #about-heading,#about[data-about-reveal="pending"] .about-body,#about[data-about-reveal="pending"] .info-card,#about[data-about-reveal="pending"] .info-card:nth-child(n),#about[data-about-reveal="pending"] .info-card-icon,#about[data-about-reveal="visible"] #about-heading,#about[data-about-reveal="visible"] .about-body,#about[data-about-reveal="visible"] .info-card,#about[data-about-reveal="visible"] .info-card-icon,#education[data-reveal="pending"] .edu-item,.edu-item,#process[data-reveal="pending"] .process-head,#process[data-reveal="pending"] .process-card,.process-head,#work[data-reveal="pending"] .service-card,#projects[data-reveal="pending"] .project-card,#testimonials[data-reveal="pending"] .slider{opacity:1;transform:none;transition:none;animation:none}
-  #about[data-about-reveal="pending"] #about-heading::after,#about[data-about-reveal="visible"] #about-heading::after{transform:scaleX(1);transition:none}
+  #about[data-about-reveal="pending"] #about-heading::after,#about[data-about-reveal="visible"] #about-heading::after{transform:translateX(-50%) scaleX(1);transition:none}
 }
