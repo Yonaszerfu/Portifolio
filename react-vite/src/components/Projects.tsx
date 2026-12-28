@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import FadeIn from './FadeIn'
 import { GitHubIcon } from './SocialLinks'
 import type { CSSVarStyle, ProjectItem, ProjectsContent } from '../types/portfolio'
 
@@ -23,6 +22,12 @@ export default function Projects({
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 599px)').matches
   )
+  const [cols, setCols] = useState<1 | 2 | 3>(() => {
+    if (typeof window === 'undefined') return 3
+    if (window.matchMedia('(max-width: 599px)').matches) return 1
+    if (window.matchMedia('(max-width: 899px)').matches) return 2
+    return 3
+  })
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
   const [closing, setClosing] = useState<boolean>(false)
 
@@ -30,12 +35,16 @@ export default function Projects({
   const closeBtnRef = useRef<HTMLButtonElement | null>(null)
   const triggerRef = useRef<HTMLAnchorElement | null>(null)
   const closeTimerRef = useRef<number | undefined>(undefined)
+  const rowElsRef = useRef<Array<HTMLDivElement | null>>([])
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 599px)')
-    const onChange = (e: MediaQueryListEvent) => {
-      setIsMobile(e.matches)
-      if (!e.matches) {
+    const mqPhone = window.matchMedia('(max-width: 599px)')
+    const mqTablet = window.matchMedia('(max-width: 899px)')
+    const syncLayout = () => {
+      const mobile = mqPhone.matches
+      setIsMobile(mobile)
+      setCols(mobile ? 1 : mqTablet.matches ? 2 : 3)
+      if (!mobile) {
         if (closeTimerRef.current !== undefined) {
           window.clearTimeout(closeTimerRef.current)
           closeTimerRef.current = undefined
@@ -44,9 +53,13 @@ export default function Projects({
         setActiveProject(null)
       }
     }
-    setIsMobile(mq.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
+    syncLayout()
+    mqPhone.addEventListener('change', syncLayout)
+    mqTablet.addEventListener('change', syncLayout)
+    return () => {
+      mqPhone.removeEventListener('change', syncLayout)
+      mqTablet.removeEventListener('change', syncLayout)
+    }
   }, [])
 
   useEffect(() => {
@@ -147,13 +160,127 @@ export default function Projects({
     ? (projects.items.find((item) => item.id === activeProject.id) ?? activeProject)
     : null
 
+  const rows: ProjectItem[][] = []
+  for (let i = 0; i < projects.items.length; i += cols) {
+    rows.push(projects.items.slice(i, i + cols))
+  }
+
+  useEffect(() => {
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const rowEntries = rowElsRef.current
+      .slice(0, rows.length)
+      .filter((el): el is HTMLDivElement => el !== null)
+      .map((el) => ({ el, scale: '1', dim: '0' }))
+
+    if (!rowEntries.length) return undefined
+
+    let rowTops: number[] = []
+    let rafId = 0
+
+    const measureRowTops = () => {
+      rowTops = rowEntries.map((entry) => {
+        const parsed = parseFloat(window.getComputedStyle(entry.el).top)
+        return Number.isFinite(parsed) ? parsed : 90
+      })
+    }
+
+    const resetStack = () => {
+      rowEntries.forEach((entry) => {
+        if (entry.scale !== '1') {
+          entry.scale = '1'
+          entry.el.style.setProperty('--stack-scale', '1')
+        }
+        if (entry.dim !== '0') {
+          entry.dim = '0'
+          entry.el.style.setProperty('--stack-dim', '0')
+        }
+      })
+    }
+
+    const updateStack = () => {
+      rafId = 0
+      if (motionMq.matches) {
+        resetStack()
+        return
+      }
+      const rects = rowEntries.map((entry) => entry.el.getBoundingClientRect())
+      const pairProgress: number[] = []
+      for (let i = 0; i < rects.length - 1; i++) {
+        const curr = rects[i]
+        const next = rects[i + 1]
+        const topI = rowTops[i] ?? 90
+        const topJ = rowTops[i + 1] ?? 90
+        const denom = Math.max(1, topI + curr.height - topJ)
+        const raw = (curr.bottom - next.top) / denom
+        pairProgress.push(Math.max(0, Math.min(1, raw)))
+      }
+      for (let r = 0; r < rowEntries.length; r++) {
+        const entry = rowEntries[r]
+        const pNext = r < pairProgress.length ? pairProgress[r] : 0
+        let extraDepth = 0
+        for (let k = r + 1; k < pairProgress.length; k++) {
+          extraDepth += pairProgress[k]
+        }
+        const scaleNum = pNext <= 0 ? 1 : Math.max(0.86, 1 - (pNext * 0.055 + extraDepth * 0.022))
+        const dimNum = pNext <= 0 ? 0 : Math.min(0.66, pNext * 0.44 + extraDepth * 0.08)
+        const scaleStr = scaleNum === 1 ? '1' : scaleNum.toFixed(4)
+        const dimStr = dimNum === 0 ? '0' : dimNum.toFixed(3)
+        if (entry.scale !== scaleStr) {
+          entry.scale = scaleStr
+          entry.el.style.setProperty('--stack-scale', scaleStr)
+        }
+        if (entry.dim !== dimStr) {
+          entry.dim = dimStr
+          entry.el.style.setProperty('--stack-dim', dimStr)
+        }
+      }
+    }
+
+    const scheduleStack = () => {
+      if (rafId) return
+      rafId = window.requestAnimationFrame(updateStack)
+    }
+
+    const onResize = () => {
+      measureRowTops()
+      scheduleStack()
+    }
+
+    const onMotionChange = () => {
+      if (motionMq.matches) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId)
+          rafId = 0
+        }
+        resetStack()
+      } else {
+        measureRowTops()
+        scheduleStack()
+      }
+    }
+
+    measureRowTops()
+    updateStack()
+
+    window.addEventListener('scroll', scheduleStack, { passive: true })
+    window.addEventListener('resize', onResize, { passive: true })
+    motionMq.addEventListener('change', onMotionChange)
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', scheduleStack)
+      window.removeEventListener('resize', onResize)
+      motionMq.removeEventListener('change', onMotionChange)
+    }
+  }, [rows.length, cols])
+
   return (
     <section
       id="projects"
       className={isSubpage ? 'page-section' : undefined}
       aria-labelledby="projects-heading"
     >
-      <FadeIn className="wrap">
+      <div className="wrap">
         <Heading id="projects-heading" className="projects-heading section-heading">
           <span className="section-heading-text">
             <span className="projects-title-lead">{projects.headingLead}</span>{' '}
@@ -164,15 +291,25 @@ export default function Projects({
           <p className="page-sub projects-sub">{projects.subtitle}</p>
         )}
         <div className="projects-grid">
-          {projects.items.map((project, idx) => {
-            const showImage = Boolean(project.image && !failedImages[project.id])
-            const cardStyle: CSSVarStyle = { '--i': idx }
-            return (
-              <article
-                key={project.id}
-                className="project-card"
-                style={cardStyle}
-              >
+          {rows.map((rowItems, rowIdx) => (
+            <div
+              key={`${cols}-${rowIdx}`}
+              ref={(el) => {
+                rowElsRef.current[rowIdx] = el
+              }}
+              className="projects-row"
+              style={{ '--row-i': rowIdx } as CSSVarStyle}
+            >
+              {rowItems.map((project, itemOffset) => {
+                const idx = rowIdx * cols + itemOffset
+                const showImage = Boolean(project.image && !failedImages[project.id])
+                const cardStyle: CSSVarStyle = { '--i': idx }
+                return (
+                  <article
+                    key={project.id}
+                    className="project-card"
+                    style={cardStyle}
+                  >
                 <Link
                   className="project-card-hit"
                   to={`/projects/${project.id}`}
@@ -242,12 +379,14 @@ export default function Projects({
                     {projects.viewDetails} <span aria-hidden="true">→</span>
                   </span>
                 </div>
-              </article>
-            )
-          })}
+                  </article>
+                )
+              })}
+            </div>
+          ))}
         </div>
         {projects.note && <p className="note">{projects.note}</p>}
-      </FadeIn>
+      </div>
 
       {activeModalProject &&
         typeof document !== 'undefined' &&
