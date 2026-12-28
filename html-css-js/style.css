@@ -663,25 +663,48 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
   100%{opacity:1;transform:scale(1)}
 }
 
+#process{overflow-x:hidden;overflow-x:clip}
 .process-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr);gap:clamp(24px,3vw,40px);align-items:start}
-.process-head{min-width:0;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.process-head{min-width:0}
 .process-heading{margin:0 auto;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.1;color:var(--accent);text-align:center;overflow-wrap:break-word}
+.process-word{display:inline-block}
+#process[data-head-reveal="pending"] .process-word{opacity:0;transform:translateY(10px) scale(.72);animation:none}
+#process[data-head-reveal="visible"] .process-word{animation:processWordPop .38s cubic-bezier(.34,1.56,.64,1) calc(var(--w,0) * .08s) both}
+#process:not([data-head-reveal="pending"]) #process-heading .title-underline-target::after{transform:scaleX(1)}
+#process[data-head-reveal="pending"] #process-heading .title-underline-target::after{transform:scaleX(0);transition:none}
+#process[data-head-reveal="visible"] #process-heading .title-underline-target::after{transform:scaleX(1);transition:transform .55s cubic-bezier(.22,1,.36,1) .52s}
 .process-content{min-width:0}
 .process-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-.process-card{position:relative;overflow:hidden;min-width:0;height:100%;padding:clamp(20px,2.2vw,28px);border:1px solid var(--surface-border);border-radius:28px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 32px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:flex-start;text-align:left;transition:opacity .55s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 140ms),transform .55s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 140ms),border-color .25s ease}
+.process-card{position:relative;overflow:hidden;min-width:0;height:100%;padding:clamp(20px,2.2vw,28px);border:1px solid var(--surface-border);border-radius:28px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 32px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:flex-start;text-align:left;transform-origin:center top;transition:border-color .25s ease,translate .28s cubic-bezier(.22,1,.36,1)}
 .process-card::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-65%;width:55%;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 0%,color-mix(in srgb,var(--accent) 16%,transparent) 45%,color-mix(in srgb,var(--accent) 26%,transparent) 50%,color-mix(in srgb,var(--accent) 16%,transparent) 55%,transparent 100%);opacity:0;transform:translateX(0) skewX(-18deg);animation:serviceCardSweep 8s ease-in-out calc(var(--i,0) * 1.4s) infinite}
 #process:not([data-in-view="true"]) .process-card::after{animation-play-state:paused}
 .process-card:focus-visible{border-radius:28px}
-.process-card:focus-visible,.process-card:active,.process-card.is-tapped{transform:translateY(-5px);border-color:var(--accent);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease;transition-delay:0ms}
+.process-card:focus-visible,.process-card:active,.process-card.is-tapped{translate:0 -5px;border-color:var(--accent)}
 @media (hover: hover){
-  .process-card:hover{transform:translateY(-5px);border-color:var(--accent);transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease;transition-delay:0ms}
+  .process-card:hover{translate:0 -5px;border-color:var(--accent)}
 }
 .process-card h3,.process-card p{position:relative;z-index:1;transition:none}
 .process-card h3{margin:0 0 12px;font-family:var(--display);font-weight:700;font-size:clamp(1.22rem,1.8vw,1.5rem);line-height:1.22;color:var(--ink);min-height:calc(2 * 1.22em);overflow-wrap:break-word}
 .process-card p{margin:0;font-family:var(--body);font-size:1.05rem;line-height:1.7;color:var(--muted);overflow-wrap:break-word}
-#process[data-reveal="pending"] .process-head{opacity:0;transform:translateY(14px)}
-#process[data-reveal="pending"] .process-card{opacity:0;transform:translateY(22px)}
-#process[data-reveal="visible"] .process-card{opacity:1;transform:translateY(0)}
+@media (min-width:900px){
+  #process[data-reveal="pending"] .process-card{opacity:0;transform:perspective(1000px) rotateX(-70deg);animation:none}
+  #process[data-reveal="visible"] .process-card{animation:processCardSwing 1.15s cubic-bezier(.22,1,.36,1) calc(.42s + var(--i,0) * .3s) 1 both}
+}
+@media (max-width:899px){
+  #process .process-card[data-card-reveal="pending"]{opacity:0;transform:perspective(1000px) rotateX(-70deg);animation:none}
+  #process .process-card[data-card-reveal="visible"]{animation:processCardSwing 1.15s cubic-bezier(.22,1,.36,1) 0s 1 both}
+}
+@keyframes processWordPop{
+  0%{opacity:0;transform:translateY(10px) scale(.72)}
+  68%{opacity:1;transform:translateY(-2px) scale(1.08)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes processCardSwing{
+  0%{opacity:0;transform:perspective(1000px) rotateX(-70deg)}
+  38%{opacity:1;transform:perspective(1000px) rotateX(14deg)}
+  68%{opacity:1;transform:perspective(1000px) rotateX(-7deg)}
+  100%{opacity:1;transform:perspective(1000px) rotateX(0deg)}
+}
 
 #projects{position:relative;overflow-x:clip;isolation:isolate}
 #projects::before{content:"";position:absolute;inset:-80px 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 36% at 18% 36%,var(--glow) 0%,transparent 72%),radial-gradient(ellipse 42% 38% at 84% 66%,color-mix(in srgb,var(--accent) 18%,transparent) 0%,transparent 74%);opacity:.75}
@@ -1038,6 +1061,7 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   #site-header .nav-menu a[data-section],:where(#site-header.menu-open) .nav-menu a[data-section],:where(#site-header.menu-open.menu-links-ready) .nav-menu a[data-section],#site-header .menu-email-row,:where(#site-header.menu-open) .menu-email-row{opacity:1;transform:none;transition:color .2s ease,background-color .2s ease;transition-delay:0s}
   .nav-menu a[data-section]::before,.nav-menu a[data-section]::after{transition:opacity .2s ease}
   .btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu a[data-section]:hover,.nav-menu a[data-section]:focus-visible,.nav-menu a[data-section]:active,.uni-card:hover,.uni-card:active,.uni-card.is-tapped,#university:not([data-uni-reveal="pending"]) .uni-card:hover,#university:not([data-uni-reveal="pending"]) .uni-card:active,#university:not([data-uni-reveal="pending"]) .uni-card.is-tapped,#stack .skill-card:hover,#stack .skill-card:active,#stack .skill-card.is-tapped,.skill-tag:hover,.skill-tag:active,.skill-tag.is-tapped,.process-card:hover,.process-card:focus-visible,.process-card:active,.process-card.is-tapped,#work .service-card:hover,#work .service-card:focus-visible,#work .service-card:active,#work .service-card.is-tapped,.project-card:hover .project-img,.project-card:focus-within .project-img,.project-card.is-open .project-img,.project-action-btn:hover,.project-action-btn:focus-visible,.edu-body:hover,#education:not([data-reveal="pending"]) .edu-body:hover,#education:not([data-reveal="pending"]) .edu-body:focus-visible,#education:not([data-reveal="pending"]) .edu-body:active,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
+  .process-card:hover,.process-card:focus-visible,.process-card:active,.process-card.is-tapped{translate:none}
   .nav-menu a[data-section]:hover::after,.nav-menu a[data-section]:focus-visible::after,.nav-menu a[data-section]:active::after,.nav-menu a[data-section].active::after,.nav-menu a[data-section][aria-current="true"]::after,.nav-menu a[data-section][aria-current="page"]::after{transform:translateY(-50%)}
   @media (min-width:900px){
     #site-header:not(.nav-collapsed) .nav-menu > a[data-section]::after,#site-header:not(.nav-collapsed) .nav-more-btn::after,#site-header:not(.nav-collapsed) .nav-more-menu,#site-header:not(.nav-collapsed) .nav-more-chevron{transition:none}
@@ -1050,12 +1074,13 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   #education[data-reveal="pending"] .edu-item::before,#education[data-reveal="visible"] .edu-item::before{opacity:1;transform:translateX(-50%) scale(1);transition:none}
   #education[data-reveal="pending"] .edu-line,#education[data-reveal="visible"] .edu-line{opacity:1;transform:translateX(-50%) scaleY(1);transition:none}
   #education[data-reveal="pending"] .edu-body,#education[data-reveal="visible"] .edu-body,#education[data-reveal="pending"] .edu-body > *,#education[data-reveal="visible"] .edu-body > *{opacity:1;transform:none;transition:none}
-  #about[data-reveal="pending"] .info-card,.info-cards[data-reveal="pending"] .info-card,#about[data-about-reveal="pending"] #about-heading,#about[data-about-reveal="pending"] .about-body,#about[data-about-reveal="pending"] .info-card,#about[data-about-reveal="pending"] .info-card:nth-child(n),#about[data-about-reveal="pending"] .info-card-icon,#about[data-about-reveal="visible"] #about-heading,#about[data-about-reveal="visible"] .about-body,#about[data-about-reveal="visible"] .info-card,#about[data-about-reveal="visible"] .info-card-icon,#university[data-uni-reveal="pending"] .uni-card,#university[data-uni-reveal="pending"] .uni-head-icon-wrap,#university[data-uni-reveal="pending"] .uni-head-text,#university[data-uni-reveal="pending"] .uni-detail-block,#university[data-uni-reveal="pending"] .uni-progress-head,#university[data-uni-reveal="pending"] .uni-progress-track,#university[data-uni-reveal="pending"] .uni-divider,#university[data-uni-reveal="pending"] .uni-footer,#university[data-uni-reveal="visible"] .uni-card,#university[data-uni-reveal="visible"] .uni-head-icon-wrap,#university[data-uni-reveal="visible"] .uni-head-text,#university[data-uni-reveal="visible"] .uni-detail-block,#university[data-uni-reveal="visible"] .uni-progress-head,#university[data-uni-reveal="visible"] .uni-progress-track,#university[data-uni-reveal="visible"] .uni-divider,#university[data-uni-reveal="visible"] .uni-footer,#education[data-reveal="pending"] .edu-item,.edu-item,#process[data-reveal="pending"] .process-head,#process[data-reveal="pending"] .process-card,.process-head,#work[data-reveal="pending"] .service-card,#testimonials[data-reveal="pending"] .slider{opacity:1;transform:none;transition:none;animation:none}
+  #about[data-reveal="pending"] .info-card,.info-cards[data-reveal="pending"] .info-card,#about[data-about-reveal="pending"] #about-heading,#about[data-about-reveal="pending"] .about-body,#about[data-about-reveal="pending"] .info-card,#about[data-about-reveal="pending"] .info-card:nth-child(n),#about[data-about-reveal="pending"] .info-card-icon,#about[data-about-reveal="visible"] #about-heading,#about[data-about-reveal="visible"] .about-body,#about[data-about-reveal="visible"] .info-card,#about[data-about-reveal="visible"] .info-card-icon,#university[data-uni-reveal="pending"] .uni-card,#university[data-uni-reveal="pending"] .uni-head-icon-wrap,#university[data-uni-reveal="pending"] .uni-head-text,#university[data-uni-reveal="pending"] .uni-detail-block,#university[data-uni-reveal="pending"] .uni-progress-head,#university[data-uni-reveal="pending"] .uni-progress-track,#university[data-uni-reveal="pending"] .uni-divider,#university[data-uni-reveal="pending"] .uni-footer,#university[data-uni-reveal="visible"] .uni-card,#university[data-uni-reveal="visible"] .uni-head-icon-wrap,#university[data-uni-reveal="visible"] .uni-head-text,#university[data-uni-reveal="visible"] .uni-detail-block,#university[data-uni-reveal="visible"] .uni-progress-head,#university[data-uni-reveal="visible"] .uni-progress-track,#university[data-uni-reveal="visible"] .uni-divider,#university[data-uni-reveal="visible"] .uni-footer,#education[data-reveal="pending"] .edu-item,.edu-item,#process[data-reveal="pending"] .process-head,#process[data-reveal="pending"] .process-card,#process[data-reveal="visible"] .process-card,#process[data-head-reveal="pending"] .process-word,#process[data-head-reveal="visible"] .process-word,#process .process-card[data-card-reveal="pending"],#process .process-card[data-card-reveal="visible"],.process-head,#work[data-reveal="pending"] .service-card,#testimonials[data-reveal="pending"] .slider{opacity:1;transform:none;transition:none;animation:none}
   .projects-grid{gap:24px;padding-bottom:0}
   .projects-row{--stack-scale:1 !important;--stack-dim:0 !important;position:static;top:auto;z-index:auto}
   .project-card{transform:none;will-change:auto}
   .project-card::after{display:none}
   #university .uni-head-icon-wrap{animation:none}
   #university .uni-progress-fill{transform:scaleX(1) !important;will-change:auto}
+  #process[data-head-reveal="pending"] #process-heading .title-underline-target::after,#process[data-head-reveal="visible"] #process-heading .title-underline-target::after{transform:scaleX(1);transition:none}
   #about[data-about-reveal="pending"] #about-heading::after,#about[data-about-reveal="visible"] #about-heading::after{transform:translateX(-50%) scaleX(1);transition:none}
 }

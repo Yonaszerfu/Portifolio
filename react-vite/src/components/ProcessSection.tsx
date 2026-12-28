@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import HeadingLastWord from './HeadingLastWord'
+import { Fragment, useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { CSSVarStyle, ProcessCardItem, ProcessContent } from '../types/portfolio'
 
 // Stack & Process cards — add, remove, or edit card titles and descriptions here
@@ -23,16 +22,26 @@ interface ProcessSectionProps {
 }
 
 export default function ProcessSection({ process }: ProcessSectionProps) {
-  const [visible, setVisible] = useState<boolean>(() =>
-    typeof window !== 'undefined' &&
-    (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window))
+  const isStaticEnv = () =>
+    typeof window === 'undefined' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    !('IntersectionObserver' in window)
+
+  const [isMobileView, setIsMobileView] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 899px)').matches
+  )
+  const [headVisible, setHeadVisible] = useState<boolean>(() => isStaticEnv())
+  const [sectionCardsVisible, setSectionCardsVisible] = useState<boolean>(() => isStaticEnv())
+  const [mobileCardsVisible, setMobileCardsVisible] = useState<boolean[]>(() =>
+    PROCESS_CARDS.map(() => isStaticEnv())
   )
   const [inView, setInView] = useState<boolean>(() =>
     typeof window !== 'undefined' && !('IntersectionObserver' in window)
   )
   const [tappedCard, setTappedCard] = useState<number | null>(null)
   const sectionRef = useRef<HTMLElement | null>(null)
+  const headRef = useRef<HTMLDivElement | null>(null)
+  const cardRefs = useRef<Array<HTMLLIElement | null>>([])
   const tapTimerRef = useRef<number>(0)
   const tapStartRef = useRef<{ x: number; y: number; id: number } | null>(null)
 
@@ -108,52 +117,150 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
   }, [])
 
   useEffect(() => {
-    const el = sectionRef.current
-    if (!el || visible) return
-
+    const mobileMq = window.matchMedia('(max-width: 899px)')
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motionQuery.matches || !('IntersectionObserver' in window)) {
-      setVisible(true)
-      return
+    const onMqChange = () => {
+      setIsMobileView(mobileMq.matches)
+    }
+    setIsMobileView(mobileMq.matches)
+    mobileMq.addEventListener('change', onMqChange)
+
+    const markAllVisible = () => {
+      setHeadVisible(true)
+      setSectionCardsVisible(true)
+      setMobileCardsVisible(PROCESS_CARDS.map(() => true))
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.15 }
-    )
-    observer.observe(el)
+    if (motionQuery.matches || !('IntersectionObserver' in window)) {
+      markAllVisible()
+      return () => mobileMq.removeEventListener('change', onMqChange)
+    }
+
+    const sectionEl = sectionRef.current
+    const headEl = headRef.current
+    let sectionObs: IntersectionObserver | null = null
+    let headObs: IntersectionObserver | null = null
+    let cardsObs: IntersectionObserver | null = null
+
+    if (mobileMq.matches) {
+      if (headEl) {
+        setHeadVisible(false)
+        headObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) {
+                setHeadVisible(false)
+              } else if (entry.intersectionRatio >= 0.2) {
+                setHeadVisible(true)
+              }
+            })
+          },
+          { threshold: [0, 0.2] }
+        )
+        headObs.observe(headEl)
+      }
+
+      setMobileCardsVisible(PROCESS_CARDS.map(() => false))
+      cardsObs = new IntersectionObserver(
+        (entries) => {
+          setMobileCardsVisible((prev) => {
+            let next = prev
+            entries.forEach((entry) => {
+              const idx = Number((entry.target as HTMLElement).dataset.cardIdx)
+              if (Number.isNaN(idx)) return
+              if (!entry.isIntersecting) {
+                if (next[idx]) {
+                  if (next === prev) next = prev.slice()
+                  next[idx] = false
+                }
+              } else if (entry.intersectionRatio >= 0.2) {
+                if (!next[idx]) {
+                  if (next === prev) next = prev.slice()
+                  next[idx] = true
+                }
+              }
+            })
+            return next
+          })
+        },
+        { threshold: [0, 0.2] }
+      )
+      cardRefs.current.forEach((cardEl) => {
+        if (cardEl && cardsObs) cardsObs.observe(cardEl)
+      })
+    } else if (sectionEl) {
+      setHeadVisible(false)
+      setSectionCardsVisible(false)
+      sectionObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              setHeadVisible(false)
+              setSectionCardsVisible(false)
+            } else if (entry.intersectionRatio >= 0.2) {
+              setHeadVisible(true)
+              setSectionCardsVisible(true)
+            }
+          })
+        },
+        { threshold: [0, 0.2] }
+      )
+      sectionObs.observe(sectionEl)
+    }
 
     const onMotionChange = () => {
       if (motionQuery.matches) {
-        setVisible(true)
-        observer.disconnect()
+        if (sectionObs) sectionObs.disconnect()
+        if (headObs) headObs.disconnect()
+        if (cardsObs) cardsObs.disconnect()
+        markAllVisible()
       }
     }
     motionQuery.addEventListener('change', onMotionChange)
 
     return () => {
-      observer.disconnect()
+      mobileMq.removeEventListener('change', onMqChange)
       motionQuery.removeEventListener('change', onMotionChange)
+      if (sectionObs) sectionObs.disconnect()
+      if (headObs) headObs.disconnect()
+      if (cardsObs) cardsObs.disconnect()
     }
-  }, [visible])
+  }, [isMobileView])
+
+  const headingWords = process.heading.trim().split(/\s+/)
 
   return (
     <section
       id="process"
       ref={sectionRef}
-      data-reveal={visible ? 'visible' : 'pending'}
+      data-head-reveal={headVisible ? 'visible' : 'pending'}
+      data-reveal={isMobileView ? undefined : sectionCardsVisible ? 'visible' : 'pending'}
       data-in-view={inView ? 'true' : 'false'}
       aria-labelledby="process-heading"
     >
       <div className="wrap process-layout">
-        <div className="process-head">
+        <div className="process-head" ref={headRef}>
           <h2 id="process-heading" className="process-heading has-underline-target">
-            <HeadingLastWord text={process.heading} />
+            {headingWords.map((word, wIdx) => {
+              const wordStyle: CSSVarStyle = { '--w': wIdx }
+              const span = (
+                <span className="process-word" style={wordStyle}>
+                  {word}
+                </span>
+              )
+              if (wIdx === headingWords.length - 1) {
+                return (
+                  <span key={`${word}-${wIdx}`} className="title-underline-target">
+                    {span}
+                  </span>
+                )
+              }
+              return (
+                <Fragment key={`${word}-${wIdx}`}>
+                  {span}{' '}
+                </Fragment>
+              )
+            })}
           </h2>
         </div>
 
@@ -169,8 +276,14 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
               const style: CSSVarStyle = { '--i': idx }
               return (
                 <li
+                  ref={(el) => {
+                    cardRefs.current[idx] = el
+                  }}
                   className={`process-card${tappedCard === idx ? ' is-tapped' : ''}`}
                   data-card-idx={idx}
+                  data-card-reveal={
+                    isMobileView ? (mobileCardsVisible[idx] ? 'visible' : 'pending') : undefined
+                  }
                   key={card.title}
                   tabIndex={0}
                   style={style}

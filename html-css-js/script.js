@@ -803,6 +803,29 @@
   var processSection=document.getElementById('process');
   var processCardsList=document.getElementById('process-cards');
   if(processSection){
+    var processHeadingEl=document.getElementById('process-heading');
+    var processHeadEl=processSection.querySelector('.process-head');
+    if(processHeadingEl){
+      var rawProcHeading=(processHeadingEl.textContent||'How I approach the work.').trim();
+      var procWords=rawProcHeading.split(/\s+/);
+      processHeadingEl.textContent='';
+      procWords.forEach(function(word,wIdx){
+        if(wIdx>0){processHeadingEl.appendChild(document.createTextNode(' '));}
+        var wordSpan=document.createElement('span');
+        wordSpan.className='process-word';
+        wordSpan.style.setProperty('--w',String(wIdx));
+        wordSpan.textContent=word;
+        if(wIdx===procWords.length-1){
+          var ulWrap=document.createElement('span');
+          ulWrap.className='title-underline-target';
+          ulWrap.appendChild(wordSpan);
+          processHeadingEl.appendChild(ulWrap);
+        }else{
+          processHeadingEl.appendChild(wordSpan);
+        }
+      });
+    }
+    var processCards=[];
     if(processCardsList&&PROCESS_CARDS.length){
       processCardsList.textContent='';
       PROCESS_CARDS.forEach(function(item,idx){
@@ -820,6 +843,7 @@
         li.appendChild(h3);
         li.appendChild(p);
         processCardsList.appendChild(li);
+        processCards.push(li);
       });
 
       var activeProcessCard=null;
@@ -877,25 +901,91 @@
     }else{
       processSection.setAttribute('data-in-view','true');
     }
-    if(!motionQuery.matches&&'IntersectionObserver' in window){
-      processSection.setAttribute('data-reveal','pending');
-      var processObs=new IntersectionObserver(function(entries){
-        if(entries.some(function(entry){return entry.isIntersecting;})){
-          processSection.setAttribute('data-reveal','visible');
-          processObs.disconnect();
-        }
-      },{threshold:0.15});
-      processObs.observe(processSection);
-      if(motionQuery.addEventListener){
-        motionQuery.addEventListener('change',function(){
-          if(motionQuery.matches){
-            processSection.setAttribute('data-reveal','visible');
-            processObs.disconnect();
-          }
-        });
-      }
-    }else{
+    var procMobileMq=window.matchMedia('(max-width:899px)');
+    var processSectionObs=null;
+    var processHeadObs=null;
+    var processCardsObs=null;
+
+    function disconnectProcessObs(){
+      if(processSectionObs){processSectionObs.disconnect();processSectionObs=null;}
+      if(processHeadObs){processHeadObs.disconnect();processHeadObs=null;}
+      if(processCardsObs){processCardsObs.disconnect();processCardsObs=null;}
+    }
+
+    function setAllProcessVisible(){
+      disconnectProcessObs();
+      processSection.setAttribute('data-head-reveal','visible');
       processSection.setAttribute('data-reveal','visible');
+      processCards.forEach(function(card){card.setAttribute('data-card-reveal','visible');});
+    }
+
+    function setupProcessReveal(){
+      disconnectProcessObs();
+      if(motionQuery.matches||!('IntersectionObserver' in window)){
+        setAllProcessVisible();
+        return;
+      }
+      if(procMobileMq.matches){
+        processSection.removeAttribute('data-reveal');
+        processSection.setAttribute('data-head-reveal','pending');
+        processCards.forEach(function(card){card.setAttribute('data-card-reveal','pending');});
+
+        if(processHeadEl){
+          processHeadObs=new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+              if(!entry.isIntersecting){
+                processSection.setAttribute('data-head-reveal','pending');
+              }else if(entry.intersectionRatio>=0.2){
+                processSection.setAttribute('data-head-reveal','visible');
+              }
+            });
+          },{threshold:[0,0.2]});
+          processHeadObs.observe(processHeadEl);
+        }
+
+        if(processCards.length){
+          processCardsObs=new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+              if(!entry.isIntersecting){
+                entry.target.setAttribute('data-card-reveal','pending');
+              }else if(entry.intersectionRatio>=0.2){
+                entry.target.setAttribute('data-card-reveal','visible');
+              }
+            });
+          },{threshold:[0,0.2]});
+          processCards.forEach(function(card){processCardsObs.observe(card);});
+        }
+      }else{
+        processCards.forEach(function(card){card.removeAttribute('data-card-reveal');});
+        processSection.setAttribute('data-head-reveal','pending');
+        processSection.setAttribute('data-reveal','pending');
+        processSectionObs=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(!entry.isIntersecting){
+              processSection.setAttribute('data-head-reveal','pending');
+              processSection.setAttribute('data-reveal','pending');
+            }else if(entry.intersectionRatio>=0.2){
+              processSection.setAttribute('data-head-reveal','visible');
+              processSection.setAttribute('data-reveal','visible');
+            }
+          });
+        },{threshold:[0,0.2]});
+        processSectionObs.observe(processSection);
+      }
+    }
+
+    setupProcessReveal();
+    if(procMobileMq.addEventListener){
+      procMobileMq.addEventListener('change',setupProcessReveal);
+    }
+    if(motionQuery.addEventListener){
+      motionQuery.addEventListener('change',function(){
+        if(motionQuery.matches){
+          setAllProcessVisible();
+        }else{
+          setupProcessReveal();
+        }
+      });
     }
   }
 
@@ -2298,7 +2388,7 @@
     introRaf=requestAnimationFrame(tickIntro);
   }
   var setupTitleUnderlines=function(){
-    var titleEls=document.querySelectorAll('section > .wrap > h2:not(#about-heading), .section-heading:not(#about-heading), .process-heading, #contact h2');
+    var titleEls=document.querySelectorAll('section > .wrap > h2:not(#about-heading):not(#process-heading), .section-heading:not(#about-heading):not(#process-heading), #contact h2');
     if(!titleEls.length){return;}
     if(motionQuery.matches||!('IntersectionObserver' in window)){
       titleEls.forEach(function(el){el.classList.add('is-title-visible');});
