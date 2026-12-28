@@ -2038,8 +2038,8 @@
       if(document.body&&!menuOpen){document.body.style.overflow=prevBodyOverflow;}
       var topEl=document.getElementById('top');
       if(topEl){try{topEl.focus({preventScroll:true});}catch(e){topEl.focus();}}
-      setRoleList(getDict().hero.roles);
-      resetStatusBadge(getDict().hero.statusWords);
+      setRoleList(roleList);
+      resetStatusBadge(statusWords);
       scheduleHeroIntroAfterReady();
       window.dispatchEvent(new CustomEvent('intro:done'));
     };
