@@ -437,11 +437,11 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 #about[data-about-reveal="pending"] .info-card:nth-child(3){transform:translate3d(-34px,28px,0) scale(.94)}
 #about[data-about-reveal="pending"] .info-card:nth-child(4){transform:translate3d(34px,28px,0) scale(.94)}
 #about[data-about-reveal="pending"] .info-card-icon{opacity:0;transform:scale(.45) rotate(-28deg);animation:none}
-#about[data-about-reveal="visible"] #about-heading{opacity:1;transform:translateY(0);transition:opacity .5s cubic-bezier(.22,1,.36,1) 0s,transform .5s cubic-bezier(.22,1,.36,1) 0s}
-#about[data-about-reveal="visible"] #about-heading::after{transform:scaleX(1);transition:transform .55s cubic-bezier(.22,1,.36,1) .4s}
-#about[data-about-reveal="visible"] .about-body{opacity:1;transform:translateY(0);transition:opacity .55s cubic-bezier(.22,1,.36,1) .6s,transform .55s cubic-bezier(.22,1,.36,1) .6s}
-#about[data-about-reveal="visible"] .info-card{opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity .55s cubic-bezier(.22,1,.36,1) calc(1.2s + var(--i,0) * .15s),transform .55s cubic-bezier(.22,1,.36,1) calc(1.2s + var(--i,0) * .15s),border-color .2s ease 0ms,box-shadow .2s ease 0ms}
-#about[data-about-reveal="visible"] .info-card-icon{animation:infoIconPopSpin .48s cubic-bezier(.22,1,.36,1) calc(1.62s + var(--i,0) * .15s) both}
+#about[data-about-reveal="visible"] #about-heading{opacity:1;transform:translateY(0);transition:opacity .85s cubic-bezier(.22,1,.36,1) 0s,transform .85s cubic-bezier(.22,1,.36,1) 0s}
+#about[data-about-reveal="visible"] #about-heading::after{transform:scaleX(1);transition:transform .85s cubic-bezier(.22,1,.36,1) .4s}
+#about[data-about-reveal="visible"] .about-body{opacity:1;transform:translateY(0);transition:opacity .9s cubic-bezier(.22,1,.36,1) .6s,transform .9s cubic-bezier(.22,1,.36,1) .6s}
+#about[data-about-reveal="visible"] .info-card{opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity .9s cubic-bezier(.22,1,.36,1) calc(1.2s + var(--i,0) * .15s),transform .9s cubic-bezier(.22,1,.36,1) calc(1.2s + var(--i,0) * .15s),border-color .2s ease 0ms,box-shadow .2s ease 0ms}
+#about[data-about-reveal="visible"] .info-card-icon{animation:infoIconPopSpin .75s cubic-bezier(.22,1,.36,1) calc(1.9s + var(--i,0) * .15s) both}
 @keyframes infoIconPopSpin{
   0%{opacity:0;transform:scale(.45) rotate(-28deg)}
   65%{opacity:1;transform:scale(1.14) rotate(12deg)}
