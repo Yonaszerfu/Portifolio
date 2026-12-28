@@ -1,8 +1,7 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
-import FadeIn from './FadeIn'
+import { Fragment, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import SocialLinks from './SocialLinks'
 import { FORMSPREE_ID } from '../data/site'
-import type { ContactContent } from '../types/portfolio'
+import type { CSSVarStyle, ContactContent } from '../types/portfolio'
 
 interface FormValues {
   name: string
@@ -25,6 +24,85 @@ export default function Contact({ contact }: ContactProps) {
   const [formValues, setFormValues] = useState<FormValues>({ name: '', email: '', message: '' })
   const [formErrors, setFormErrors] = useState<FormErrors>({})
   const [formState, setFormState] = useState<FormState>({ status: 'idle', message: '' })
+  const [infoVisible, setInfoVisible] = useState<boolean>(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window))
+  )
+  const [formVisible, setFormVisible] = useState<boolean>(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window))
+  )
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const infoRef = useRef<HTMLDivElement | null>(null)
+  const formRef = useRef<HTMLFormElement | null>(null)
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current
+    const infoEl = infoRef.current
+    const formEl = formRef.current
+    if (!sectionEl) return
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const phoneQuery = window.matchMedia('(max-width: 860px)')
+    let observer: IntersectionObserver | null = null
+
+    const setup = () => {
+      if (observer) {
+        observer.disconnect()
+        observer = null
+      }
+      if (motionQuery.matches || !('IntersectionObserver' in window)) {
+        setInfoVisible(true)
+        setFormVisible(true)
+        return
+      }
+      if (phoneQuery.matches) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              let next: boolean | null = null
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.2) next = true
+              else if (!entry.isIntersecting) next = false
+              if (next === null) return
+              if (entry.target === infoEl) setInfoVisible(next)
+              else if (entry.target === formEl) setFormVisible(next)
+            })
+          },
+          { threshold: [0, 0.2] }
+        )
+        if (infoEl) observer.observe(infoEl)
+        if (formEl) observer.observe(formEl)
+      } else {
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+                setInfoVisible(true)
+                setFormVisible(true)
+              } else if (!entry.isIntersecting) {
+                setInfoVisible(false)
+                setFormVisible(false)
+              }
+            })
+          },
+          { threshold: [0, 0.2] }
+        )
+        observer.observe(sectionEl)
+      }
+    }
+
+    setup()
+    phoneQuery.addEventListener('change', setup)
+    motionQuery.addEventListener('change', setup)
+
+    return () => {
+      if (observer) observer.disconnect()
+      phoneQuery.removeEventListener('change', setup)
+      motionQuery.removeEventListener('change', setup)
+    }
+  }, [])
 
   const validate = (values: FormValues): FormErrors => {
     const next: FormErrors = {}
@@ -74,18 +152,37 @@ export default function Contact({ contact }: ContactProps) {
     }
   }
 
+  const headingWords = contact.heading.trim().split(/\s+/).filter(Boolean)
+
   return (
-    <section id="contact">
-      <FadeIn className="wrap contact-grid">
-        <div className="contact-info">
-          <h2>{contact.heading}</h2>
+    <section id="contact" ref={sectionRef}>
+      <div className="wrap contact-grid">
+        <div
+          ref={infoRef}
+          className="contact-info"
+          data-info-reveal={infoVisible ? 'visible' : 'pending'}
+        >
+          <h2>
+            {headingWords.map((word, idx) => (
+              <Fragment key={`${word}-${idx}`}>
+                {idx > 0 ? ' ' : null}
+                <span className="contact-word-mask">
+                  <span className="contact-word" style={{ '--w': idx } as CSSVarStyle}>
+                    {word}
+                  </span>
+                </span>
+              </Fragment>
+            ))}
+          </h2>
           <p>{contact.intro}</p>
-          <SocialLinks className="contact-social" showLabels />
+          <SocialLinks className="contact-social" showLabels staggered />
         </div>
 
         <form
+          ref={formRef}
           id="contact-form"
           className="contact-form"
+          data-form-reveal={formVisible ? 'visible' : 'pending'}
           action={`https://formspree.io/f/${FORMSPREE_ID}`}
           method="POST"
           noValidate
@@ -152,7 +249,7 @@ export default function Contact({ contact }: ContactProps) {
             </p>
           )}
         </form>
-      </FadeIn>
+      </div>
     </section>
   )
 }

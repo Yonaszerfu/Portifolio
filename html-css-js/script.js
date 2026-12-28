@@ -1670,6 +1670,89 @@
     }
   }
 
+  var contactSection=document.getElementById('contact');
+  if(contactSection){
+    var contactInfoEl=contactSection.querySelector('.contact-info');
+    var contactFormEl=document.getElementById('contact-form');
+    var contactHeadingEl=contactInfoEl?contactInfoEl.querySelector('h2'):null;
+    if(contactHeadingEl&&!contactHeadingEl.querySelector('.contact-word')){
+      var headingWords=(contactHeadingEl.textContent||'').trim().split(/\s+/).filter(Boolean);
+      if(headingWords.length){
+        contactHeadingEl.textContent='';
+        headingWords.forEach(function(word,idx){
+          if(idx>0){contactHeadingEl.appendChild(document.createTextNode(' '));}
+          var mask=document.createElement('span');
+          mask.className='contact-word-mask';
+          var span=document.createElement('span');
+          span.className='contact-word';
+          span.style.setProperty('--w',String(idx));
+          span.textContent=word;
+          mask.appendChild(span);
+          contactHeadingEl.appendChild(mask);
+        });
+      }
+    }
+
+    var contactPhoneQuery=window.matchMedia('(max-width:860px)');
+    var contactObserver=null;
+    var setContactInfoState=function(state){
+      if(contactInfoEl){contactInfoEl.setAttribute('data-info-reveal',state);}
+    };
+    var setContactFormState=function(state){
+      if(contactFormEl){contactFormEl.setAttribute('data-form-reveal',state);}
+    };
+    var initContactObserver=function(){
+      if(contactObserver){contactObserver.disconnect();contactObserver=null;}
+      if(motionQuery.matches||!('IntersectionObserver' in window)){
+        setContactInfoState('visible');
+        setContactFormState('visible');
+        return;
+      }
+      if(contactPhoneQuery.matches){
+        contactObserver=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            var state=null;
+            if(entry.isIntersecting&&entry.intersectionRatio>=0.2){state='visible';}
+            else if(!entry.isIntersecting){state='pending';}
+            if(!state){return;}
+            if(entry.target===contactInfoEl){setContactInfoState(state);}
+            else if(entry.target===contactFormEl){setContactFormState(state);}
+          });
+        },{threshold:[0,0.2]});
+        if(contactInfoEl){contactObserver.observe(contactInfoEl);}
+        if(contactFormEl){contactObserver.observe(contactFormEl);}
+      }else{
+        contactObserver=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting&&entry.intersectionRatio>=0.2){
+              setContactInfoState('visible');
+              setContactFormState('visible');
+            }else if(!entry.isIntersecting){
+              setContactInfoState('pending');
+              setContactFormState('pending');
+            }
+          });
+        },{threshold:[0,0.2]});
+        contactObserver.observe(contactSection);
+      }
+    };
+
+    if(motionQuery.matches||!('IntersectionObserver' in window)){
+      setContactInfoState('visible');
+      setContactFormState('visible');
+    }else{
+      setContactInfoState('pending');
+      setContactFormState('pending');
+      if(root.hasAttribute('data-intro')){
+        window.addEventListener('intro:done',initContactObserver,{once:true});
+      }else{
+        initContactObserver();
+      }
+      if(contactPhoneQuery.addEventListener){contactPhoneQuery.addEventListener('change',initContactObserver);}
+      if(motionQuery.addEventListener){motionQuery.addEventListener('change',initContactObserver);}
+    }
+  }
+
   var CONTACT_MESSAGES={
     submit:'Send message',
     sending:'Sending...',
@@ -2438,7 +2521,7 @@
     introRaf=requestAnimationFrame(tickIntro);
   }
   var setupTitleUnderlines=function(){
-    var titleEls=document.querySelectorAll('section > .wrap > h2:not(#about-heading):not(#process-heading):not(#testimonials-heading), .section-heading:not(#about-heading):not(#process-heading):not(#testimonials-heading), #contact h2');
+    var titleEls=document.querySelectorAll('section > .wrap > h2:not(#about-heading):not(#process-heading):not(#testimonials-heading), .section-heading:not(#about-heading):not(#process-heading):not(#testimonials-heading)');
     if(!titleEls.length){return;}
     if(motionQuery.matches||!('IntersectionObserver' in window)){
       titleEls.forEach(function(el){el.classList.add('is-title-visible');});
