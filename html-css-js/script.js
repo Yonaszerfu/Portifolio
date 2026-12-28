@@ -389,7 +389,18 @@
     EDUCATION_DATA.forEach(function(item,idx){
       var li=document.createElement('li');
       li.className='edu-item'+(item.current?' is-current':'');
-      li.style.transitionDelay=(idx*90)+'ms';
+      li.style.setProperty('--edu-i',String(idx));
+
+      if(idx<EDUCATION_DATA.length-1){
+        var lineEl=document.createElement('span');
+        lineEl.className='edu-line';
+        lineEl.setAttribute('aria-hidden','true');
+        li.appendChild(lineEl);
+      }
+      var rippleEl=document.createElement('span');
+      rippleEl.className='edu-ripple';
+      rippleEl.setAttribute('aria-hidden','true');
+      li.appendChild(rippleEl);
 
       var dateCol=document.createElement('div');
       dateCol.className='edu-date-col';
@@ -435,19 +446,53 @@
       eduList.appendChild(li);
     });
 
-    var eduMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
-    if(eduMotionQuery.matches||!('IntersectionObserver' in window)){
-      eduSection.setAttribute('data-reveal','visible');
-    }else{
-      eduSection.setAttribute('data-reveal','pending');
-      var eduObserver=new IntersectionObserver(function(entries){
-        if(entries.some(function(entry){return entry.isIntersecting;})){
-          eduSection.setAttribute('data-reveal','visible');
-          eduObserver.disconnect();
-        }
-      },{threshold:0.15});
-      eduObserver.observe(eduSection);
+    function updateEduOrigins(){
+      var listCs=getComputedStyle(eduList);
+      var axisX=parseFloat(listCs.getPropertyValue('--edu-axis'))||220;
+      var dotY=parseFloat(listCs.getPropertyValue('--edu-dot-y'))||14.5;
+      var items=eduList.querySelectorAll('.edu-item');
+      items.forEach(function(li){
+        var body=li.querySelector('.edu-body');
+        if(!body){return;}
+        var origX=axisX-body.offsetLeft;
+        var origY=dotY-body.offsetTop;
+        body.style.setProperty('--edu-origin',origX.toFixed(1)+'px '+origY.toFixed(1)+'px');
+      });
     }
+
+    var eduMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var eduObserver=null;
+    function setupEduReveal(){
+      updateEduOrigins();
+      if(eduMotionQuery.matches||!('IntersectionObserver' in window)){
+        eduSection.setAttribute('data-reveal','visible');
+        return;
+      }
+      eduSection.setAttribute('data-reveal','pending');
+      if(!eduObserver){
+        eduObserver=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(!entry.isIntersecting){
+              eduSection.setAttribute('data-reveal','pending');
+            }else if(entry.intersectionRatio>=0.08){
+              updateEduOrigins();
+              eduSection.setAttribute('data-reveal','visible');
+            }
+          });
+        },{threshold:[0,0.08]});
+        eduObserver.observe(eduSection);
+      }
+      if(eduMotionQuery.addEventListener){
+        eduMotionQuery.addEventListener('change',function(){
+          if(eduMotionQuery.matches){
+            if(eduObserver){eduObserver.disconnect();eduObserver=null;}
+            eduSection.setAttribute('data-reveal','visible');
+          }
+        });
+      }
+    }
+    window.addEventListener('resize',updateEduOrigins,{passive:true});
+    setupEduReveal();
   }
 
   var uniSection=document.getElementById('university');
