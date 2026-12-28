@@ -241,7 +241,7 @@ export default function App() {
   useEffect(() => {
     if (introPhase !== 'done') return
     const titleEls = document.querySelectorAll<HTMLElement>(
-      'section > .wrap > h2:not(#about-heading):not(#process-heading), .section-heading:not(#about-heading):not(#process-heading), #contact h2'
+      'section > .wrap > h2:not(#about-heading):not(#process-heading):not(#testimonials-heading), .section-heading:not(#about-heading):not(#process-heading):not(#testimonials-heading), #contact h2'
     )
     if (!titleEls.length) return
     if (

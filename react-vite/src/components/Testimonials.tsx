@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { CSSVarStyle, TestimonialsContent } from '../types/portfolio'
 
 export interface TestimonialEntry {
@@ -37,6 +37,8 @@ interface TestimonialsProps {
 
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   const [slide, setSlide] = useState<number>(0)
+  const [slideReplay, setSlideReplay] = useState<boolean>(false)
+  const [wordResetIdx, setWordResetIdx] = useState<number | null>(null)
   const [dragX, setDragX] = useState<number>(0)
   const [isDragging, setIsDragging] = useState<boolean>(false)
   const [visible, setVisible] = useState<boolean>(() =>
@@ -52,7 +54,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
 
   useEffect(() => {
     const el = sectionRef.current
-    if (!el || visible) return
+    if (!el) return
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motionQuery.matches || !('IntersectionObserver' in window)) {
@@ -60,20 +62,27 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       return
     }
 
+    setVisible(false)
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true)
-          observer.disconnect()
-        }
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            setVisible(false)
+            setSlideReplay(false)
+            setWordResetIdx(null)
+          } else if (entry.intersectionRatio >= 0.2) {
+            setVisible(true)
+          }
+        })
       },
-      { threshold: 0.15 }
+      { threshold: [0, 0.2] }
     )
     observer.observe(el)
 
     const onMotionChange = () => {
       if (motionQuery.matches) {
         setVisible(true)
+        setWordResetIdx(null)
         observer.disconnect()
       }
     }
@@ -83,10 +92,24 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       observer.disconnect()
       motionQuery.removeEventListener('change', onMotionChange)
     }
-  }, [visible])
+  }, [])
+
+  useEffect(() => {
+    if (wordResetIdx === null) return
+    const raf = window.requestAnimationFrame(() => {
+      setWordResetIdx(null)
+    })
+    return () => window.cancelAnimationFrame(raf)
+  }, [wordResetIdx])
 
   const goSlide = (next: number) => {
-    setSlide((next + items.length) % items.length)
+    const target = ((next % items.length) + items.length) % items.length
+    if (target === slide) return
+    setSlideReplay(true)
+    setSlide(target)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setWordResetIdx(target)
+    }
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -170,7 +193,15 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       <div className="wrap testimonials-shell" onKeyDown={onKeyDown}>
         <div className="testimonials-head">
           <h2 id="testimonials-heading" className="section-heading">
-            <span>{testimonials.heading}</span>
+            {Array.from(testimonials.heading).map((ch, cIdx) => (
+              <span
+                key={cIdx}
+                className="test-letter"
+                style={{ '--c': cIdx } as CSSVarStyle}
+              >
+                {ch === ' ' ? '\u00A0' : ch}
+              </span>
+            ))}
           </h2>
           <div className="slider-controls">
             <button
@@ -197,7 +228,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
         </div>
 
         <div
-          className="slider"
+          className={`slider${slideReplay ? ' is-slide-replay' : ''}`}
           role="region"
           aria-roledescription="carousel"
           aria-label={testimonials.carouselAria}
@@ -213,24 +244,41 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
             {items.map((item, idx) => {
               const pos = (idx - slide + items.length) % items.length
               const isFront = pos === 0
-              const stackStyle: CSSVarStyle | undefined = isFront
-                ? {
-                    '--drag-x': `${dragX}px`,
-                    '--drag-rot': `${(dragX * 0.025).toFixed(2)}deg`,
-                  }
-                : undefined
+              const isResetting = wordResetIdx === idx
+              const words = `“${item.quote}”`.trim().split(/\s+/)
+              const stepMs = Math.min(24, Math.max(12, Math.round(720 / Math.max(1, words.length))))
+              const metaDelay = `${((words.length * stepMs + 100) / 1000).toFixed(2)}s`
+
+              const cardStyle: CSSVarStyle = {
+                '--meta-delay': metaDelay,
+                ...(isFront
+                  ? {
+                      '--drag-x': `${dragX}px`,
+                      '--drag-rot': `${(dragX * 0.025).toFixed(2)}deg`,
+                    }
+                  : {}),
+              }
 
               return (
                 <figure
                   key={item.name}
-                  className={`quote-card${isFront && isDragging ? ' is-dragging' : ''}`}
+                  className={`quote-card${isFront && isDragging ? ' is-dragging' : ''}${isResetting ? ' is-word-reset' : ''}`}
                   data-stack-pos={pos}
-                  style={stackStyle}
+                  style={cardStyle}
                   aria-hidden={!isFront}
                   tabIndex={isFront ? 0 : -1}
                   onClick={!isFront ? () => goSlide(idx) : undefined}
                 >
-                  <blockquote>“{item.quote}”</blockquote>
+                  <blockquote style={{ '--qw-step': `${stepMs}ms` } as CSSVarStyle}>
+                    {words.map((w, wIdx) => (
+                      <Fragment key={wIdx}>
+                        {wIdx > 0 && ' '}
+                        <span className="quote-word" style={{ '--qw': wIdx } as CSSVarStyle}>
+                          {w}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </blockquote>
                   <figcaption>
                     <span className="quote-author">{item.name}</span>
                     <span className="quote-role">{item.role}</span>
@@ -246,6 +294,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                 <button
                   key={item.name}
                   className={`slider-dot${idx === slide ? ' is-active' : ''}`}
+                  style={{ '--dot-i': idx } as CSSVarStyle}
                   type="button"
                   aria-pressed={idx === slide}
                   aria-label={`${testimonials.dotLabel} ${idx + 1}`}

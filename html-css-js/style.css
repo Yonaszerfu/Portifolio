@@ -771,27 +771,61 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
   to{transform:translateX(-50%)}
 }
 
+#testimonials{overflow-x:hidden;overflow-x:clip}
 .testimonials-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:16px;margin-bottom:28px}
 .testimonials-head h2{grid-column:2;justify-self:center;margin:0;min-width:0}
+.test-letter{display:inline-block}
+#testimonials[data-reveal="pending"] .test-letter{opacity:0;transform:translateY(-20px) scale(.92);transition:none}
+#testimonials[data-reveal="visible"] .test-letter{opacity:1;transform:translateY(0) scale(1);transition:opacity .3s cubic-bezier(.22,1,.36,1) calc(var(--c,0) * .038s),transform .34s cubic-bezier(.34,1.56,.64,1) calc(var(--c,0) * .038s)}
+#testimonials:not([data-reveal="pending"]) #testimonials-heading::after{transform:translateX(-50%) scaleX(1)}
+#testimonials[data-reveal="pending"] #testimonials-heading::after{transform:translateX(-50%) scaleX(0);transition:none}
+#testimonials[data-reveal="visible"] #testimonials-heading::after{transform:translateX(-50%) scaleX(1);transition:transform .48s cubic-bezier(.22,1,.36,1) .5s}
 .slider-controls{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px;flex:none}
 .slider-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--surface-border);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .25s ease,color .25s ease,background-color .25s ease,transform .25s ease}
 .slider-btn svg{width:18px;height:18px;display:block;flex:none}
+#testimonials[data-reveal="pending"] .slider-btn{opacity:0;transition:none}
+#testimonials[data-reveal="pending"] .slider-btn:first-child{transform:translateX(-28px)}
+#testimonials[data-reveal="pending"] .slider-btn:last-child{transform:translateX(28px)}
+#testimonials[data-reveal="visible"] .slider-btn{opacity:1;transform:translateX(0);transition:opacity .42s cubic-bezier(.22,1,.36,1) .42s,transform .46s cubic-bezier(.22,1,.36,1) .42s,border-color .25s ease 0ms,color .25s ease 0ms,background-color .25s ease 0ms}
 .slider-btn:focus-visible{border-radius:999px}
-.slider-btn:focus-visible,.slider-btn:active{border-color:var(--accent);color:var(--accent);transform:scale(1.08)}
+#testimonials:not([data-reveal="pending"]) .slider-btn:focus-visible,#testimonials:not([data-reveal="pending"]) .slider-btn:active{border-color:var(--accent);color:var(--accent);transform:scale(1.08);transition:border-color .25s ease,color .25s ease,background-color .25s ease,transform .25s ease;transition-delay:0ms}
 @media (hover: hover){
-  .slider-btn:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.08)}
+  #testimonials:not([data-reveal="pending"]) .slider-btn:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.08);transition:border-color .25s ease,color .25s ease,background-color .25s ease,transform .25s ease;transition-delay:0ms}
 }
-.slider{position:relative;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
-#testimonials[data-reveal="pending"] .slider{opacity:0;transform:translateY(16px)}
-#testimonials[data-reveal="visible"] .slider{opacity:1;transform:translateY(0)}
+.slider{position:relative;--quote-base-delay:.68s}
+.slider.is-slide-replay{--quote-base-delay:.12s}
 .slider-stack{display:grid;position:relative;padding-bottom:30px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.quote-card{grid-area:1 / 1;width:100%;min-width:0;height:100%;margin:0;padding:30px 32px;border:1px solid var(--surface-border);border-radius:16px;background:linear-gradient(var(--surface),var(--surface)),var(--bg-bottom);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 14px 34px -18px rgba(0,0,0,.48);font-family:var(--body);display:flex;flex-direction:column;justify-content:space-between;gap:20px;transform-origin:center bottom;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .48s ease,border-color .25s ease,box-shadow .25s ease}
+.quote-card{grid-area:1 / 1;width:100%;min-width:0;height:100%;margin:0;padding:30px 32px;border:1px solid var(--surface-border);border-radius:16px;background:linear-gradient(var(--surface),var(--surface)),var(--bg-bottom);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 14px 34px -18px rgba(0,0,0,.48);font-family:var(--body);display:flex;flex-direction:column;justify-content:space-between;gap:20px;transform-origin:left bottom;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .48s ease,border-color .25s ease,box-shadow .25s ease}
 .quote-card[data-stack-pos="0"]{z-index:3;opacity:1;cursor:grab;transform:translate3d(var(--drag-x,0px),0,0) rotate(var(--drag-rot,0deg)) scale(1)}
 .quote-card[data-stack-pos="0"].is-dragging{cursor:grabbing;transition:border-color .25s ease,box-shadow .25s ease}
 .quote-card[data-stack-pos="1"]{z-index:2;opacity:.78;cursor:pointer;transform:translate3d(0,14px,0) scale(.96)}
 .quote-card[data-stack-pos="2"]{z-index:1;opacity:.5;cursor:pointer;transform:translate3d(0,28px,0) scale(.92)}
+#testimonials[data-reveal="pending"] .quote-card{opacity:0;animation:none}
+#testimonials[data-reveal="pending"] .quote-card[data-stack-pos="0"]{scale:.25}
+#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"]{animation:quoteBubblePop .54s cubic-bezier(.22,1,.36,1) .48s 1 both}
+#testimonials[data-reveal="visible"] .slider.is-slide-replay .quote-card[data-stack-pos="0"]{animation:none;scale:1;opacity:1}
+#testimonials[data-reveal="visible"] .quote-card:not([data-stack-pos="0"]){transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .42s ease .78s,border-color .25s ease,box-shadow .25s ease}
 .quote-card:not([data-stack-pos="0"]) blockquote,.quote-card:not([data-stack-pos="0"]) figcaption{opacity:0;transition:opacity .25s ease}
-.quote-card[data-stack-pos="0"] blockquote,.quote-card[data-stack-pos="0"] figcaption{opacity:1;transition:opacity .32s ease .08s}
+.quote-card[data-stack-pos="0"] blockquote,.quote-card[data-stack-pos="0"] figcaption{opacity:1;transition:opacity .25s ease}
+.quote-word{display:inline-block}
+#testimonials[data-reveal="pending"] .quote-word,.quote-card:not([data-stack-pos="0"]) .quote-word,.quote-card.is-word-reset .quote-word{opacity:0;transform:translateY(8px);animation:none}
+#testimonials[data-reveal="pending"] .quote-author,#testimonials[data-reveal="pending"] .quote-role,.quote-card:not([data-stack-pos="0"]) .quote-author,.quote-card:not([data-stack-pos="0"]) .quote-role,.quote-card.is-word-reset .quote-author,.quote-card.is-word-reset .quote-role{opacity:0;transform:translateX(-18px);animation:none}
+#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"]:not(.is-word-reset) .quote-word{animation:quoteWordIn .26s cubic-bezier(.22,1,.36,1) calc(var(--quote-base-delay,.68s) + var(--qw,0) * var(--qw-step,16ms)) 1 both}
+#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"]:not(.is-word-reset) .quote-author{animation:quoteMetaSlide .36s cubic-bezier(.22,1,.36,1) calc(var(--quote-base-delay,.68s) + var(--meta-delay,.6s)) 1 both}
+#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"]:not(.is-word-reset) .quote-role{animation:quoteMetaSlide .36s cubic-bezier(.22,1,.36,1) calc(var(--quote-base-delay,.68s) + var(--meta-delay,.6s) + .08s) 1 both}
+@keyframes quoteBubblePop{
+  0%{opacity:0;scale:.25}
+  65%{opacity:1;scale:1.03}
+  100%{opacity:1;scale:1}
+}
+@keyframes quoteWordIn{
+  0%{opacity:0;transform:translateY(8px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes quoteMetaSlide{
+  0%{opacity:0;transform:translateX(-18px)}
+  100%{opacity:1;transform:translateX(0)}
+}
 .quote-card:focus-visible{border-radius:16px}
 .quote-card[data-stack-pos="0"]:focus-visible,.quote-card[data-stack-pos="0"]:active{border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 55%,transparent),0 14px 34px color-mix(in srgb,var(--accent) 20%,transparent)}
 .quote-card:focus-visible .quote-author::after,.quote-card:active .quote-author::after{transform:scaleX(1)}
@@ -808,6 +842,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .slider-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
 .slider-dots{display:flex;gap:4px;align-items:center}
 .slider-dot{width:32px;height:32px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#testimonials[data-reveal="pending"] .slider-dot{opacity:0;transform:scale(.3);transition:none}
+#testimonials[data-reveal="visible"] .slider-dot{opacity:1;transform:scale(1);transition:opacity .26s ease calc(1.08s + var(--dot-i,0) * .09s),transform .34s cubic-bezier(.34,1.56,.64,1) calc(1.08s + var(--dot-i,0) * .09s)}
 .slider-dot:focus-visible{border-radius:999px}
 .slider-dot::after{content:"";width:10px;height:10px;border-radius:999px;border:1px solid var(--line);background:transparent;transition:width .25s ease,transform .25s ease,background-color .25s ease,border-color .25s ease}
 .slider-dot:focus-visible::after,.slider-dot:active::after{border-color:var(--accent);background:var(--accent);transform:scale(1.22)}
@@ -816,6 +852,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 }
 .slider-dot.is-active::after{width:24px;background:var(--accent);border-color:var(--accent)}
 .slider-status{font-size:.85rem;color:var(--muted);font-weight:500}
+#testimonials[data-reveal="pending"] .slider-status{opacity:0;transform:translateY(4px);transition:none}
+#testimonials[data-reveal="visible"] .slider-status{opacity:1;transform:translateY(0);transition:opacity .36s ease 1.36s,transform .36s cubic-bezier(.22,1,.36,1) 1.36s}
 
 .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
 .contact-info p{max-width:46ch;color:var(--muted);margin:0}
@@ -1060,7 +1098,7 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .nav-menu,#site-header.menu-open .nav-menu,header[data-menu="open"] .nav-menu{transform:none}
   #site-header .nav-menu a[data-section],:where(#site-header.menu-open) .nav-menu a[data-section],:where(#site-header.menu-open.menu-links-ready) .nav-menu a[data-section],#site-header .menu-email-row,:where(#site-header.menu-open) .menu-email-row{opacity:1;transform:none;transition:color .2s ease,background-color .2s ease;transition-delay:0s}
   .nav-menu a[data-section]::before,.nav-menu a[data-section]::after{transition:opacity .2s ease}
-  .btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu a[data-section]:hover,.nav-menu a[data-section]:focus-visible,.nav-menu a[data-section]:active,.uni-card:hover,.uni-card:active,.uni-card.is-tapped,#university:not([data-uni-reveal="pending"]) .uni-card:hover,#university:not([data-uni-reveal="pending"]) .uni-card:active,#university:not([data-uni-reveal="pending"]) .uni-card.is-tapped,#stack .skill-card:hover,#stack .skill-card:active,#stack .skill-card.is-tapped,.skill-tag:hover,.skill-tag:active,.skill-tag.is-tapped,.process-card:hover,.process-card:focus-visible,.process-card:active,.process-card.is-tapped,#work .service-card:hover,#work .service-card:focus-visible,#work .service-card:active,#work .service-card.is-tapped,.project-card:hover .project-img,.project-card:focus-within .project-img,.project-card.is-open .project-img,.project-action-btn:hover,.project-action-btn:focus-visible,.edu-body:hover,#education:not([data-reveal="pending"]) .edu-body:hover,#education:not([data-reveal="pending"]) .edu-body:focus-visible,#education:not([data-reveal="pending"]) .edu-body:active,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
+  .btn.primary:hover .btn-arrow,.social-btn:hover,.social-btn:focus-visible,.logo:hover .logo-icon,.logo:focus-visible .logo-icon,.nav-menu a[data-section]:hover,.nav-menu a[data-section]:focus-visible,.nav-menu a[data-section]:active,.uni-card:hover,.uni-card:active,.uni-card.is-tapped,#university:not([data-uni-reveal="pending"]) .uni-card:hover,#university:not([data-uni-reveal="pending"]) .uni-card:active,#university:not([data-uni-reveal="pending"]) .uni-card.is-tapped,#stack .skill-card:hover,#stack .skill-card:active,#stack .skill-card.is-tapped,.skill-tag:hover,.skill-tag:active,.skill-tag.is-tapped,.process-card:hover,.process-card:focus-visible,.process-card:active,.process-card.is-tapped,#work .service-card:hover,#work .service-card:focus-visible,#work .service-card:active,#work .service-card.is-tapped,.project-card:hover .project-img,.project-card:focus-within .project-img,.project-card.is-open .project-img,.project-action-btn:hover,.project-action-btn:focus-visible,.edu-body:hover,#education:not([data-reveal="pending"]) .edu-body:hover,#education:not([data-reveal="pending"]) .edu-body:focus-visible,#education:not([data-reveal="pending"]) .edu-body:active,.edu-item:hover .edu-badge,.quote-card:hover,.quote-card:focus-visible,.quote-card:active,.slider-btn:hover,.slider-btn:focus-visible,.slider-btn:active,#testimonials:not([data-reveal="pending"]) .slider-btn:hover,#testimonials:not([data-reveal="pending"]) .slider-btn:focus-visible,#testimonials:not([data-reveal="pending"]) .slider-btn:active,.slider-dot,.slider-dot:hover::after,.slider-dot:focus-visible::after,.slider-dot:active::after,.hero-photo:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:hover,.scroll-nav-item:not(.is-active) .scroll-nav-link:focus-visible,.scroll-nav-item:not(.is-active) .scroll-nav-link:active,.scroll-nav-item.is-active .scroll-nav-link:hover,.scroll-nav-item.is-active .scroll-nav-link:focus-visible,.scroll-nav-item.is-active .scroll-nav-link:active,.scroll-nav-top:hover,.scroll-nav-top:focus-visible,.scroll-nav-top:active{transform:none}
   .process-card:hover,.process-card:focus-visible,.process-card:active,.process-card.is-tapped{translate:none}
   .nav-menu a[data-section]:hover::after,.nav-menu a[data-section]:focus-visible::after,.nav-menu a[data-section]:active::after,.nav-menu a[data-section].active::after,.nav-menu a[data-section][aria-current="true"]::after,.nav-menu a[data-section][aria-current="page"]::after{transform:translateY(-50%)}
   @media (min-width:900px){
@@ -1074,7 +1112,10 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   #education[data-reveal="pending"] .edu-item::before,#education[data-reveal="visible"] .edu-item::before{opacity:1;transform:translateX(-50%) scale(1);transition:none}
   #education[data-reveal="pending"] .edu-line,#education[data-reveal="visible"] .edu-line{opacity:1;transform:translateX(-50%) scaleY(1);transition:none}
   #education[data-reveal="pending"] .edu-body,#education[data-reveal="visible"] .edu-body,#education[data-reveal="pending"] .edu-body > *,#education[data-reveal="visible"] .edu-body > *{opacity:1;transform:none;transition:none}
-  #about[data-reveal="pending"] .info-card,.info-cards[data-reveal="pending"] .info-card,#about[data-about-reveal="pending"] #about-heading,#about[data-about-reveal="pending"] .about-body,#about[data-about-reveal="pending"] .info-card,#about[data-about-reveal="pending"] .info-card:nth-child(n),#about[data-about-reveal="pending"] .info-card-icon,#about[data-about-reveal="visible"] #about-heading,#about[data-about-reveal="visible"] .about-body,#about[data-about-reveal="visible"] .info-card,#about[data-about-reveal="visible"] .info-card-icon,#university[data-uni-reveal="pending"] .uni-card,#university[data-uni-reveal="pending"] .uni-head-icon-wrap,#university[data-uni-reveal="pending"] .uni-head-text,#university[data-uni-reveal="pending"] .uni-detail-block,#university[data-uni-reveal="pending"] .uni-progress-head,#university[data-uni-reveal="pending"] .uni-progress-track,#university[data-uni-reveal="pending"] .uni-divider,#university[data-uni-reveal="pending"] .uni-footer,#university[data-uni-reveal="visible"] .uni-card,#university[data-uni-reveal="visible"] .uni-head-icon-wrap,#university[data-uni-reveal="visible"] .uni-head-text,#university[data-uni-reveal="visible"] .uni-detail-block,#university[data-uni-reveal="visible"] .uni-progress-head,#university[data-uni-reveal="visible"] .uni-progress-track,#university[data-uni-reveal="visible"] .uni-divider,#university[data-uni-reveal="visible"] .uni-footer,#education[data-reveal="pending"] .edu-item,.edu-item,#process[data-reveal="pending"] .process-head,#process[data-reveal="pending"] .process-card,#process[data-reveal="visible"] .process-card,#process[data-head-reveal="pending"] .process-word,#process[data-head-reveal="visible"] .process-word,#process .process-card[data-card-reveal="pending"],#process .process-card[data-card-reveal="visible"],.process-head,#work[data-reveal="pending"] .service-card,#testimonials[data-reveal="pending"] .slider{opacity:1;transform:none;transition:none;animation:none}
+  #about[data-reveal="pending"] .info-card,.info-cards[data-reveal="pending"] .info-card,#about[data-about-reveal="pending"] #about-heading,#about[data-about-reveal="pending"] .about-body,#about[data-about-reveal="pending"] .info-card,#about[data-about-reveal="pending"] .info-card:nth-child(n),#about[data-about-reveal="pending"] .info-card-icon,#about[data-about-reveal="visible"] #about-heading,#about[data-about-reveal="visible"] .about-body,#about[data-about-reveal="visible"] .info-card,#about[data-about-reveal="visible"] .info-card-icon,#university[data-uni-reveal="pending"] .uni-card,#university[data-uni-reveal="pending"] .uni-head-icon-wrap,#university[data-uni-reveal="pending"] .uni-head-text,#university[data-uni-reveal="pending"] .uni-detail-block,#university[data-uni-reveal="pending"] .uni-progress-head,#university[data-uni-reveal="pending"] .uni-progress-track,#university[data-uni-reveal="pending"] .uni-divider,#university[data-uni-reveal="pending"] .uni-footer,#university[data-uni-reveal="visible"] .uni-card,#university[data-uni-reveal="visible"] .uni-head-icon-wrap,#university[data-uni-reveal="visible"] .uni-head-text,#university[data-uni-reveal="visible"] .uni-detail-block,#university[data-uni-reveal="visible"] .uni-progress-head,#university[data-uni-reveal="visible"] .uni-progress-track,#university[data-uni-reveal="visible"] .uni-divider,#university[data-uni-reveal="visible"] .uni-footer,#education[data-reveal="pending"] .edu-item,.edu-item,#process[data-reveal="pending"] .process-head,#process[data-reveal="pending"] .process-card,#process[data-reveal="visible"] .process-card,#process[data-head-reveal="pending"] .process-word,#process[data-head-reveal="visible"] .process-word,#process .process-card[data-card-reveal="pending"],#process .process-card[data-card-reveal="visible"],.process-head,#work[data-reveal="pending"] .service-card,#testimonials[data-reveal="pending"] .slider,#testimonials[data-reveal="pending"] .test-letter,#testimonials[data-reveal="visible"] .test-letter,#testimonials[data-reveal="pending"] .slider-btn,#testimonials[data-reveal="visible"] .slider-btn,#testimonials[data-reveal="pending"] .quote-card[data-stack-pos="0"],#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"],#testimonials[data-reveal="pending"] .quote-word,#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"]:not(.is-word-reset) .quote-word,#testimonials[data-reveal="pending"] .quote-author,#testimonials[data-reveal="pending"] .quote-role,#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"]:not(.is-word-reset) .quote-author,#testimonials[data-reveal="visible"] .quote-card[data-stack-pos="0"]:not(.is-word-reset) .quote-role,#testimonials[data-reveal="pending"] .slider-dot,#testimonials[data-reveal="visible"] .slider-dot,#testimonials[data-reveal="pending"] .slider-status,#testimonials[data-reveal="visible"] .slider-status{opacity:1;transform:none;scale:none;transition:none;animation:none}
+  #testimonials[data-reveal="pending"] .quote-card[data-stack-pos="1"]{opacity:.78;transition:none}
+  #testimonials[data-reveal="pending"] .quote-card[data-stack-pos="2"]{opacity:.5;transition:none}
+  #testimonials[data-reveal="pending"] #testimonials-heading::after,#testimonials[data-reveal="visible"] #testimonials-heading::after{transform:translateX(-50%) scaleX(1);transition:none}
   .projects-grid{gap:24px;padding-bottom:0}
   .projects-row{--stack-scale:1 !important;--stack-dim:0 !important;position:static;top:auto;z-index:auto}
   .project-card{transform:none;will-change:auto}
