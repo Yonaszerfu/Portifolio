@@ -357,13 +357,10 @@
       }
       aboutSection.setAttribute('data-about-reveal','pending');
       var infoObs=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          if(!entry.isIntersecting){
-            aboutSection.setAttribute('data-about-reveal','pending');
-          }else if(entry.intersectionRatio>=0.08){
-            aboutSection.setAttribute('data-about-reveal','visible');
-          }
-        });
+        if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=0.08;})){
+          aboutSection.setAttribute('data-about-reveal','visible');
+          infoObs.disconnect();
+        }
       },{threshold:[0,0.08]});
       infoObs.observe(aboutSection);
       if(infoMotionQuery.addEventListener){

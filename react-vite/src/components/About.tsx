@@ -13,7 +13,7 @@ export default function About({ about, introDone = true }: AboutProps) {
   const [ready, setReady] = useState<boolean>(false)
 
   useEffect(() => {
-    if (!introDone) return
+    if (!introDone || revealed) return
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motionQuery.matches || !('IntersectionObserver' in window)) {
       setReady(true)
@@ -26,13 +26,10 @@ export default function About({ about, introDone = true }: AboutProps) {
     setReady(true)
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            setRevealed(false)
-          } else if (entry.intersectionRatio >= 0.08) {
-            setRevealed(true)
-          }
-        })
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.08)) {
+          setRevealed(true)
+          observer.disconnect()
+        }
       },
       { threshold: [0, 0.08] }
     )
@@ -50,7 +47,7 @@ export default function About({ about, introDone = true }: AboutProps) {
       observer.disconnect()
       motionQuery.removeEventListener('change', onMotionChange)
     }
-  }, [introDone])
+  }, [introDone, revealed])
 
   const revealAttr = ready ? (revealed ? 'visible' : 'pending') : undefined
 
