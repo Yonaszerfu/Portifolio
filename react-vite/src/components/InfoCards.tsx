@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { CSSVarStyle } from '../types/portfolio'
 
 export interface InfoCardItem {
@@ -37,51 +37,10 @@ export const INFO_CARDS: InfoCardItem[] = [
 ]
 
 export default function InfoCards() {
-  const listRef = useRef<HTMLUListElement | null>(null)
-  const [revealed, setRevealed] = useState(false)
   const [hiddenIcons, setHiddenIcons] = useState<Record<number, boolean>>({})
 
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motionQuery.matches || !('IntersectionObserver' in window)) {
-      setRevealed(true)
-      return
-    }
-    const el = listRef.current
-    if (!el) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setRevealed(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.15 },
-    )
-    observer.observe(el)
-
-    const onMotionChange = () => {
-      if (motionQuery.matches) {
-        setRevealed(true)
-        observer.disconnect()
-      }
-    }
-    motionQuery.addEventListener('change', onMotionChange)
-
-    return () => {
-      observer.disconnect()
-      motionQuery.removeEventListener('change', onMotionChange)
-    }
-  }, [])
-
   return (
-    <ul
-      ref={listRef}
-      id="info-cards"
-      className="info-cards"
-      data-reveal={revealed ? 'visible' : 'pending'}
-    >
+    <ul id="info-cards" className="info-cards">
       {INFO_CARDS.map((item, idx) => {
         const itemStyle: CSSVarStyle = { '--i': idx }
 

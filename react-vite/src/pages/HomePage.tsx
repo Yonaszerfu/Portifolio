@@ -21,7 +21,7 @@ export default function HomePage({ t, heroAnimated = false, introDone = true }: 
   return (
     <main id="top" tabIndex={-1}>
       <Hero hero={t.hero} heroAnimated={heroAnimated} typingActive={introDone} />
-      <About about={t.about} />
+      <About about={t.about} introDone={introDone} />
       <Education heading={t.education.heading} />
       <UniversityCard university={t.university} />
       <Skills skills={t.skills} />

@@ -350,25 +350,35 @@
     });
 
     var infoMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
-    if(infoMotionQuery.matches||!('IntersectionObserver' in window)){
-      aboutSection.setAttribute('data-reveal','visible');
-    }else{
-      aboutSection.setAttribute('data-reveal','pending');
+    var setupAboutReveal=function(){
+      if(infoMotionQuery.matches||!('IntersectionObserver' in window)){
+        aboutSection.setAttribute('data-about-reveal','visible');
+        return;
+      }
+      aboutSection.setAttribute('data-about-reveal','pending');
       var infoObs=new IntersectionObserver(function(entries){
-        if(entries.some(function(entry){return entry.isIntersecting;})){
-          aboutSection.setAttribute('data-reveal','visible');
-          infoObs.disconnect();
-        }
-      },{threshold:0.15});
-      infoObs.observe(infoCardsList);
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting){
+            aboutSection.setAttribute('data-about-reveal','pending');
+          }else if(entry.intersectionRatio>=0.08){
+            aboutSection.setAttribute('data-about-reveal','visible');
+          }
+        });
+      },{threshold:[0,0.08]});
+      infoObs.observe(aboutSection);
       if(infoMotionQuery.addEventListener){
         infoMotionQuery.addEventListener('change',function(){
           if(infoMotionQuery.matches){
-            aboutSection.setAttribute('data-reveal','visible');
+            aboutSection.setAttribute('data-about-reveal','visible');
             infoObs.disconnect();
           }
         });
       }
+    };
+    if(root.hasAttribute('data-intro')){
+      window.addEventListener('intro:done',setupAboutReveal,{once:true});
+    }else{
+      setupAboutReveal();
     }
   }
 
@@ -2089,7 +2099,7 @@
     introRaf=requestAnimationFrame(tickIntro);
   }
   var setupTitleUnderlines=function(){
-    var titleEls=document.querySelectorAll('section > .wrap > h2, .section-heading, .process-heading, #contact h2');
+    var titleEls=document.querySelectorAll('section > .wrap > h2:not(#about-heading), .section-heading:not(#about-heading), .process-heading, #contact h2');
     if(!titleEls.length){return;}
     if(motionQuery.matches||!('IntersectionObserver' in window)){
       titleEls.forEach(function(el){el.classList.add('is-title-visible');});
