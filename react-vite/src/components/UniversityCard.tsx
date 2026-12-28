@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import FadeIn from './FadeIn'
 import ProgressBar from './ProgressBar'
 import type { UniversityContent } from '../types/portfolio'
 
@@ -33,11 +32,16 @@ interface UniversityCardProps {
 }
 
 export default function UniversityCard({ university }: UniversityCardProps) {
-  const [hasEntered, setHasEntered] = useState<boolean>(() =>
-    typeof window !== 'undefined' &&
-    (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window))
-  )
+  const [revealState, setRevealState] = useState<'pending' | 'visible' | 'static'>(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      return 'static'
+    }
+    return 'pending'
+  })
   const [cardTapped, setCardTapped] = useState<boolean>(false)
   const sectionRef = useRef<HTMLElement | null>(null)
   const tapTimerRef = useRef<number>(0)
@@ -95,27 +99,50 @@ export default function UniversityCard({ university }: UniversityCardProps) {
 
   useEffect(() => {
     const el = sectionRef.current
-    if (!el || hasEntered) return
+    if (!el || revealState === 'static') return
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motionQuery.matches || !('IntersectionObserver' in window)) {
-      setHasEntered(true)
+      setRevealState('static')
       return
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setHasEntered(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.2 }
-    )
-    observer.observe(el)
+    let observer: IntersectionObserver | null = null
+    const startObserving = () => {
+      if (observer) return
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              setRevealState('pending')
+            } else if (entry.intersectionRatio >= 0.08) {
+              setRevealState('visible')
+            }
+          })
+        },
+        { threshold: [0, 0.08] }
+      )
+      observer.observe(el)
+    }
 
-    return () => observer.disconnect()
-  }, [hasEntered])
+    startObserving()
+
+    const onMotionChange = () => {
+      if (motionQuery.matches) {
+        if (observer) {
+          observer.disconnect()
+          observer = null
+        }
+        setRevealState('static')
+      }
+    }
+    motionQuery.addEventListener('change', onMotionChange)
+
+    return () => {
+      if (observer) observer.disconnect()
+      motionQuery.removeEventListener('change', onMotionChange)
+    }
+  }, [revealState === 'static'])
 
   const titleText = UNIVERSITY_DATA.university
   const subtitleText = `${UNIVERSITY_DATA.institute} | ${UNIVERSITY_DATA.school}`
@@ -126,8 +153,13 @@ export default function UniversityCard({ university }: UniversityCardProps) {
   const gpaText = UNIVERSITY_DATA.gpa
 
   return (
-    <section id="university" ref={sectionRef} aria-labelledby="university-heading">
-      <FadeIn className="wrap">
+    <section
+      id="university"
+      ref={sectionRef}
+      data-uni-reveal={revealState === 'static' ? 'visible' : revealState}
+      aria-labelledby="university-heading"
+    >
+      <div className="wrap">
         <h2 id="university-heading" className="uni-heading section-heading">
           <span>{university.heading}</span>
         </h2>
@@ -196,8 +228,9 @@ export default function UniversityCard({ university }: UniversityCardProps) {
               label={university.progressLabel}
               ariaLabel={university.progressAria}
               target={UNIVERSITY_DATA.progress}
-              active={hasEntered}
-              duration={1200}
+              active={revealState === 'visible' || revealState === 'static'}
+              duration={1600}
+              delay={800}
             />
             <div className="uni-footer">
               <span>{graduationText}</span>
@@ -206,7 +239,7 @@ export default function UniversityCard({ university }: UniversityCardProps) {
           </div>
         </article>
         </div>
-      </FadeIn>
+      </div>
     </section>
   )
 }

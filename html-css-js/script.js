@@ -458,55 +458,105 @@
 
   if(uniSection&&uniTrack&&uniFill&&uniPctEl){
     uniTrack.setAttribute('aria-valuenow',String(uniTargetPct));
+    uniFill.style.width=uniTargetPct+'%';
     var uniMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
-    var uniAnimated=false;
+    var uniDelayTimer=0;
+    var uniRafId=0;
+    var uniObserver=null;
+    var uniIsActive=false;
+
+    function cancelUniTimers(){
+      if(uniDelayTimer){clearTimeout(uniDelayTimer);uniDelayTimer=0;}
+      if(uniRafId){cancelAnimationFrame(uniRafId);uniRafId=0;}
+    }
 
     function showFinalUniProgress(){
-      uniFill.style.width=uniTargetPct+'%';
+      cancelUniTimers();
+      uniFill.style.transform='scaleX(1)';
       uniPctEl.textContent=uniTargetPct+'%';
     }
 
+    function resetUniReveal(){
+      uniIsActive=false;
+      cancelUniTimers();
+      uniSection.setAttribute('data-uni-reveal','pending');
+      uniFill.style.transform='scaleX(0)';
+      uniPctEl.textContent='0%';
+    }
+
     function runUniProgress(){
-      if(uniAnimated){return;}
-      uniAnimated=true;
+      cancelUniTimers();
       if(uniMotionQuery.matches){
         showFinalUniProgress();
         return;
       }
-      var duration=1200;
-      var startTime=null;
-      uniFill.style.width='0%';
+      uniFill.style.transform='scaleX(0)';
       uniPctEl.textContent='0%';
-      function step(timestamp){
-        if(startTime===null){startTime=timestamp;}
-        var elapsed=timestamp-startTime;
-        var progress=Math.min(elapsed/duration,1);
-        var eased=1-Math.pow(1-progress,3);
-        var currentVal=uniTargetPct*eased;
-        uniFill.style.width=currentVal.toFixed(2)+'%';
-        uniPctEl.textContent=Math.round(currentVal)+'%';
-        if(progress<1&&!uniMotionQuery.matches){
-          requestAnimationFrame(step);
-        }else{
-          showFinalUniProgress();
+      uniDelayTimer=setTimeout(function(){
+        uniDelayTimer=0;
+        var duration=1600;
+        var startTime=null;
+        function step(timestamp){
+          if(uniMotionQuery.matches){
+            showFinalUniProgress();
+            return;
+          }
+          if(!uniIsActive){return;}
+          if(startTime===null){startTime=timestamp;}
+          var elapsed=timestamp-startTime;
+          var progress=Math.min(elapsed/duration,1);
+          var eased=1-Math.pow(1-progress,3);
+          uniFill.style.transform='scaleX('+eased.toFixed(4)+')';
+          uniPctEl.textContent=Math.round(uniTargetPct*eased)+'%';
+          if(progress<1){
+            uniRafId=requestAnimationFrame(step);
+          }else{
+            uniRafId=0;
+            showFinalUniProgress();
+          }
         }
-      }
-      requestAnimationFrame(step);
+        uniRafId=requestAnimationFrame(step);
+      },800);
     }
 
-    if(uniMotionQuery.matches||!('IntersectionObserver' in window)){
-      showFinalUniProgress();
-    }else{
-      uniFill.style.width='0%';
-      uniPctEl.textContent='0%';
-      var uniObserver=new IntersectionObserver(function(entries){
-        if(entries.some(function(entry){return entry.isIntersecting;})){
-          runUniProgress();
-          uniObserver.disconnect();
-        }
-      },{threshold:0.2});
-      uniObserver.observe(uniSection);
+    function playUniReveal(){
+      if(uniIsActive){return;}
+      uniIsActive=true;
+      uniSection.setAttribute('data-uni-reveal','visible');
+      runUniProgress();
     }
+
+    function setupUniReveal(){
+      if(uniMotionQuery.matches||!('IntersectionObserver' in window)){
+        uniSection.setAttribute('data-uni-reveal','visible');
+        showFinalUniProgress();
+        return;
+      }
+      resetUniReveal();
+      if(!uniObserver){
+        uniObserver=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(!entry.isIntersecting){
+              resetUniReveal();
+            }else if(entry.intersectionRatio>=0.08){
+              playUniReveal();
+            }
+          });
+        },{threshold:[0,0.08]});
+        uniObserver.observe(uniSection);
+      }
+      if(uniMotionQuery.addEventListener){
+        uniMotionQuery.addEventListener('change',function(){
+          if(uniMotionQuery.matches){
+            if(uniObserver){uniObserver.disconnect();uniObserver=null;}
+            uniSection.setAttribute('data-uni-reveal','visible');
+            showFinalUniProgress();
+          }
+        });
+      }
+    }
+
+    setupUniReveal();
 
     var uniCardEl=document.getElementById('university-card');
     if(uniCardEl){
