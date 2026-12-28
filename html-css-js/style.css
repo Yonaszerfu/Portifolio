@@ -510,12 +510,12 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 #education[data-reveal="pending"] .edu-body > *:not(.edu-badge){opacity:0;transform:translateY(10px);transition:none}
 #education[data-reveal="pending"] .edu-badge{opacity:0;animation:none}
 #education[data-reveal="pending"] .edu-line{opacity:0;transform:translateX(-50%) scaleY(0);transition:none}
-#education[data-reveal="visible"] .edu-item::before{opacity:1;transform:translateX(-50%) scale(1);transition:opacity .18s ease calc(var(--edu-i,0) * .55s),transform .24s cubic-bezier(.34,1.56,.64,1) calc(var(--edu-i,0) * .55s),box-shadow .22s ease 0ms}
-#education[data-reveal="visible"] .edu-ripple{animation:eduDotRipple .44s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .55s + .03s) 1 both}
-#education[data-reveal="visible"] .edu-body{opacity:1;transform:scale(1);transition:opacity .18s ease calc(var(--edu-i,0) * .55s + .08s),transform .26s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .55s + .08s),border-color .2s ease 0ms,box-shadow .2s ease 0ms}
-#education[data-reveal="visible"] .edu-body > *:not(.edu-badge){opacity:1;transform:translateY(0);transition:opacity .22s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .55s + .22s),transform .22s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .55s + .22s),color .2s ease 0ms}
-#education[data-reveal="visible"] .edu-badge{opacity:1;transition:opacity .22s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .55s + .22s),filter .2s ease 0ms}
-#education[data-reveal="visible"] .edu-line{opacity:1;transform:translateX(-50%) scaleY(1);transition:opacity .1s ease calc(var(--edu-i,0) * .55s + .31s),transform .25s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .55s + .31s)}
+#education[data-reveal="visible"] .edu-item::before{opacity:1;transform:translateX(-50%) scale(1);transition:opacity .22s ease calc(var(--edu-i,0) * .8s),transform .3s cubic-bezier(.34,1.56,.64,1) calc(var(--edu-i,0) * .8s),box-shadow .22s ease 0ms}
+#education[data-reveal="visible"] .edu-ripple{animation:eduDotRipple .56s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .8s + .05s) 1 both}
+#education[data-reveal="visible"] .edu-body{opacity:1;transform:scale(1);transition:opacity .26s ease calc(var(--edu-i,0) * .8s + .11s),transform .38s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .8s + .11s),border-color .2s ease 0ms,box-shadow .2s ease 0ms}
+#education[data-reveal="visible"] .edu-body > *:not(.edu-badge){opacity:1;transform:translateY(0);transition:opacity .28s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .8s + .30s),transform .28s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .8s + .30s),color .2s ease 0ms}
+#education[data-reveal="visible"] .edu-badge{opacity:1;transition:opacity .28s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .8s + .30s),filter .2s ease 0ms}
+#education[data-reveal="visible"] .edu-line{opacity:1;transform:translateX(-50%) scaleY(1);transition:opacity .12s ease calc(var(--edu-i,0) * .8s + .44s),transform .36s cubic-bezier(.22,1,.36,1) calc(var(--edu-i,0) * .8s + .44s)}
 @keyframes eduDotRipple{
   0%{opacity:.85;transform:translate(-50%,-50%) scale(.65)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(2.9)}
