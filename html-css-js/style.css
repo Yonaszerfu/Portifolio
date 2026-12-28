@@ -669,10 +669,10 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .process-heading{margin:0 auto;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.1;color:var(--accent);text-align:center;overflow-wrap:break-word}
 .process-word{display:inline-block}
 #process[data-head-reveal="pending"] .process-word{opacity:0;transform:translateY(10px) scale(.72);animation:none}
-#process[data-head-reveal="visible"] .process-word{animation:processWordPop .38s cubic-bezier(.34,1.56,.64,1) calc(var(--w,0) * .08s) both}
+#process[data-head-reveal="visible"] .process-word{animation:processWordPop .56s cubic-bezier(.34,1.56,.64,1) calc(var(--w,0) * .12s) both}
 #process:not([data-head-reveal="pending"]) #process-heading .title-underline-target::after{transform:scaleX(1)}
 #process[data-head-reveal="pending"] #process-heading .title-underline-target::after{transform:scaleX(0);transition:none}
-#process[data-head-reveal="visible"] #process-heading .title-underline-target::after{transform:scaleX(1);transition:transform .55s cubic-bezier(.22,1,.36,1) .52s}
+#process[data-head-reveal="visible"] #process-heading .title-underline-target::after{transform:scaleX(1);transition:transform .75s cubic-bezier(.22,1,.36,1) .72s}
 .process-content{min-width:0}
 .process-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .process-card{position:relative;overflow:hidden;min-width:0;height:100%;padding:clamp(20px,2.2vw,28px);border:1px solid var(--surface-border);border-radius:28px;background:var(--surface);-webkit-backdrop-filter:blur(8px) saturate(135%);backdrop-filter:blur(8px) saturate(135%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 8%,transparent),0 12px 32px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:flex-start;text-align:left;transform-origin:center top;transition:border-color .25s ease,translate .28s cubic-bezier(.22,1,.36,1)}
@@ -688,11 +688,11 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
 .process-card p{margin:0;font-family:var(--body);font-size:1.05rem;line-height:1.7;color:var(--muted);overflow-wrap:break-word}
 @media (min-width:900px){
   #process[data-reveal="pending"] .process-card{opacity:0;transform:perspective(1000px) rotateX(-70deg);animation:none}
-  #process[data-reveal="visible"] .process-card{animation:processCardSwing 1.15s cubic-bezier(.22,1,.36,1) calc(.42s + var(--i,0) * .3s) 1 both}
+  #process[data-reveal="visible"] .process-card{animation:processCardSwing 1.65s cubic-bezier(.22,1,.36,1) calc(.68s + var(--i,0) * .45s) 1 both}
 }
 @media (max-width:899px){
   #process .process-card[data-card-reveal="pending"]{opacity:0;transform:perspective(1000px) rotateX(-70deg);animation:none}
-  #process .process-card[data-card-reveal="visible"]{animation:processCardSwing 1.15s cubic-bezier(.22,1,.36,1) 0s 1 both}
+  #process .process-card[data-card-reveal="visible"]{animation:processCardSwing 1.65s cubic-bezier(.22,1,.36,1) 0s 1 both}
 }
 @keyframes processWordPop{
   0%{opacity:0;transform:translateY(10px) scale(.72)}

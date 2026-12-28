@@ -42,6 +42,9 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const headRef = useRef<HTMLDivElement | null>(null)
   const cardRefs = useRef<Array<HTMLLIElement | null>>([])
+  const headDoneRef = useRef<boolean>(isStaticEnv())
+  const sectionDoneRef = useRef<boolean>(isStaticEnv())
+  const cardsDoneRef = useRef<boolean[]>(PROCESS_CARDS.map(() => isStaticEnv()))
   const tapTimerRef = useRef<number>(0)
   const tapStartRef = useRef<{ x: number; y: number; id: number } | null>(null)
 
@@ -126,6 +129,9 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
     mobileMq.addEventListener('change', onMqChange)
 
     const markAllVisible = () => {
+      headDoneRef.current = true
+      sectionDoneRef.current = true
+      cardsDoneRef.current = PROCESS_CARDS.map(() => true)
       setHeadVisible(true)
       setSectionCardsVisible(true)
       setMobileCardsVisible(PROCESS_CARDS.map(() => true))
@@ -143,65 +149,55 @@ export default function ProcessSection({ process }: ProcessSectionProps) {
     let cardsObs: IntersectionObserver | null = null
 
     if (mobileMq.matches) {
-      if (headEl) {
-        setHeadVisible(false)
+      if (!headDoneRef.current && headEl) {
         headObs = new IntersectionObserver(
           (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) {
-                setHeadVisible(false)
-              } else if (entry.intersectionRatio >= 0.2) {
-                setHeadVisible(true)
-              }
-            })
+            if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.2)) {
+              headDoneRef.current = true
+              setHeadVisible(true)
+              if (headObs) headObs.disconnect()
+            }
           },
           { threshold: [0, 0.2] }
         )
         headObs.observe(headEl)
       }
 
-      setMobileCardsVisible(PROCESS_CARDS.map(() => false))
-      cardsObs = new IntersectionObserver(
-        (entries) => {
-          setMobileCardsVisible((prev) => {
-            let next = prev
-            entries.forEach((entry) => {
-              const idx = Number((entry.target as HTMLElement).dataset.cardIdx)
-              if (Number.isNaN(idx)) return
-              if (!entry.isIntersecting) {
-                if (next[idx]) {
-                  if (next === prev) next = prev.slice()
-                  next[idx] = false
-                }
-              } else if (entry.intersectionRatio >= 0.2) {
-                if (!next[idx]) {
-                  if (next === prev) next = prev.slice()
-                  next[idx] = true
-                }
-              }
-            })
-            return next
-          })
-        },
-        { threshold: [0, 0.2] }
+      const pendingCards = cardRefs.current.filter(
+        (cardEl, idx): cardEl is HTMLLIElement => Boolean(cardEl && !cardsDoneRef.current[idx])
       )
-      cardRefs.current.forEach((cardEl) => {
-        if (cardEl && cardsObs) cardsObs.observe(cardEl)
-      })
-    } else if (sectionEl) {
-      setHeadVisible(false)
-      setSectionCardsVisible(false)
+      if (pendingCards.length) {
+        cardsObs = new IntersectionObserver(
+          (entries) => {
+            setMobileCardsVisible((prev) => {
+              let next = prev
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+                  const idx = Number((entry.target as HTMLElement).dataset.cardIdx)
+                  if (!Number.isNaN(idx)) {
+                    cardsDoneRef.current[idx] = true
+                    if (!next[idx]) {
+                      if (next === prev) next = prev.slice()
+                      next[idx] = true
+                    }
+                  }
+                  if (cardsObs) cardsObs.unobserve(entry.target)
+                }
+              })
+              return next
+            })
+          },
+          { threshold: [0, 0.2] }
+        )
+        pendingCards.forEach((cardEl) => cardsObs && cardsObs.observe(cardEl))
+      }
+    } else if (sectionEl && !sectionDoneRef.current) {
       sectionObs = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-              setHeadVisible(false)
-              setSectionCardsVisible(false)
-            } else if (entry.intersectionRatio >= 0.2) {
-              setHeadVisible(true)
-              setSectionCardsVisible(true)
-            }
-          })
+          if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.2)) {
+            markAllVisible()
+            if (sectionObs) sectionObs.disconnect()
+          }
         },
         { threshold: [0, 0.2] }
       )

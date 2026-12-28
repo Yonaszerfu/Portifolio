@@ -905,6 +905,9 @@
     var processSectionObs=null;
     var processHeadObs=null;
     var processCardsObs=null;
+    var procHeadDone=false;
+    var procSectionDone=false;
+    var procCardsDone=processCards.map(function(){return false;});
 
     function disconnectProcessObs(){
       if(processSectionObs){processSectionObs.disconnect();processSectionObs=null;}
@@ -914,6 +917,9 @@
 
     function setAllProcessVisible(){
       disconnectProcessObs();
+      procHeadDone=true;
+      procSectionDone=true;
+      procCardsDone=processCards.map(function(){return true;});
       processSection.setAttribute('data-head-reveal','visible');
       processSection.setAttribute('data-reveal','visible');
       processCards.forEach(function(card){card.setAttribute('data-card-reveal','visible');});
@@ -927,50 +933,53 @@
       }
       if(procMobileMq.matches){
         processSection.removeAttribute('data-reveal');
-        processSection.setAttribute('data-head-reveal','pending');
-        processCards.forEach(function(card){card.setAttribute('data-card-reveal','pending');});
+        processSection.setAttribute('data-head-reveal',procHeadDone?'visible':'pending');
+        processCards.forEach(function(card,i){
+          card.setAttribute('data-card-reveal',procCardsDone[i]?'visible':'pending');
+        });
 
-        if(processHeadEl){
+        if(!procHeadDone&&processHeadEl){
           processHeadObs=new IntersectionObserver(function(entries){
-            entries.forEach(function(entry){
-              if(!entry.isIntersecting){
-                processSection.setAttribute('data-head-reveal','pending');
-              }else if(entry.intersectionRatio>=0.2){
-                processSection.setAttribute('data-head-reveal','visible');
-              }
-            });
+            if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=0.2;})){
+              procHeadDone=true;
+              processSection.setAttribute('data-head-reveal','visible');
+              if(processHeadObs){processHeadObs.disconnect();processHeadObs=null;}
+            }
           },{threshold:[0,0.2]});
           processHeadObs.observe(processHeadEl);
         }
 
-        if(processCards.length){
+        var unrevealedCards=processCards.filter(function(_,i){return !procCardsDone[i];});
+        if(unrevealedCards.length){
           processCardsObs=new IntersectionObserver(function(entries){
             entries.forEach(function(entry){
-              if(!entry.isIntersecting){
-                entry.target.setAttribute('data-card-reveal','pending');
-              }else if(entry.intersectionRatio>=0.2){
+              if(entry.isIntersecting&&entry.intersectionRatio>=0.2){
+                var cIdx=processCards.indexOf(entry.target);
+                if(cIdx!==-1){procCardsDone[cIdx]=true;}
                 entry.target.setAttribute('data-card-reveal','visible');
+                if(processCardsObs){processCardsObs.unobserve(entry.target);}
               }
             });
           },{threshold:[0,0.2]});
-          processCards.forEach(function(card){processCardsObs.observe(card);});
+          unrevealedCards.forEach(function(card){processCardsObs.observe(card);});
         }
       }else{
         processCards.forEach(function(card){card.removeAttribute('data-card-reveal');});
-        processSection.setAttribute('data-head-reveal','pending');
-        processSection.setAttribute('data-reveal','pending');
-        processSectionObs=new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
-            if(!entry.isIntersecting){
-              processSection.setAttribute('data-head-reveal','pending');
-              processSection.setAttribute('data-reveal','pending');
-            }else if(entry.intersectionRatio>=0.2){
+        processSection.setAttribute('data-head-reveal',procHeadDone?'visible':'pending');
+        processSection.setAttribute('data-reveal',procSectionDone?'visible':'pending');
+        if(!procSectionDone){
+          processSectionObs=new IntersectionObserver(function(entries){
+            if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=0.2;})){
+              procHeadDone=true;
+              procSectionDone=true;
+              procCardsDone=processCards.map(function(){return true;});
               processSection.setAttribute('data-head-reveal','visible');
               processSection.setAttribute('data-reveal','visible');
+              if(processSectionObs){processSectionObs.disconnect();processSectionObs=null;}
             }
-          });
-        },{threshold:[0,0.2]});
-        processSectionObs.observe(processSection);
+          },{threshold:[0,0.2]});
+          processSectionObs.observe(processSection);
+        }
       }
     }
 
