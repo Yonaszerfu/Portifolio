@@ -118,7 +118,7 @@
   --top-glow:rgba(180,83,9,.12);
   --status-text:var(--ink);
   --status-accent:var(--accent);
-  --role-gold:#b8741a;
+  --role-gold:var(--accent);
   --proj-cream:var(--ink);
   --proj-gold:var(--accent);
   --proj-border:rgba(180,83,9,.22);
