@@ -362,7 +362,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:76px;ga
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-16px)}
 }
-.photo{width:min(360px,86vw);aspect-ratio:1/1;position:relative;display:grid;place-items:center;flex:none}
+.photo{width:min(300px,72vw);aspect-ratio:1/1;position:relative;display:grid;place-items:center;flex:none}
 .hero-photo{position:relative;z-index:1;width:78%;height:78%;border-radius:50%;object-fit:cover;object-position:center top;display:block;margin:0;border:0;box-shadow:none;transition:transform .25s ease}
 @media (hover: hover){
   .hero-photo:hover{transform:scale(1.03)}
