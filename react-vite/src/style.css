@@ -594,6 +594,12 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem)
   #work .service-card:hover :is(.service-card-title,.service-card-desc){color:#FFC83D}
   .service-card:hover .service-card-icon svg{animation:serviceIconSpin .65s cubic-bezier(.22,1,.36,1) 1}
 }
+:root[data-theme="light"] #work .service-card:focus-visible,:root[data-theme="light"] #work .service-card:active,:root[data-theme="light"] #work .service-card.is-tapped{border-color:var(--accent);box-shadow:var(--skill-card-shadow-hover)}
+:root[data-theme="light"] #work .service-card:focus-visible :is(.service-card-title,.service-card-desc),:root[data-theme="light"] #work .service-card:active :is(.service-card-title,.service-card-desc),:root[data-theme="light"] #work .service-card.is-tapped :is(.service-card-title,.service-card-desc){color:var(--accent)}
+@media (hover: hover){
+  :root[data-theme="light"] #work .service-card:hover{border-color:var(--accent);box-shadow:var(--skill-card-shadow-hover)}
+  :root[data-theme="light"] #work .service-card:hover :is(.service-card-title,.service-card-desc){color:var(--accent)}
+}
 @keyframes serviceIconFloat{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-4px)}
