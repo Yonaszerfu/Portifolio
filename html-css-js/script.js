@@ -1695,15 +1695,19 @@
 
     var contactPhoneQuery=window.matchMedia('(max-width:860px)');
     var contactObserver=null;
+    var infoRevealed=false;
+    var formRevealed=false;
     var setContactInfoState=function(state){
+      if(state==='visible'){infoRevealed=true;}
       if(contactInfoEl){contactInfoEl.setAttribute('data-info-reveal',state);}
     };
     var setContactFormState=function(state){
+      if(state==='visible'){formRevealed=true;}
       if(contactFormEl){contactFormEl.setAttribute('data-form-reveal',state);}
     };
     var initContactObserver=function(){
       if(contactObserver){contactObserver.disconnect();contactObserver=null;}
-      if(motionQuery.matches||!('IntersectionObserver' in window)){
+      if((infoRevealed&&formRevealed)||motionQuery.matches||!('IntersectionObserver' in window)){
         setContactInfoState('visible');
         setContactFormState('visible');
         return;
@@ -1711,27 +1715,29 @@
       if(contactPhoneQuery.matches){
         contactObserver=new IntersectionObserver(function(entries){
           entries.forEach(function(entry){
-            var state=null;
-            if(entry.isIntersecting&&entry.intersectionRatio>=0.2){state='visible';}
-            else if(!entry.isIntersecting){state='pending';}
-            if(!state){return;}
-            if(entry.target===contactInfoEl){setContactInfoState(state);}
-            else if(entry.target===contactFormEl){setContactFormState(state);}
-          });
-        },{threshold:[0,0.2]});
-        if(contactInfoEl){contactObserver.observe(contactInfoEl);}
-        if(contactFormEl){contactObserver.observe(contactFormEl);}
-      }else{
-        contactObserver=new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
             if(entry.isIntersecting&&entry.intersectionRatio>=0.2){
-              setContactInfoState('visible');
-              setContactFormState('visible');
-            }else if(!entry.isIntersecting){
-              setContactInfoState('pending');
-              setContactFormState('pending');
+              if(entry.target===contactInfoEl){setContactInfoState('visible');}
+              else if(entry.target===contactFormEl){setContactFormState('visible');}
+              if(contactObserver){contactObserver.unobserve(entry.target);}
             }
           });
+          if(infoRevealed&&formRevealed&&contactObserver){
+            contactObserver.disconnect();
+            contactObserver=null;
+          }
+        },{threshold:[0,0.2]});
+        if(contactInfoEl&&!infoRevealed){contactObserver.observe(contactInfoEl);}
+        if(contactFormEl&&!formRevealed){contactObserver.observe(contactFormEl);}
+      }else{
+        contactObserver=new IntersectionObserver(function(entries){
+          if(entries.some(function(entry){return entry.isIntersecting&&entry.intersectionRatio>=0.2;})){
+            setContactInfoState('visible');
+            setContactFormState('visible');
+            if(contactObserver){
+              contactObserver.disconnect();
+              contactObserver=null;
+            }
+          }
         },{threshold:[0,0.2]});
         contactObserver.observe(contactSection);
       }

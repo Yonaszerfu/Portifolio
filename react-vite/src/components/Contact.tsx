@@ -37,6 +37,10 @@ export default function Contact({ contact }: ContactProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const infoRef = useRef<HTMLDivElement | null>(null)
   const formRef = useRef<HTMLFormElement | null>(null)
+  const revealedRef = useRef<{ info: boolean; form: boolean }>({
+    info: infoVisible,
+    form: formVisible,
+  })
 
   useEffect(() => {
     const sectionEl = sectionRef.current
@@ -48,44 +52,57 @@ export default function Contact({ contact }: ContactProps) {
     const phoneQuery = window.matchMedia('(max-width: 860px)')
     let observer: IntersectionObserver | null = null
 
+    const markInfoVisible = () => {
+      revealedRef.current.info = true
+      setInfoVisible(true)
+    }
+    const markFormVisible = () => {
+      revealedRef.current.form = true
+      setFormVisible(true)
+    }
+
     const setup = () => {
       if (observer) {
         observer.disconnect()
         observer = null
       }
-      if (motionQuery.matches || !('IntersectionObserver' in window)) {
-        setInfoVisible(true)
-        setFormVisible(true)
+      if (
+        (revealedRef.current.info && revealedRef.current.form) ||
+        motionQuery.matches ||
+        !('IntersectionObserver' in window)
+      ) {
+        markInfoVisible()
+        markFormVisible()
         return
       }
       if (phoneQuery.matches) {
         observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              let next: boolean | null = null
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.2) next = true
-              else if (!entry.isIntersecting) next = false
-              if (next === null) return
-              if (entry.target === infoEl) setInfoVisible(next)
-              else if (entry.target === formEl) setFormVisible(next)
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+                if (entry.target === infoEl) markInfoVisible()
+                else if (entry.target === formEl) markFormVisible()
+                observer?.unobserve(entry.target)
+              }
             })
+            if (revealedRef.current.info && revealedRef.current.form) {
+              observer?.disconnect()
+              observer = null
+            }
           },
           { threshold: [0, 0.2] }
         )
-        if (infoEl) observer.observe(infoEl)
-        if (formEl) observer.observe(formEl)
+        if (infoEl && !revealedRef.current.info) observer.observe(infoEl)
+        if (formEl && !revealedRef.current.form) observer.observe(formEl)
       } else {
         observer = new IntersectionObserver(
           (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
-                setInfoVisible(true)
-                setFormVisible(true)
-              } else if (!entry.isIntersecting) {
-                setInfoVisible(false)
-                setFormVisible(false)
-              }
-            })
+            if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.2)) {
+              markInfoVisible()
+              markFormVisible()
+              observer?.disconnect()
+              observer = null
+            }
           },
           { threshold: [0, 0.2] }
         )
