@@ -321,16 +321,47 @@ export default function Hero({ hero, heroAnimated = false, typingActive = true }
           {photoVisible && (
             <div className="hero-photo-wrap" style={{ '--delay': '0.9s' } as CSSVarStyle}>
               <div className="hero-photo-float">
-                <div className="hero-photo-glow" aria-hidden="true" />
-                <img
-                  ref={photoRef}
-                  className="hero-photo"
-                  src={`${import.meta.env.BASE_URL}yonas.jpg`}
-                  alt="Photo of Yonas Zerfu"
-                  width={240}
-                  height={240}
-                  onError={() => setPhotoVisible(false)}
-                />
+                <div className="photo">
+                  <img
+                    ref={photoRef}
+                    className="hero-photo"
+                    src={`${import.meta.env.BASE_URL}yonas.jpg`}
+                    alt="Photo of Yonas Zerfu"
+                    width={240}
+                    height={240}
+                    onError={() => setPhotoVisible(false)}
+                  />
+                  <svg className="photo-rings" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle
+                      className="photo-ring photo-ring-yellow"
+                      cx={100}
+                      cy={100}
+                      r={84}
+                      pathLength={360}
+                      fill="none"
+                      stroke="#f5c518"
+                      strokeWidth={1.6}
+                      strokeLinecap="round"
+                      strokeDasharray="70 110"
+                      strokeDashoffset={35}
+                    />
+                    <circle
+                      className="photo-ring photo-ring-orange"
+                      cx={100}
+                      cy={100}
+                      r={92}
+                      pathLength={360}
+                      fill="none"
+                      stroke="#b85a16"
+                      strokeWidth={1.6}
+                      strokeLinecap="round"
+                      strokeDasharray="80 100"
+                      strokeDashoffset={-50}
+                    />
+                    <circle className="photo-pulse" cx={171} cy={171} r={6} fill="#00c853" />
+                    <circle className="photo-dot" cx={171} cy={171} r={6} fill="#00c853" />
+                  </svg>
+                </div>
               </div>
             </div>
           )}

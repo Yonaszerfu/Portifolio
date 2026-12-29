@@ -356,20 +356,33 @@ nav{display:flex;align-items:center;justify-content:space-between;height:76px;ga
 .hero[data-glow="active"] .hero-glow{opacity:.52}
 .hero-inner{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .hero-main{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;max-width:760px;margin-inline:auto;text-align:center}
-.hero-photo-wrap{position:relative;display:grid;place-items:center;margin:24px auto 0;isolation:isolate}
+.hero-photo-wrap{position:relative;display:grid;place-items:center;margin:24px auto 0;max-width:100%;isolation:isolate}
 .hero-photo-float{position:relative;display:grid;place-items:center;animation:heroPhotoFloat 4s ease-in-out infinite;will-change:transform}
-.hero-photo-glow{position:absolute;inset:-24px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 44%,transparent) 0%,color-mix(in srgb,var(--glow) 62%,transparent) 46%,transparent 72%);filter:blur(26px);opacity:.88;animation:heroPhotoGlow 3s ease-in-out infinite;will-change:transform,opacity}
 @keyframes heroPhotoFloat{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-16px)}
 }
-@keyframes heroPhotoGlow{
-  0%,100%{opacity:.48;transform:scale(.92)}
-  50%{opacity:1;transform:scale(1.16)}
-}
-.hero-photo{position:relative;z-index:1;width:240px;height:240px;max-width:100%;border-radius:50%;object-fit:cover;object-position:center top;display:block;margin:0;border:4px solid var(--accent);box-shadow:0 0 0 12px color-mix(in srgb,var(--glow) 35%,transparent),0 24px 48px -18px color-mix(in srgb,var(--glow) 70%,transparent);transition:transform .25s ease,box-shadow .25s ease}
+.photo{width:min(360px,86vw);aspect-ratio:1/1;position:relative;display:grid;place-items:center;flex:none}
+.hero-photo{position:relative;z-index:1;width:78%;height:78%;border-radius:50%;object-fit:cover;object-position:center top;display:block;margin:0;border:0;box-shadow:none;transition:transform .25s ease}
 @media (hover: hover){
-  .hero-photo:hover{transform:scale(1.03);box-shadow:0 0 0 14px color-mix(in srgb,var(--accent) 28%,var(--glow)),0 28px 54px -16px color-mix(in srgb,var(--accent) 42%,var(--glow))}
+  .hero-photo:hover{transform:scale(1.03)}
+}
+.photo-rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.photo-ring{transform-box:fill-box;transform-origin:center}
+.photo-ring-yellow{animation:photoRingCCW 16s linear infinite;will-change:transform}
+.photo-ring-orange{animation:photoRingCW 22s linear infinite;will-change:transform}
+.photo-pulse{transform-box:fill-box;transform-origin:center;animation:photoPulseOut 1.8s ease-out infinite;will-change:transform,opacity}
+@keyframes photoRingCCW{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(-360deg)}
+}
+@keyframes photoRingCW{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes photoPulseOut{
+  0%{transform:scale(1);opacity:.85}
+  100%{transform:scale(2.2);opacity:0}
 }
 .hero-eyebrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;width:100%;margin-bottom:14px}
 .hello{color:var(--muted);margin:0;font-weight:500}
@@ -1098,16 +1111,13 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
 @media (orientation:portrait),(max-width:1120px),(max-height:440px){
   .scroll-nav{display:none}
 }
-@media (max-width:600px){
-  .hero-photo{width:160px;height:160px}
-}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .intro-glow,.intro-logo,.intro-name,.intro-progress-wrap{animation:none;opacity:1;transform:none}
   .intro-loader,.intro-inner{transition:opacity .25s ease-out}
   html[data-intro="leaving"] .intro-inner{transform:none;filter:none}
   html[data-intro="active"] #site-header,html[data-hero-intro="pending"] #site-header,html[data-hero-intro="play"] #site-header,html[data-intro="active"] .hero-eyebrow,html[data-hero-intro="pending"] .hero-eyebrow,html[data-hero-intro="play"] .hero-eyebrow,html[data-intro="active"] #hero-name,html[data-hero-intro="pending"] #hero-name,html[data-hero-intro="play"] #hero-name,html[data-intro="active"] .hero-photo-wrap,html[data-hero-intro="pending"] .hero-photo-wrap,html[data-hero-intro="play"] .hero-photo-wrap,html[data-intro="active"] .role,html[data-hero-intro="pending"] .role,html[data-hero-intro="play"] .role,html[data-intro="active"] .lede,html[data-hero-intro="pending"] .lede,html[data-hero-intro="play"] .lede,html[data-intro="active"] .hero-main .social-btn,html[data-hero-intro="pending"] .hero-main .social-btn,html[data-hero-intro="play"] .hero-main .social-btn,html[data-intro="active"] .hero-main .btns,html[data-hero-intro="pending"] .hero-main .btns,html[data-hero-intro="play"] .hero-main .btns,html[data-hero-intro="play"] .hero-letter,html[data-hero-intro="play"] .char{opacity:1;transform:none;animation:none}
-  html::after,.hero-aura,.status-dot,.menu-email-dot::after,.scroll-nav-top-ring,.back-to-top,.back-to-top.is-visible,.back-to-top::after,.back-to-top.is-visible::after,.hero-photo-float,.hero-photo-glow,.cert-track,.service-card-icon,.service-card::after,.service-card:hover .service-card-icon svg,.service-card:active .service-card-icon svg,.service-card.is-tapped .service-card-icon svg,#stack .skill-card-icon,#stack .skill-card::after,#stack .skill-card:hover .skill-card-glyph,#stack .skill-card:active .skill-card-glyph,#stack .skill-card.is-tapped .skill-card-glyph,.process-card::after{animation:none}
+  html::after,.hero-aura,.status-dot,.menu-email-dot::after,.scroll-nav-top-ring,.back-to-top,.back-to-top.is-visible,.back-to-top::after,.back-to-top.is-visible::after,.hero-photo-float,.photo-ring,.photo-pulse,.cert-track,.service-card-icon,.service-card::after,.service-card:hover .service-card-icon svg,.service-card:active .service-card-icon svg,.service-card.is-tapped .service-card-icon svg,#stack .skill-card-icon,#stack .skill-card::after,#stack .skill-card:hover .skill-card-glyph,#stack .skill-card:active .skill-card-glyph,#stack .skill-card.is-tapped .skill-card-glyph,.process-card::after{animation:none}
   .service-card::after,#stack .skill-card::after,.process-card::after{display:none}
   .menu-email-dot::after{opacity:0;transform:none}
   .cert-track{width:auto;will-change:auto}
@@ -1116,8 +1126,8 @@ html[data-intro="active"] .back-to-top::after,html.is-menu-open .back-to-top::af
   .cert-marquee{-webkit-mask-image:none;mask-image:none}
   .cert-card{transition:border-color .2s ease,color .2s ease,background-color .2s ease,box-shadow .2s ease}
   .cert-card:hover,.cert-card:focus-visible,.cert-card:active{transform:none}
-  .hero-photo-float{transform:none;will-change:auto}
-  .hero-photo-glow{opacity:.88;transform:none;will-change:auto}
+  .hero-photo-float,.photo-ring{transform:none;will-change:auto}
+  .photo-pulse{display:none;opacity:0;transform:none;will-change:auto}
   .back-to-top,.back-to-top.is-visible{transition:none;transform:none}
   .back-to-top::after,.back-to-top.is-visible::after{opacity:0;transform:none}
   .role-wipe::before{animation:none;width:100%;border-right:0}
