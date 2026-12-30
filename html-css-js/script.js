@@ -695,6 +695,15 @@
     var skillCards=Array.prototype.slice.call(stack.querySelectorAll('.skill-card'));
     skillCards.forEach(function(card,idx){
       card.style.setProperty('--skill-i',String(idx));
+      if(!card.hasAttribute('tabindex')){card.setAttribute('tabindex','0');}
+      var numEl=card.querySelector('.skill-card-num');
+      if(!numEl){
+        numEl=document.createElement('span');
+        numEl.className='skill-card-num';
+        numEl.setAttribute('aria-hidden','true');
+        card.insertBefore(numEl,card.firstChild);
+      }
+      numEl.textContent=String(idx+1).padStart(2,'0');
     });
     if('IntersectionObserver' in window){
       stack.setAttribute('data-in-view','false');
@@ -767,7 +776,7 @@
         tapReleaseTimer=setTimeout(function(){
           tapReleaseTimer=0;
           els.forEach(function(el){el.classList.remove('is-tapped');});
-        },220);
+        },360);
       }
     };
     stack.addEventListener('pointerdown',function(e){

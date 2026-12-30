@@ -40,7 +40,7 @@ export default function Skills({ skills }: SkillsProps) {
         tapTimerRef.current = 0
         setTappedCard(null)
         setTappedTag(null)
-      }, 220)
+      }, 360)
     }
   }
 
@@ -211,11 +211,15 @@ export default function Skills({ skills }: SkillsProps) {
                   ref={(el) => {
                     cardRefs.current[idx] = el
                   }}
+                  tabIndex={0}
                   data-card-idx={idx}
                   data-reveal={isVisible ? 'visible' : 'pending'}
                   className={`skill-card${tappedCard === idx ? ' is-tapped' : ''}`}
                   style={cardStyle}
                 >
+                  <span className="skill-card-num" aria-hidden="true">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                   <div className="skill-card-head">
                     <span className="skill-card-icon" aria-hidden="true">
                       <span className="skill-card-glyph">{group.icon}</span>
