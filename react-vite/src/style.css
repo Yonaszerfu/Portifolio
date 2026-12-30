@@ -147,7 +147,7 @@
   --skill-tag-bg:#fbefe0;
   --skill-tag-bg-hover:#f5e3cc;
   --skill-num-stroke:#c9a176;
-  --skill-num-hover:#e59f00;
+  --skill-num-hover:var(--skill-accent);
   color-scheme:light;
 }
 *{box-sizing:border-box}
