@@ -397,7 +397,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:76px;ga
   100%{transform:translate3d(-2%,5%,0) scale(1.03) rotate(-2deg);background-position:100% 60%,10% 35%,40% 70%}
 }
 h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,9.5vw,6.6rem);line-height:1.08;letter-spacing:-.035em;margin:0;position:relative;z-index:1;color:var(--accent)}
-#hero-name{padding:.08em 0 .12em;margin:-.08em 0 -.12em;overflow:hidden}
+#hero-name{padding:.08em 0 .12em;margin:-.08em 0 -.12em;overflow:hidden;color:var(--role-gold)}
 .hero-word{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;padding:.08em .02em .14em;margin:-.08em 0 -.14em}
 .char{display:inline-block}
 .role{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,4.2vw,2.35rem);line-height:1.15;margin:24px auto 0;width:100%;max-width:100%;min-height:1.25em;text-align:center}
