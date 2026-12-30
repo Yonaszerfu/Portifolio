@@ -51,7 +51,7 @@
   --skill-tag-bg:rgba(250,179,70,.06);
   --skill-tag-bg-hover:rgba(250,179,70,.12);
   --skill-num-stroke:#5a3a1c;
-  --skill-num-hover:#ffd21f;
+  --skill-num-hover:#F8B24A;
   --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --body:'Figtree','Segoe UI',system-ui,sans-serif;
   --menu-panel-duration: 0.8s;
@@ -109,7 +109,7 @@
     --skill-tag-bg:rgba(250,179,70,.06);
     --skill-tag-bg-hover:rgba(250,179,70,.12);
     --skill-num-stroke:#5a3a1c;
-    --skill-num-hover:#ffd21f;
+    --skill-num-hover:#F8B24A;
     color-scheme:dark;
   }
 }
@@ -157,7 +157,7 @@
   --skill-tag-bg:#fbefe0;
   --skill-tag-bg-hover:#f5e3cc;
   --skill-num-stroke:#c9a176;
-  --skill-num-hover:var(--skill-accent);
+  --skill-num-hover:#F8B24A;
   color-scheme:light;
 }
 *{box-sizing:border-box}
